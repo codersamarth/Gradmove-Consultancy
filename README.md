@@ -21,6 +21,8 @@ npm run build    # writes dist/
 | University facts | `src/data/universities.json`; every fact carries its source link and the date it was checked |
 | Colours and type | `src/styles/global.css` |
 | The CV exercise on the homepage | `src/components/FixTheCv.astro` |
+| CV maker tips, examples and statistics | `src/data/cv-maker.ts` |
+| CV maker colours | the variables at the top of the styles in `src/pages/cv-maker.astro` |
 
 A service with `price: null` shows "Quoted in writing after your free call". Set it to a full, all-in price to show that instead.
 
@@ -32,6 +34,14 @@ A university fact set to `null` shows "Not confirmed. Check with the school". Le
 - Anybody (narrow, heavy) is for headlines, Instrument Sans for everything GradMove says, and Literata only for applicants' own words.
 - The accent colour marks the main action on a page. The university filters use [Astryx](https://github.com/meta/astryx) and load only on that page.
 - No unexplained numbers, countdowns or guarantees.
+
+## CV maker
+
+`/cv-maker` runs entirely in the visitor's browser. Nothing they type is sent anywhere; the draft is kept in their browser's local storage.
+
+- `src/cv/layout.ts` positions every line. The preview and the PDF both draw its result, so they always match.
+- `src/cv/pdf.ts` holds the PDF library and loads only when someone downloads.
+- `src/cv/fonts` holds the CV font, with its licence. If you replace it, update the character list in `src/cv/text.ts`.
 
 ## Deploy
 

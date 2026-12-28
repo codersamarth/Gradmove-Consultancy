@@ -78,7 +78,7 @@ const schools = ['INSEAD', 'London Business School', 'HEC Paris', 'LSE', 'Imperi
       <Image src={portrait} alt="Samarth Lakhanpal, founder of GradMove" widths={[400, 696]} sizes="(max-width: 900px) 80vw, 38rem" />
       <div>
         <h2>INSEAD said yes to a 615 GMAT.</h2>
-        <p class="lead">That was Samarth’s score, below the programme’s average. Committees read a full story, not a single number. He now studies there, and he’s the person you’ll work with.</p>
+        <p class="lead">That was Samarth’s score, below the programme’s average. Committees read a full story, not a single number. Samarth now studies there, and is the person you’ll work with.</p>
         <a class="text-link" href="/about">Read Samarth’s story</a>
       </div>
     </div>
@@ -102,12 +102,12 @@ const schools = ['INSEAD', 'London Business School', 'HEC Paris', 'LSE', 'Imperi
   <section class="tint band">
     <div class="wrap two">
       <div class="stack">
-        <h2>Compare programmes before you choose</h2>
+        <h2>Compare programmes</h2>
         <p class="lead">Fees, deadlines and entry requirements, each linked to the school’s own page.</p>
         <a class="button" href="/universities">Browse universities</a>
       </div>
       <ul class="programmes">
-        {programmes.slice(0, 5).map((p) => (
+        {programmes.filter((p, i) => programmes.findIndex((q) => q.school === p.school) === i).slice(0, 6).map((p) => (
           <li><a href={`/universities/${p.id}`}><strong>{p.school}</strong><span>{p.programme}, {p.city}</span></a></li>
         ))}
       </ul>
@@ -141,6 +141,7 @@ const schools = ['INSEAD', 'London Business School', 'HEC Paris', 'LSE', 'Imperi
 </Base>
 <style>
   .hero { padding-top: clamp(1.5rem, 3.5vw, 3.5rem); overflow: clip; }
+  .hero .lead { max-width: 40ch; }
   .hero h1 { text-align: center; max-width: 13.5em; margin-inline: auto; }
   .face { display: inline-block; vertical-align: -0.09em; width: 1.35em; height: 0.8em; border-radius: 99em; background: var(--accent); overflow: hidden; }
   .face img { width: 100%; height: auto; margin-top: -0.02em; transform: scale(0.92); transform-origin: 50% 0; }
