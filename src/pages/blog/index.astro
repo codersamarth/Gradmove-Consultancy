@@ -6,7 +6,7 @@ const posts = (await getCollection('blog')).sort((a, b) => +b.data.date - +a.dat
 const [lead, ...rest] = posts;
 const iso = (d: Date) => d.toISOString().slice(0, 10);
 ---
-<Base title="Blog | GradMove" description="Practical advice on CVs, essays, references and choosing between MiM and MSc programmes.">
+<Base title="MiM and MSc application advice | GradMove blog" description="Practical advice on CVs, references, GMAT scores and choosing between a MiM, an MSc and an MBA." crumbs={[{ name: 'Blog', path: '/blog' }]}>
   <section class="brand"><div class="wrap page-head">
     <h1>Advice you can use tonight.</h1>
     <p class="lead">Short, practical posts on CVs, essays, references and choosing a programme.</p>

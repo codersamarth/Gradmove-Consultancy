@@ -1,5 +1,9 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
-  "redirects": [{ "source": "/pricing", "destination": "/services", "permanent": true }]
+  "redirects": [
+    {"source": "/pricing", "destination": "/services", "permanent": true},
+    {"source": "/:path*", "has": [{"type": "host", "value": "gradmove-site.vercel.app"}], "destination": "https://www.gradmoveconsultancy.com/:path*", "permanent": true},
+    {"source": "/sitemap.xml", "destination": "/sitemap-index.xml", "permanent": true}
+  ]
 }

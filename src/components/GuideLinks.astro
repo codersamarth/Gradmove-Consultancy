@@ -1,0 +1,9 @@
+---
+import type { Guide } from '../data/guides';
+interface Props { guides: Guide[]; current?: string }
+const { guides, current } = Astro.props;
+---
+<ul class="guide-links">{guides.filter((g) => g.id !== current).map((g) => <li><a class="button" href={`/guides/${g.id}`}>{g.label}</a></li>)}</ul>
+<style>
+  .guide-links { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+</style>

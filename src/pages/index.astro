@@ -6,6 +6,7 @@ import PaperFan from '../components/PaperFan.astro';
 import FixTheCv from '../components/FixTheCv.astro';
 import portrait from '../assets/samarth-cutout.png';
 import { site } from '../data/site';
+import { website } from '../data/schema';
 import { services, quoteMessage } from '../data/services';
 import { testimonials } from '../data/testimonials';
 import { programmes } from '../data/universities';
@@ -13,7 +14,7 @@ const [first, ...rest] = testimonials;
 const posts = (await getCollection('blog')).sort((a, b) => +b.data.date - +a.data.date).slice(0, 2);
 const schools = ['INSEAD', 'London Business School', 'HEC Paris', 'LSE', 'Imperial', 'ESSEC', 'IE'];
 ---
-<Base title="GradMove | One-to-one help with MiM and MSc applications" description="One-to-one help with MiM and MSc applications from Samarth Lakhanpal, admitted to INSEAD with a 615 GMAT. Book a free 15-minute call.">
+<Base title="MiM and MSc admissions consulting, one to one | GradMove" description="One-to-one help with Master in Management and MSc applications from Samarth Lakhanpal, admitted to INSEAD with a 615 GMAT. Book a free 15-minute call." schema={[website]}>
   <section class="brand hero">
     <div class="wrap">
       <h1>Become the applicant <span class="face"><Image src={portrait} alt="" width={420} loading="eager" /></span> they want to admit.</h1>

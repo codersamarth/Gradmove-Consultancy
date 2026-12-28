@@ -1,13 +1,15 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Finder from '../../components/Finder.tsx';
+import GuideLinks from '../../components/GuideLinks.astro';
 import { programmes, place, keywords } from '../../data/universities';
+import { guides } from '../../data/guides';
 const rows = programmes.map((p) => ({
   id: p.id, school: p.school, programme: p.programme, type: p.type, city: p.city, country: p.country, place: place(p), keywords: keywords(p), months: p.durationMonths,
   tuition: p.facts.tuition?.value ?? null, amount: p.facts.tuition?.amount ?? null, deadline: p.facts.deadlines?.value ?? null, rounds: p.facts.deadlines?.rounds ?? [],
 }));
 ---
-<Base title="Compare MiM and MSc programmes | GradMove" description="Compare tuition, deadlines and entry requirements for top Master in Management and MSc programmes. Every fact links to the school’s own page.">
+<Base crumbs={[{ name: 'Universities', path: '/universities' }]} title="Compare MiM and MSc Finance programmes | GradMove" description="Compare tuition, deadlines and entry requirements for top Master in Management and MSc programmes. Every fact links to the school’s own page.">
   <section class="brand"><div class="wrap page-head">
     <h1>Find a programme that fits.</h1>
     <p class="lead">Tuition, deadlines and entry requirements in one place. Every fact links to the school’s own page and shows when we checked it.</p>
@@ -19,6 +21,7 @@ const rows = programmes.map((p) => ({
     </script>
     <Finder client:load rows={rows} builtOn={new Date().toISOString().slice(0, 10)} />
   </section>
+  <section class="wrap guides"><h2>Compare them side by side</h2><GuideLinks guides={guides} /></section>
   <section class="wrap note"><p>We list programmes in the top 25 of the FT Masters in Management 2026 or QS Masters in Management 2027 rankings, or the top 10 of QS Masters in Finance 2027, plus a few other well-known programmes.</p><p>GradMove isn’t affiliated with these schools. A listing doesn’t mean we’ve placed a client there. Schools change their details, so confirm on their site before you apply.</p></section>
 </Base>
-<style>.band { padding-top: clamp(2rem, 4vw, 4rem); padding-bottom: 2.5rem; } .note { padding-bottom: var(--band); } .note p + p { margin-top: 0.75rem; }</style>
+<style>.band { padding-top: clamp(2rem, 4vw, 4rem); padding-bottom: 2.5rem; } .guides { padding-bottom: 3rem; } .guides h2 { font-size: clamp(1.9rem, 3vw, 2.75rem); margin-bottom: 1.25rem; } .note { padding-bottom: var(--band); } .note p + p { margin-top: 0.75rem; }</style>

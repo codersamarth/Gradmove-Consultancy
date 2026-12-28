@@ -7,6 +7,8 @@ const blog = defineCollection({
   schema: z.object({
     title: z.string(),
     summary: z.string(),
+    /** For search results, when the summary shown on the page isn’t specific enough. */
+    description: z.string().optional(),
     date: z.coerce.date(),
     topic: z.enum(['CV', 'Essays', 'References', 'Choosing a programme', 'Interviews']),
     minutes: z.number(),
