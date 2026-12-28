@@ -1,0 +1,95 @@
+---
+import Base from '../../layouts/Base.astro';
+import GuideLinks from '../../components/GuideLinks.astro';
+import { site } from '../../data/site';
+import { guides, type Column, type Guide } from '../../data/guides';
+import { formatDate } from '../../data/universities';
+export function getStaticPaths() { return guides.map((g) => ({ params: { id: g.id }, props: { g } })); }
+const { g } = Astro.props as { g: Guide };
+const labels: Record<Column, string> = { tuition: 'Tuition', deadlines: 'Deadlines', tests: 'GMAT or GRE' };
+const groups = g.groups.filter((x) => x.programmes.length);
+const checked = groups.flatMap((x) => x.programmes).flatMap((p) => g.columns.map((c) => p.facts[c]?.checked)).filter((d) => d !== undefined).sort();
+---
+<Base title={g.title} description={g.description} crumbs={[{ name: 'Universities', path: '/universities' }, { name: g.label, path: `/guides/${g.id}` }]}>
+  <section class="brand"><div class="wrap page-head">
+    <p><a href="/universities">All programmes</a></p>
+    <h1>{g.heading}</h1>
+    <p class="lead">{g.lead}</p>
+  </div></section>
+  <section class="wrap answer stack">{g.answer.map((a) => <p class="lead">{a}</p>)}</section>
+  <section class="wrap">
+    {groups.map((group) => (
+      <div class="group">
+        <h2>{group.heading}</h2>
+        {group.intro && <p class="intro">{group.intro}</p>}
+        <table class:list={{ many: g.columns.length > 1 }}>
+          <thead><tr><th scope="col">Programme</th>{g.columns.map((c) => <th scope="col">{labels[c]}</th>)}</tr></thead>
+          <tbody>
+            {group.programmes.map((p) => (
+              <tr>
+                <th scope="row"><a href={`/universities/${p.id}`}>{p.school}</a><span>{p.programme}, {p.city}{p.durationMonths ? `, ${p.durationMonths} months` : ''}</span></th>
+                {g.columns.map((c) => {
+                  const f = p.facts[c];
+                  return (
+                    <td>
+                      <span class="label" aria-hidden="true">{labels[c]}</span>
+                      {f ? (
+                        <>
+                          {c === 'deadlines' && f.rounds?.length
+                            ? <ul>{f.rounds.map((r) => <li data-date={r.date}><span>{r.name}</span><time datetime={r.date}>{formatDate(r.date)}</time></li>)}</ul>
+                            : <p>{f.value}</p>}
+                          {f.note && <p class="small">{f.note}</p>}
+                          <p class="small"><a href={f.source}>School’s page<span class="sr"> for {p.school}, {labels[c]}</span></a></p>
+                        </>
+                      ) : <p>Not confirmed. <a href={p.officialUrl}>Check with the school</a></p>}
+                    </td>
+                  );
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    ))}
+  </section>
+  <section class="wrap more">
+    <h2>Keep comparing</h2>
+    <GuideLinks guides={guides} current={g.id} />
+  </section>
+  <section class="wrap end">
+    <div class="panel tint">
+      <h2>{g.cta}</h2>
+      <p class="lead">Bring your list to a free 15-minute call and we’ll go through it together.</p>
+      <a class="button" href={site.booking}>Book a free call</a>
+    </div>
+    <p>We checked these facts on the schools’ own pages between {formatDate(checked[0]!)} and {formatDate(checked.at(-1)!)}. This is a selection, not every programme. GradMove isn’t affiliated with these schools, and a listing doesn’t mean we’ve placed a client there. Schools change their details, so confirm on their site before you apply.</p>
+  </section>
+</Base>
+<script>
+  // Marks past rounds using the visitor's own date.
+  const today = new Date().toLocaleDateString('en-CA');
+  document.querySelectorAll<HTMLElement>('[data-date]').forEach((el) => {
+    if (el.dataset.date! < today) { el.classList.add('past'); el.querySelector('span')!.append(' (closed)'); }
+  });
+</script>
+<style>
+  .page-head { padding-top: 2rem; } .page-head h1 { margin-top: clamp(1.5rem, 3vw, 3rem); }
+  .answer { padding-block: clamp(2.5rem, 5vw, 4.5rem); }
+  .group { margin-bottom: clamp(2.5rem, 5vw, 4.5rem); }
+  .group h2, .more h2 { font-size: clamp(1.9rem, 3vw, 2.75rem); } .intro { margin-top: 0.6rem; }
+  table { width: 100%; margin-top: 1.25rem; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
+  thead th { text-align: left; padding: 0 1.6rem 0.75rem; font-weight: 650; }
+  thead th:first-child { width: 38%; } .many thead th:first-child { width: 24%; }
+  tbody th, td { text-align: left; vertical-align: top; padding: 1.3rem 1.6rem; overflow-wrap: anywhere; }
+  tbody tr:nth-child(odd) > * { background: var(--tint); } tbody tr > :first-child { border-radius: var(--round) 0 0 var(--round); } tbody tr > :last-child { border-radius: 0 var(--round) var(--round) 0; }
+  tbody th a { display: block; font-size: 1.1875rem; font-weight: 650; line-height: 1.25; } tbody th span { display: block; margin-top: 0.3rem; font-weight: 400; }
+  td li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; max-width: 30rem; } td time { font-variant-numeric: tabular-nums; } .past { opacity: 0.72; }
+  td p + p, td ul + p { margin-top: 0.4rem; } td .small { font-size: 0.9375rem; } .label { display: none; }
+  .more { padding-bottom: 3rem; } .more h2 { margin-bottom: 1.25rem; }
+  .end { padding-bottom: var(--band); } .end h2 { font-size: clamp(2.1rem, 4vw, 3.75rem); } .end .lead { margin-block: 0.9rem 1.5rem; } .end > p { margin-top: 1.5rem; }
+  @media (max-width: 860px) {
+    table, tbody, tr, tbody th, td { display: block; } thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    tbody tr { padding: 1.2rem; border-radius: var(--round); } tbody tr:nth-child(odd) { background: var(--tint); } tbody tr > *, tbody tr:nth-child(odd) > * { padding: 0; background: none; } td { margin-top: 0.9rem; }
+    .label { display: block; font-weight: 650; }
+  }
+</style>

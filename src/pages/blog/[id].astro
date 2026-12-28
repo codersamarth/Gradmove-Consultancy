@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import { blogPosting } from '../../data/schema';
 import { formatDate } from '../../data/universities';
 export async function getStaticPaths() { return (await getCollection('blog')).map((post) => ({ params: { id: post.id }, props: { post } })); }
 const { post } = Astro.props;
@@ -8,7 +9,11 @@ const { Content } = await render(post);
 const iso = post.data.date.toISOString().slice(0, 10);
 const more = (await getCollection('blog')).filter((p) => p.id !== post.id).slice(0, 2);
 ---
-<Base title={`${post.data.title} | GradMove`} description={post.data.summary}>
+<Base
+  title={`${post.data.title} | GradMove`} description={post.data.description ?? post.data.summary} article={{ published: iso }}
+  crumbs={[{ name: 'Blog', path: '/blog' }, { name: post.data.title, path: `/blog/${post.id}` }]}
+  schema={[blogPosting({ title: post.data.title, summary: post.data.summary, date: iso, path: `/blog/${post.id}` })]}
+>
   <article>
     <header class="brand"><div class="wrap page-head">
       <p><a href="/blog">All posts</a></p>

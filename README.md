@@ -19,6 +19,8 @@ npm run build    # writes dist/
 | Booking link, email, social links, menu | `src/data/site.ts` |
 | Blog posts | add a Markdown file to `src/content/blog/`; copy the heading block from an existing post |
 | University facts | `src/data/universities.json`; every fact carries its source link and the date it was checked |
+| Comparison guides (`/guides/...`) | `src/data/guides.ts`; the tables come from the university facts |
+| Search titles and descriptions | the `<Base title=... description=...>` line on each page; programme pages use `searchText` in `src/data/guides.ts` |
 | Colours and type | `src/styles/global.css` |
 | The CV exercise on the homepage | `src/components/FixTheCv.astro` |
 | CV maker tips, examples and statistics | `src/data/cv-maker.ts` |
@@ -42,6 +44,13 @@ A university fact set to `null` shows "Not confirmed. Check with the school". Le
 - `src/cv/layout.ts` positions every line. The preview and the PDF both draw its result, so they always match.
 - `src/cv/pdf.ts` holds the PDF library and loads only when someone downloads.
 - `src/cv/fonts` holds the CV font, with its licence. If you replace it, update the character list in `src/cv/text.ts`.
+
+## Search
+
+- `url` in `src/data/site.ts` sets the address used in canonical tags, the sitemap, `robots.txt` and structured data. It must match the address the domain settles on: if `www` redirects to the bare domain, remove `www` there and in `vercel.json`.
+- `src/data/schema.ts` holds the structured data. It repeats only what the pages say. Don't add ratings or review markup for our own testimonials.
+- If you change a school's GMAT policy, update `testPolicy` in `src/data/guides.ts` too. The build stops if a new programme with a test fact is missing from it.
+- `vercel.json` sends the old `gradmove-site.vercel.app` address to the real domain. This works only if the new site is deployed to that same Vercel project.
 
 ## Deploy
 

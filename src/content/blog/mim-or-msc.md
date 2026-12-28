@@ -29,3 +29,5 @@ If you can finish it in detail, look hard at specialist programmes. If you have 
 ## Then check the details
 
 Programmes with the same title can differ in length, cost, entry requirements and what they expect you to have studied. Check each one on the school’s own page. Our [university pages](/universities) link to the sources.
+
+If you already have a few years of work behind you, read [MiM or MBA?](/blog/mim-or-mba) too.
