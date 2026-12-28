@@ -7,7 +7,7 @@ import {
   blankCv, blankEntry, cvHasContent, entryHasContent, exampleCv, extraFields, reviveCv, sections,
   type Cv, type Entry, type SectionKey,
 } from './model';
-import { bulletHint, clean, stripBullet, unprintable } from './text';
+import { bulletHint, clean, fieldWarning, stripBullet, toPrintable } from './text';
 
 const storageKey = 'gradmove-cv-draft';
 const svgNs = 'http://www.w3.org/2000/svg';
@@ -38,8 +38,44 @@ function save() {
     if (cvHasContent(cv)) localStorage.setItem(storageKey, JSON.stringify(cv));
     else localStorage.removeItem(storageKey);
   } catch {
-    find('[data-saved]').textContent = 'This browser won’t save your draft, so download your CV before you leave.';
+    document.querySelectorAll('[data-saved]').forEach((e) => { e.textContent = 'This browser won’t save your draft, so download your CV before you leave.'; });
   }
+}
+
+// ---------- Speaking to the visitor ----------
+
+/** Reads a short message to screen reader users without moving their place. */
+function announce(message: string) {
+  const live = find('[data-announce]');
+  live.textContent = '';
+  window.setTimeout(() => { live.textContent = message; }, 50);
+}
+
+let mouseHeld = false;
+window.addEventListener('mousedown', () => { mouseHeld = true; }, true);
+window.addEventListener('mouseup', () => { mouseHeld = false; }, true);
+
+/**
+ * Runs once any press in progress has finished. Leaving a field can add a line below it, and doing that
+ * between press and release moves the button being pressed, so the click is lost.
+ */
+function afterPress(run: () => void) {
+  if (mouseHeld) window.addEventListener('mouseup', () => window.setTimeout(run), { once: true, capture: true });
+  else run();
+}
+
+/** Adds a line under a field for characters we can't print and for text that reached the length limit. */
+function guard(input: HTMLInputElement | HTMLTextAreaElement, isName = false) {
+  const note = el('p', { className: 'cv-error', id: `${input.id}-note` });
+  input.setAttribute('aria-describedby', [input.getAttribute('aria-describedby'), note.id].filter(Boolean).join(' '));
+  const check = () => {
+    const message = fieldWarning(input.value, input.maxLength, isName);
+    if (note.textContent === message) return;
+    note.textContent = message;
+    if (message && document.activeElement === input) announce(message);
+  };
+  input.addEventListener('input', check);
+  return { note, check };
 }
 
 // ---------- Fonts ----------
@@ -112,6 +148,7 @@ function drawPreview() {
   }));
 
   find('[data-example]').hidden = own;
+  find('[data-shortcut] a').textContent = own ? 'See my CV' : 'See an example CV';
   const fit = find('[data-fit]');
   const over = own && current.pages.length > 1;
   fit.classList.toggle('over', over);
@@ -119,21 +156,15 @@ function drawPreview() {
     : over ? `Runs to ${current.pages.length} pages. Aim for one: cut your weakest bullets first.`
     : 'Fits on one page.';
   if (fit.textContent !== message) fit.textContent = message;
-
-  const bad = own ? unprintable(allText(cv)) : [];
-  const warn = find('[data-unprintable]');
-  warn.hidden = !bad.length;
-  if (bad.length) warn.textContent = `Our CV font can’t print these characters, so they’ll be left out: ${bad.slice(0, 12).join(' ')}`;
 }
 
-const allText = (c: Cv) =>
-  [c.name, c.email, c.phone, c.city, c.linkedin, ...Object.values(c.extra),
-    ...sections.flatMap((k) => c[k].flatMap((e) => [e.org, e.about, e.place, e.title, e.start, e.end, ...e.bullets]))].join(' ');
-
 let timer = 0;
+let pdfCode: Promise<unknown> | undefined;
 function changed() {
   clearTimeout(timer);
   timer = window.setTimeout(() => { save(); drawPreview(); }, 150);
+  // Fetch the PDF code once someone is making a CV, so the download is quick and survives a dropped connection.
+  pdfCode ??= import('./pdf').catch(() => { pdfCode = undefined; });
 }
 
 // ---------- Form ----------
@@ -148,7 +179,15 @@ function field(label: string, value: string, placeholder: string, set: (v: strin
   const id = `cv-field-${++ids}`;
   const input = el('input', { id, type: 'text', value, placeholder, autocomplete: 'off', maxLength: 200 });
   input.addEventListener('input', () => { set(input.value); changed(); });
-  return el('div', { className: wide ? 'cv-field wide' : 'cv-field' }, el('label', { htmlFor: id }, label), input);
+  const { note, check } = guard(input);
+  check();
+  return el('div', { className: wide ? 'cv-field wide' : 'cv-field' }, el('label', { htmlFor: id }, label), input, note);
+}
+
+/** Says what was removed and offers it back. The note goes when the section is next redrawn. */
+function undoNote(message: string, undo: () => void) {
+  const back = button('Undo', 'cv-quiet', undo, `Undo. ${message}`);
+  return { note: el('p', { className: 'cv-undo' }, el('span', {}, message), back), back };
 }
 
 function button(text: string, className: string, onClick: () => void, name?: string) {
@@ -169,17 +208,22 @@ function bulletList(entry: Entry, key: SectionKey) {
   box.setAttribute('role', 'group');
   box.setAttribute('aria-label', copy.labels.bullets);
 
-  const render = (focus?: number) => {
-    const rows = entry.bullets.map((value, i) => {
+  const render = (focus?: number, removed?: { index: number; text: string }) => {
+    const rows: HTMLElement[] = entry.bullets.map((value, i) => {
       const id = `cv-field-${++ids}`;
       const area = el('textarea', { id, value, rows: 2, maxLength: 600, placeholder: i === 0 ? copy.strong : '' });
       area.setAttribute('aria-label', `Bullet ${i + 1}`);
       const hint = el('p', { className: 'cv-hint', id: `${id}-hint` });
       area.setAttribute('aria-describedby', hint.id);
-      const showHint = () => { hint.textContent = bulletHint(area.value) ?? ''; };
+      const { note, check } = guard(area);
+      const showHint = () => { hint.textContent = bulletHint(area.value, key) ?? ''; };
       showHint();
+      check();
       area.addEventListener('input', () => { entry.bullets[i] = area.value; hint.textContent = ''; grow(area); changed(); });
-      area.addEventListener('blur', showHint);
+      area.addEventListener('blur', () => afterPress(() => {
+        showHint();
+        if (hint.textContent) announce(`Tip for bullet ${i + 1}: ${hint.textContent}`);
+      }));
       area.addEventListener('keydown', (e) => {
         if (e.key !== 'Enter' || e.isComposing) return;
         e.preventDefault();
@@ -200,14 +244,21 @@ function bulletList(entry: Entry, key: SectionKey) {
       const row = el('div', { className: 'cv-bullet' }, area);
       if (entry.bullets.length > 1) {
         row.append(button('Remove', 'cv-quiet', () => {
-          entry.bullets.splice(i, 1);
-          render(Math.max(0, i - 1));
+          const [text] = entry.bullets.splice(i, 1);
+          if (text.trim()) render(undefined, { index: i, text });
+          else render(Math.max(0, i - 1));
           changed();
         }, `Remove bullet ${i + 1}`));
       }
-      row.append(hint);
+      row.append(hint, note);
       return row;
     });
+    const undo = removed && undoNote(`Bullet ${removed.index + 1} removed.`, () => {
+      entry.bullets.splice(removed.index, 0, removed.text);
+      render(removed.index);
+      changed();
+    });
+    if (undo) rows.splice(removed!.index, 0, undo.note);
     box.replaceChildren(el('p', { className: 'cv-label' }, copy.labels.bullets), ...rows);
     if (entry.bullets.length < maxBullets) {
       box.append(button('Add a bullet', 'cv-quiet', () => { entry.bullets.push(''); render(entry.bullets.length - 1); }));
@@ -215,6 +266,7 @@ function bulletList(entry: Entry, key: SectionKey) {
     const areas = box.querySelectorAll('textarea');
     if (box.isConnected) areas.forEach(grow);
     if (focus !== undefined) areas[focus]?.focus();
+    undo?.back.focus();
   };
   render();
   return box;
@@ -237,10 +289,21 @@ function renderSection(key: SectionKey, focus?: number) {
     }
     if (list.length > 1 || entryHasContent(e)) {
       tools.append(button('Remove', 'cv-quiet', () => {
+        const hadContent = entryHasContent(e);
         list.splice(i, 1);
-        if (!list.length) list.push(blankEntry());
-        renderSection(key, Math.max(0, i - 1));
+        const filler = list.length ? undefined : blankEntry();
+        if (filler) list.push(filler);
+        renderSection(key, hadContent ? undefined : Math.max(0, i - 1));
         changed();
+        if (!hadContent) return;
+        const { note, back } = undoNote(`${e.org.trim() || `${labels.org} ${i + 1}`} removed.`, () => {
+          if (filler && !entryHasContent(filler)) list.splice(list.indexOf(filler), 1);
+          list.splice(i, 0, e);
+          renderSection(key, i);
+          changed();
+        });
+        holder.insertBefore(note, holder.children[i] ?? null);
+        back.focus();
       }, `Remove ${legend.textContent}`));
     }
     const grid = el('div', { className: 'cv-grid' },
@@ -250,7 +313,7 @@ function renderSection(key: SectionKey, focus?: number) {
     grid.append(
       field(labels.title, e.title, placeholders.title, (v) => { e.title = v; }, true),
       field('Start', e.start, placeholders.start, (v) => { e.start = v; }),
-      field('End', e.end, placeholders.end, (v) => { e.end = v; }),
+      field(key === 'education' ? 'End' : 'End, or “Present”', e.end, placeholders.end, (v) => { e.end = v; }),
       bulletList(e, key));
     return el('fieldset', { className: 'cv-entry' }, legend, tools, grid);
   }));
@@ -261,20 +324,51 @@ function renderSection(key: SectionKey, focus?: number) {
 
 function renderForm() {
   document.querySelectorAll<HTMLInputElement>('[data-contact]').forEach((i) => {
-    i.value = cv[i.dataset.contact as 'name'];
+    const value = cv[i.dataset.contact as 'name'];
+    if (i.value !== value) i.value = value;
   });
   document.querySelectorAll<HTMLTextAreaElement>('[data-extra]').forEach((i) => {
-    i.value = cv.extra[i.dataset.extra as (typeof extraFields)[number]['key']];
+    const value = cv.extra[i.dataset.extra as (typeof extraFields)[number]['key']];
+    if (i.value !== value) i.value = value;
     grow(i);
   });
+  fieldChecks.forEach((check) => check());
   sections.forEach((k) => renderSection(k));
 }
 
+/** Keeps anything typed before this script arrived, which happens on slow connections. */
+function adoptEarlyTyping() {
+  document.querySelectorAll<HTMLInputElement>('[data-contact]').forEach((i) => {
+    const key = i.dataset.contact as 'name';
+    if (!cv[key].trim() && i.value.trim()) cv[key] = i.value;
+  });
+  document.querySelectorAll<HTMLTextAreaElement>('[data-extra]').forEach((i) => {
+    const key = i.dataset.extra as (typeof extraFields)[number]['key'];
+    if (!cv.extra[key].trim() && i.value.trim()) cv.extra[key] = i.value;
+  });
+}
+
+const fieldChecks: (() => void)[] = [];
+
 function bindStaticFields() {
+  document.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[data-contact], [data-extra]').forEach((i) => {
+    const { note, check } = guard(i, i.dataset.contact === 'name');
+    i.after(note);
+    fieldChecks.push(check);
+  });
+  const email = find<HTMLInputElement>('[data-contact="email"]');
+  const emailNote = el('p', { className: 'cv-error' });
+  email.after(emailNote);
+  email.addEventListener('input', () => { emailNote.textContent = ''; });
+  email.addEventListener('blur', () => afterPress(() => {
+    const typed = email.value.trim();
+    emailNote.textContent = typed && !/^\S+@\S+\.\S{2,}$/.test(typed) ? 'This doesn’t look like a full email address.' : '';
+    if (emailNote.textContent) announce(emailNote.textContent);
+  }));
   document.querySelectorAll<HTMLInputElement>('[data-contact]').forEach((i) =>
     i.addEventListener('input', () => {
       cv[i.dataset.contact as 'name'] = i.value;
-      if (i.dataset.contact === 'name' && i.value.trim()) showError('');
+      if (i.dataset.contact === 'name' && i.value.trim()) showNameError('');
       changed();
     }));
   document.querySelectorAll<HTMLTextAreaElement>('[data-extra]').forEach((i) =>
@@ -291,10 +385,14 @@ function showError(message: string) {
   document.querySelectorAll('[data-error]').forEach((e) => { e.textContent = message; });
 }
 
+function showNameError(message: string) {
+  find('[data-name-error]').textContent = message;
+}
+
 async function download() {
-  const name = clean(cv.name);
+  const name = toPrintable(cv.name);
   if (!name) {
-    showError('Add your name first.');
+    showNameError(clean(cv.name) ? 'Write your name in Latin letters, as in your passport, so it can be printed.' : 'Add your name first, then download.');
     find<HTMLInputElement>('[data-contact="name"]').focus();
     return;
   }
@@ -316,7 +414,8 @@ async function download() {
     setTimeout(() => URL.revokeObjectURL(url), 60_000);
     const next = find('[data-next]');
     next.hidden = false;
-    next.scrollIntoView({ block: 'center' });
+    next.scrollIntoView({ block: 'start' });
+    find('[data-kept]').hidden = false;
     find('[data-next] h2').focus({ preventScroll: true });
   } catch (error) {
     console.error(error);
@@ -328,24 +427,42 @@ async function download() {
 
 function bindClear() {
   const clear = find<HTMLButtonElement>('[data-clear]');
+  const status = find('[data-cleared]');
   let armed = 0;
   const disarm = () => { clearTimeout(armed); armed = 0; clear.textContent = 'Clear everything'; };
-  clear.addEventListener('click', () => {
-    if (!armed) {
-      clear.textContent = 'Click again to delete your CV';
-      armed = window.setTimeout(disarm, 5000);
-      return;
-    }
+  const wipe = () => {
     disarm();
+    const old = cv;
     cv = blankCv();
     clearTimeout(timer);
     save();
     renderForm();
     drawPreview();
     find('[data-next]').hidden = true;
+    const { note, back } = undoNote('Your CV is deleted from this browser. Any PDF you downloaded is still in your downloads folder.', () => {
+      cv = old;
+      status.replaceChildren();
+      renderForm();
+      changed();
+      clear.focus();
+    });
+    status.replaceChildren(note);
+    note.scrollIntoView({ block: 'center' });
+    back.focus({ preventScroll: true });
+  };
+  find('[data-delete-copy]').addEventListener('click', wipe);
+  clear.addEventListener('click', () => {
+    if (!armed) {
+      clear.textContent = 'Click again to delete your CV';
+      announce('Press again within five seconds to delete your CV.');
+      armed = window.setTimeout(disarm, 5000);
+      return;
+    }
+    wipe();
   });
 }
 
+adoptEarlyTyping();
 bindStaticFields();
 bindClear();
 renderForm();
