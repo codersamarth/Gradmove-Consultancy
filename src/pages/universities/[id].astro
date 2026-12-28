@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import { site } from '../../data/site';
 import GuideLinks from '../../components/GuideLinks.astro';
 import { guidesFor, related, searchText } from '../../data/guides';
-import { programmes, factLabels, formatDate, place, type Programme } from '../../data/universities';
+import { programmes, factLabels, formatDate, place, toeflScale, type Programme } from '../../data/universities';
 export function getStaticPaths() { return programmes.map((p) => ({ params: { id: p.id }, props: { p } })); }
 const { p } = Astro.props as { p: Programme };
 const guides = guidesFor(p);
@@ -17,7 +17,7 @@ const host = (u: string) => new URL(u).hostname.replace(/^www\./, '');
   crumbs={[{ name: 'Universities', path: '/universities' }, ...(country ? [{ name: country.label, path: `/guides/${country.id}` }] : []), { name, path: `/universities/${p.id}` }]}
 >
   <section class="brand"><div class="wrap page-head">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/universities">All programmes</a>{country && <a href={`/guides/${country.id}`}>{country.label}</a>}</nav>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/universities" data-back>All programmes</a>{country && <a href={`/guides/${country.id}`}>{country.label}</a>}</nav>
     <h1>{p.school}</h1>
     <p class="lead">{p.programme} in {place(p)}{p.durationMonths ? `. ${p.durationMonths} months.` : '.'}</p>
   </div></section>
@@ -40,6 +40,7 @@ const host = (u: string) => new URL(u).hostname.replace(/^www\./, '');
                   ) : <p class="value">{f.value}</p>}
                   {f.note && <p>{f.note}</p>}
                   {key === 'entryRequirements' && ukGrade.test(f.value + (f.note ?? '')) && <p>A 2:1, or upper second-class, is a UK degree grade, usually 60 to 69%, and a first is usually 70% or more. Schools publish equivalents by country.</p>}
+                  {key === 'english' && toeflScale(f) && <p>{toeflScale(f)}</p>}
                   <p class="src">{f.intake && <>For {f.intake} entry. </>}<a href={f.source}>{host(f.source)}</a>, checked {formatDate(f.checked)}</p>
                 </>
               ) : <p>Not confirmed. <a href={p.officialUrl}>Check with the school</a></p>}
@@ -67,6 +68,8 @@ const host = (u: string) => new URL(u).hostname.replace(/^www\./, '');
   document.querySelectorAll<HTMLElement>('[data-date]').forEach((el) => {
     if (el.dataset.date! < today) { el.classList.add('past'); el.querySelector('span')!.append(' (closed)'); }
   });
+  // Returns to the list with the search and filters the visitor had set.
+  try { document.querySelector<HTMLAnchorElement>('[data-back]')!.search = sessionStorage.getItem('programme-list') ?? ''; } catch { /* storage blocked */ }
 </script>
 <style>
   .page-head { padding-top: 2rem; } .page-head h1 { margin-top: clamp(1.5rem, 3vw, 3rem); }

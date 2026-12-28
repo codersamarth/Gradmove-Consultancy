@@ -16,6 +16,7 @@
 .finder .results a:hover { background: var(--accent); color: var(--on-accent); }
 .finder .results a > span { min-width: 0; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
 .finder .name strong { display: block; font: 640 clamp(1.6rem, 2.3vw, 2.25rem)/1.05 var(--display); font-stretch: 78%; }
+.finder .results em { display: block; font-style: normal; font-size: 0.9375rem; }
 .finder small { display: block; font-size: 0.9375rem; font-weight: 620; }
 .finder .none { padding: 3rem 1.5rem; text-align: center; background: var(--tint); border-radius: var(--round); }
 .finder .none p { margin: 0 auto 1.25rem; }

@@ -13,7 +13,11 @@ export interface Row {
 }
 const ALL = 'all';
 /** Lower case, no accents, punctuation as spaces, so "st gallen" finds "St.Gallen". */
-const words = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+const words = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[’']s\b/g, '').split(/[^a-z0-9]+/).filter(Boolean)
+  .map((w) => (w === 'masters' ? 'master' : w));
+const joining = new Set(['in', 'of', 'the', 'and', 'at', 'for']);
+/** Part of a word is enough, except "us", which would otherwise match words such as "used". */
+const matches = (typed: string, word: string) => (typed === 'us' ? word === 'us' : word.startsWith(typed));
 const day = (iso: string) => new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(iso));
 
 export default function Finder({ rows, builtOn }: { rows: Row[]; builtOn: string }) {
@@ -28,9 +32,10 @@ export default function Finder({ rows, builtOn }: { rows: Row[]; builtOn: string
   useEffect(() => {
     const p = new URLSearchParams(location.search);
     setQuery(p.get('q') ?? document.getElementById('finder')?.dataset.typed ?? '');
-    setCountry(p.get('country') ?? ALL);
-    setType(p.get('type') ?? ALL);
-    setSort(p.get('sort') ?? 'school');
+    const known = (key: 'country' | 'type') => rows.find((r) => r[key].toLowerCase() === p.get(key)?.toLowerCase())?.[key] ?? ALL;
+    setCountry(known('country'));
+    setType(known('type'));
+    setSort(['deadline', 'length'].find((s) => s === p.get('sort')) ?? 'school');
     setToday(new Date().toLocaleDateString('en-CA'));
     setReady(true);
   }, []);
@@ -41,6 +46,8 @@ export default function Finder({ rows, builtOn }: { rows: Row[]; builtOn: string
     if (country !== ALL) p.set('country', country);
     if (type !== ALL) p.set('type', type);
     if (sort !== 'school') p.set('sort', sort);
+    // Programme pages read this, so "All programmes" returns to the same list.
+    try { sessionStorage.setItem('programme-list', p.size ? `?${p}` : ''); } catch { /* storage blocked */ }
     try { history.replaceState(null, '', p.size ? `?${p}` : location.pathname); } catch { /* sandboxed preview */ }
   }, [ready, query, country, type, sort]);
 
@@ -50,14 +57,17 @@ export default function Finder({ rows, builtOn }: { rows: Row[]; builtOn: string
   ];
   const next = (r: Row) => r.rounds.filter((d) => d.date >= today).sort((a, b) => a.date.localeCompare(b.date))[0];
 
+  // Dated deadlines first, then rolling, closed and not confirmed.
+  const order = (r: Row) => next(r)?.date ?? (r.rounds.length ? '9998' : r.deadline ? '9997' : '9999');
+
   const index = useMemo(() => new Map(rows.map((r) => [r.id, words(r.keywords)])), [rows]);
   const shown = useMemo(() => {
-    const q = words(query);
+    const q = words(query).filter((w) => !joining.has(w));
     return rows
       .filter((r) => (country === ALL || r.country === country) && (type === ALL || r.type === type) &&
-        q.every((w) => index.get(r.id)!.some((k) => k.startsWith(w))))
+        q.every((w) => index.get(r.id)!.some((k) => matches(w, k))))
       .sort((a, b) => sort === 'deadline'
-        ? (next(a)?.date ?? '9999').localeCompare(next(b)?.date ?? '9999') || a.school.localeCompare(b.school)
+        ? order(a).localeCompare(order(b)) || a.school.localeCompare(b.school)
         : sort === 'length' ? (a.months ?? 999) - (b.months ?? 999) || a.school.localeCompare(b.school)
         : a.school.localeCompare(b.school) || a.programme.localeCompare(b.programme));
   }, [rows, query, country, type, sort, today]);
@@ -86,7 +96,7 @@ export default function Finder({ rows, builtOn }: { rows: Row[]; builtOn: string
                     <span><small>Where</small>{r.place}</span>
                     <span><small>Length</small>{r.months ? `${r.months} months` : 'Not confirmed'}</span>
                     <span><small>Tuition</small>{r.tuition ?? 'Not confirmed'}</span>
-                    <span><small>Next deadline</small>{n ? day(n.date) : r.rounds.length ? 'Closed for this intake' : r.deadline ? 'Rolling' : 'Not confirmed'}</span>
+                    <span><small>Next deadline</small>{n ? <>{day(n.date)}{/visa|scholarship|applicants|remain/i.test(n.name) && <em>{n.name}</em>}</> : r.rounds.length ? 'Closed for this intake' : r.deadline ? 'Rolling' : 'Not confirmed'}</span>
                   </a>
                 </li>
               );

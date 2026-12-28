@@ -21,12 +21,14 @@ export const place = (p: Pick<Programme, 'city' | 'country'>) => (/Singapore|Eur
 /** Names people type that the listing doesn't spell out. Initials such as LBS are added automatically. */
 const aliases: [RegExp, string][] = [
   [/^imperial-/, 'Imperial College London'], [/^ucl-/, 'University College London'], [/^cambridge-/, 'JBS University of Cambridge'],
-  [/^st-gallen-/, 'Sankt Gallen'], [/^phbs-/, 'PHBS'], [/^wu-/, 'Wien'], [/^vse-/, 'Praha'], [/^mit-/, 'Massachusetts Institute of Technology'],
+  [/^st-gallen-/, 'Sankt Saint Gallen'], [/^phbs-/, 'PHBS'], [/^wu-/, 'Wien'], [/^vse-/, 'Praha'], [/^mit-/, 'Massachusetts Institute of Technology'],
   [/^berkeley-/, 'University of California'], [/^ucla-/, 'University of California'], [/^sjtu-/, 'SJTU'], [/^iimb-/, 'IIM Bangalore'], [/^oxford-/, 'SBS'],
+  [/-mfe$/, 'MFE'], [/^nova-/, 'SBE Lisboa'], [/^catolica-/, 'Lisboa'], [/^bocconi-/, 'Milano'], [/^kellogg-/, 'Northwestern University'],
 ];
+const countryNames: Record<string, string> = { UK: 'United Kingdom England Britain', USA: 'US United States of America' };
 /** Everything the search box on /universities matches against. */
 export const keywords = (p: Programme) => [
-  p.school, p.programme, p.type, p.type === 'MiM' ? 'Master in Management' : 'Masters Finance', p.city, p.country, p.summary,
+  p.school, p.programme, p.type, p.type === 'MiM' ? 'Master in Management' : 'Masters Finance MFin MiF', p.city, p.country, countryNames[p.country] ?? '', p.summary,
   p.school.replace(/\(.*?\)/g, '').split(/\s+/).filter((w) => /^[A-Z]/.test(w)).map((w) => w[0]).join(''),
   JSON.stringify(p.facts).includes('CEMS') ? 'CEMS' : '',
   ...aliases.filter(([id]) => id.test(p.id)).map(([, names]) => names),
@@ -34,3 +36,12 @@ export const keywords = (p: Programme) => [
 
 export const formatDate = (iso: string) =>
   new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(iso));
+
+/** TOEFL moved to a 1 to 6 scale on 21 January 2026. Explains a lone TOEFL score where the school's own wording doesn't. */
+export const toeflScale = (f: Fact) => {
+  const score = f.value.match(/TOEFL(?: iBT)? (\d+(?:\.\d)?)/)?.[1];
+  if (!score || /scale/.test(f.value + (f.note ?? ''))) return null;
+  return Number(score) <= 6
+    ? 'This TOEFL score is on the new 1 to 6 scale, used since 21 January 2026.'
+    : 'This TOEFL score is on the old scale out of 120. Tests taken since 21 January 2026 use a 1 to 6 scale, so ask the school what it accepts.';
+};
