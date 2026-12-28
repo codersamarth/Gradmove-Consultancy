@@ -14,15 +14,28 @@ export const toPrintable = (s: string) => clean([...clean(s)].filter((c) => prin
 
 const weakOpeners = /^(responsible for|helped|assisted|worked (?:on|with)|was (?:involved|part|tasked)|involved in|participated in|duties included|tasked with|supported)\b/i;
 
+/** What to tell someone whose text won't appear in full on the CV, or an empty string. */
+export function fieldWarning(value: string, limit: number, isName = false): string {
+  const bad = unprintable(value);
+  if (bad.length) {
+    const list = bad.slice(0, 8).join(' ');
+    if (isName) return `Our CV font can’t print ${list}. Write your name in Latin letters, as in your passport.`;
+    if (bad.every((c) => /\p{Sc}/u.test(c))) return `Our CV font can’t print ${list}. Write the currency code instead, such as BDT or TRY.`;
+    return `Our CV font can’t print ${list}, so it’ll be left out.`;
+  }
+  return limit > 0 && value.length >= limit ? `That’s the limit of ${limit} characters, so anything after this was cut.` : '';
+}
+
 /** One short prompt for a bullet, or null when there is nothing obvious to fix. */
-export function bulletHint(raw: string): string | null {
+export function bulletHint(raw: string, section?: string): string | null {
   const s = clean(raw);
   if (s.length < 12) return null;
   const weak = s.match(weakOpeners);
   if (weak) return `“${weak[0]}” hides your part. Start with what you did: built, led, cut, won.`;
   if (/\b(I|my)\b/.test(s)) return 'CV bullets leave out “I” and “my”.';
   if (s.length > 230) return 'This runs past two lines. Could it be two bullets, or shorter?';
-  if (!/\d|\b(one|two|three|four|five|six|seven|eight|nine|ten|first|half|double|doubled|tripled)\b/i.test(s))
+  // Module lists and awards often have no number to give.
+  if (section !== 'education' && !/\d|\b(one|two|three|four|five|six|seven|eight|nine|ten|first|half|double|doubled|tripled)\b/i.test(s))
     return 'Could you add a number? How many, how much, or from what to what?';
   return null;
 }

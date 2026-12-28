@@ -33,7 +33,7 @@ interface SectionCopy {
 
 export const sectionCopy: Record<SectionKey, SectionCopy> = {
   education: {
-    tip: 'Most recent first. Give your grade, and your rank if it’s a good one.',
+    tip: 'Most recent first. Give your grade, and your rank if it’s a good one. Schools see your transcript, so don’t hide a low grade. Put a stronger recent result beside it.',
     weak: 'Studied a range of economics modules and achieved good grades.',
     strong: 'Ranked 6th of 180 in second year; dissertation on how bus fares affect youth employment.',
     add: 'Add another school',
@@ -41,7 +41,7 @@ export const sectionCopy: Record<SectionKey, SectionCopy> = {
     placeholders: { org: 'Northfield University', title: 'BSc Economics, First Class (expected)', start: 'Sep 2024', end: 'Jul 2027' },
   },
   experience: {
-    tip: 'Say what you did, then what changed because of it. Two or three bullets for each role is enough.',
+    tip: 'Say what you did, then what changed because of it. Two or three bullets for each role is enough. Shops, call centres, factories and family firms all count. If you run your own business, name it and put “Founder” as your role.',
     weak: 'Responsible for helping the team with pricing analysis.',
     strong: 'Built a pricing model for a 12-store grocer that found £85,000 in yearly margin.',
     add: 'Add another role',

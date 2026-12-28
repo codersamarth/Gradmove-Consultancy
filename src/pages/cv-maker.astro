@@ -22,7 +22,7 @@ const contact = [
       <div class="stack">
         <h1>Make your Master’s CV, free.</h1>
         <p class="lead">Fill in each slot, watch your CV take shape, and download it as a PDF. There’s no login and no watermark.</p>
-        <p>Your details stay in this browser. We never see them.</p>
+        <p><span data-saved>Your draft saves in this browser as you type, so you can come back to it.</span> We never see it. On a shared computer, delete it when you’re done.</p>
         <a class="button" href="#make">Start my CV</a>
       </div>
       <dl class="cv-facts">
@@ -45,7 +45,8 @@ const contact = [
               {contact.map((c) => (
                 <div class:list={['cv-field', c.key === 'name' && 'wide']}>
                   <label for={`cv-${c.key}`}>{c.label}</label>
-                  <input id={`cv-${c.key}`} data-contact={c.key} type={c.type} autocomplete={c.auto as 'name'} placeholder={c.placeholder} maxlength="200" />
+                  <input id={`cv-${c.key}`} data-contact={c.key} type={c.type} autocomplete={c.auto as 'name'} placeholder={c.placeholder} maxlength="200" aria-describedby={c.key === 'name' ? 'cv-name-error' : undefined} />
+                  {c.key === 'name' && <p class="cv-error" id="cv-name-error" data-name-error role="alert"></p>}
                 </div>
               ))}
             </div>
@@ -82,6 +83,7 @@ const contact = [
             <p class="cv-error" data-error role="alert"></p>
             <p><span data-saved>Your draft is saved in this browser so you can come back to it.</span> On a shared computer, clear it when you’re done.</p>
             <button class="cv-quiet" type="button" data-clear>Clear everything</button>
+            <div data-cleared></div>
           </div>
         </form>
 
@@ -91,7 +93,6 @@ const contact = [
             <button class="button" type="button" data-download>Download PDF</button>
           </div>
           <p class="cv-error" data-error></p>
-          <p class="cv-error" data-unprintable hidden></p>
           <div class="cv-sheet">
             <span class="cv-tag" data-example hidden>Invented example</span>
             <div data-pages></div>
@@ -101,11 +102,19 @@ const contact = [
       <div class="cv-mobile" data-shortcut><a class="button" href="#cv-preview">See my CV</a></div>
     </section>
 
+    <p class="sr" data-announce role="status"></p>
     <section class="wrap cv-next" data-next hidden>
+      <div class="cv-done">
+        <h2 tabindex="-1">Your CV has downloaded.</h2>
+        <div data-kept>
+          <p>A copy of your details is still saved in this browser.</p>
+          <button class="cv-quiet" type="button" data-delete-copy>Delete it from this browser</button>
+        </div>
+      </div>
       <div class="brand">
-        <h2 tabindex="-1">Your CV is formatted. Is it positioned?</h2>
+        <h2>It’s formatted. Is it positioned?</h2>
         <div class="stack">
-          <p class="lead">Layout is the easy part. Get your CV reviewed by a professional who works on Master’s applications.</p>
+          <p class="lead">Layout is the easy part. Get your CV reviewed by Samarth Lakhanpal, who advises Master’s applicants one to one.</p>
           <a class="button" href="/services#cv-review">See the CV review</a>
           <p>Not sure which service fits? <a href={site.booking}>Ask us</a>.</p>
         </div>
@@ -176,6 +185,8 @@ const contact = [
   .cv-maker button.button:disabled { opacity: 0.7; cursor: progress; }
   .cv-error { color: var(--cv-warning); font-weight: 600; }
   .cv-error:empty { display: none; }
+  .cv-field .cv-error, .cv-bullet .cv-error { grid-column: 1 / -1; margin-top: 0.4rem; font-size: 0.9375rem; line-height: 1.4; }
+  .cv-undo { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; margin-bottom: 1rem; padding: 0.25rem 1rem; background: var(--cv-soft); border-radius: var(--cv-radius); max-width: none; }
 
   .cv-preview { position: sticky; top: 5.5rem; scroll-margin-top: 5.5rem; }
   .cv-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 0.75rem; }
@@ -193,6 +204,8 @@ const contact = [
   .cv-next { padding-block: clamp(2.5rem, 5vw, 4.5rem); }
   .cv-next .brand { display: grid; grid-template-columns: 1.1fr 1fr; gap: 1.5rem clamp(2rem, 5vw, 5rem); padding: clamp(1.75rem, 4vw, 3.75rem); border-radius: var(--round); }
   .cv-next[hidden] { display: none; }
+  .cv-next { scroll-margin-top: 4.5rem; }
+  .cv-done { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 0.75rem 3rem; margin-bottom: 2rem; }
   .cv-next h2:focus { outline: none; }
 
   @media (max-width: 860px) {
