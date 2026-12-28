@@ -1,60 +1,71 @@
+/* Colour schemes. Change the default by editing data-scheme on <html> in Base.astro. */
+:root, [data-scheme='blue'] {
+  --ground: #ffffff; --tint: #e7ebff; --brand: #2032d6; --brand-deep: #1624a8; --on-brand: #ffffff;
+  --ink: #0b1040; --accent: #ffb169; --accent-deep: #ffc894; --on-accent: #0b1040; --mark: #ffd9ae;
+}
+[data-scheme='plum'] {
+  --tint: #f8e8ee; --brand: #56124a; --brand-deep: #3f0b36; --on-brand: #ffffff;
+  --ink: #2a0823; --accent: #ff9d86; --accent-deep: #ffb7a5; --on-accent: #2a0823; --mark: #ffd2c4;
+}
+[data-scheme='gold'] {
+  --tint: #f3eee2; --brand: #17130c; --brand-deep: #000000; --on-brand: #ffffff;
+  --ink: #17130c; --accent: #e3b34f; --accent-deep: #f0c873; --on-accent: #17130c; --mark: #f6dd9b;
+}
 :root {
   color-scheme: light;
-  --ground: #f2f6f1;
-  --paper: #ffffff;
-  --tint: #dce8dd;
-  --green: #0b4d38;
-  --green-deep: #083a2a;
-  --ink: #0d241b;
-  --mark: #ffe14a;
-  --sans: 'Schibsted Grotesk Variable', 'Helvetica Neue', Arial, sans-serif;
+  --display: 'Anybody Variable', 'Arial Narrow', Arial, sans-serif;
+  --sans: 'Instrument Sans Variable', 'Helvetica Neue', Arial, sans-serif;
   --serif: 'Literata Variable', Georgia, serif;
-  --gutter: clamp(1.125rem, 4vw, 3.5rem);
-  --band: clamp(4.5rem, 9vw, 8.5rem);
+  --gutter: clamp(1.125rem, 3.8vw, 4rem);
+  --band: clamp(4.5rem, 9vw, 9rem);
+  --round: clamp(1rem, 1.8vw, 1.75rem);
 }
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 6rem; -webkit-text-size-adjust: 100%; }
-body {
-  margin: 0; background: var(--ground); color: var(--ink);
-  font: 400 1.0625rem/1.6 var(--sans); -webkit-font-smoothing: antialiased;
-}
+html { scroll-behavior: smooth; scroll-padding-top: 7rem; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 400 1.0625rem/1.55 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
 h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
-h1, h2, h3 { font-weight: 700; letter-spacing: -0.028em; line-height: 1.06; text-wrap: balance; }
-h1 { font-size: clamp(2.5rem, 6.4vw, 5.5rem); letter-spacing: -0.042em; line-height: 1; }
-h2 { font-size: clamp(1.95rem, 4vw, 3.25rem); }
-h3 { font-size: clamp(1.25rem, 1.8vw, 1.5rem); line-height: 1.2; letter-spacing: -0.018em; }
-p { text-wrap: pretty; max-width: 65ch; }
+h1, h2 { font-family: var(--display); font-stretch: 78%; font-weight: 640; letter-spacing: -0.012em; line-height: 1.02; text-wrap: balance; }
+h1 { font-size: clamp(2.9rem, 8.2vw, 8.25rem); line-height: 0.98; }
+h2 { font-size: clamp(2.35rem, 5.2vw, 5rem); }
+h3 { font-size: clamp(1.25rem, 1.7vw, 1.5rem); font-weight: 650; line-height: 1.2; letter-spacing: -0.012em; }
+/* The Astryx reset on /universities sets these on every tag, so restate that they inherit. */
+h1, h2, h3, p, li, dt, dd, small, strong, label { color: inherit; }
+p, li, dt, dd, small, strong, a, label { font-family: inherit; }
+p { text-wrap: pretty; max-width: 62ch; }
 img { display: block; max-width: 100%; height: auto; }
-a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
+a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
-:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
-.dark :focus-visible { outline-color: var(--mark); }
+button, input, select { font: inherit; }
+:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; border-radius: 0.25rem; }
+.brand :focus-visible { outline-color: var(--accent); }
 
-.wrap { width: 100%; max-width: 84rem; margin-inline: auto; padding-inline: var(--gutter); }
+.wrap { width: 100%; max-width: 96rem; margin-inline: auto; padding-inline: var(--gutter); }
 .band { padding-block: var(--band); }
-.dark { background: var(--green); color: #fff; }
+.brand { background: var(--brand); color: var(--on-brand); }
 .tint { background: var(--tint); }
-.paper { background: var(--paper); }
-.lead { font-size: clamp(1.125rem, 1.5vw, 1.3125rem); line-height: 1.5; }
-.stack > * + * { margin-top: 1.1rem; }
+.lead { font-size: clamp(1.1875rem, 1.6vw, 1.5rem); line-height: 1.42; }
+.stack > * + * { margin-top: 1rem; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 2rem clamp(2rem, 6vw, 7rem); }
+@media (max-width: 900px) { .two { grid-template-columns: minmax(0, 1fr); } }
 
 .button {
-  display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem;
-  padding: 0.75rem 1.5rem; border-radius: 0.375rem; background: var(--green); color: #fff;
-  font-weight: 650; line-height: 1.2; text-decoration: none; touch-action: manipulation;
-  transition: background-color 0.15s;
+  display: inline-flex; align-items: center; justify-content: center; min-height: 3.5rem; padding: 0.8rem 1.6rem;
+  border: 0; border-radius: 999px; background: var(--brand); color: var(--on-brand); font-weight: 620; font-size: 1.0625rem; line-height: 1.2;
+  text-decoration: none; cursor: pointer; touch-action: manipulation; transition: background-color 0.18s, transform 0.18s;
 }
-.button:hover { background: var(--green-deep); }
-.dark .button { background: var(--mark); color: var(--ink); }
-.dark .button:hover { background: #fff; }
-.text-link { display: inline-block; padding-block: 0.6rem; font-weight: 600; }
+.button:hover { background: var(--brand-deep); }
+.button:active { transform: scale(0.98); }
+.brand .button, .button.accent { background: var(--accent); color: var(--on-accent); }
+.brand .button:hover, .button.accent:hover { background: var(--accent-deep); }
+.text-link { display: inline-block; padding-block: 0.65rem; font-weight: 620; }
+.panel { border-radius: var(--round); padding: clamp(1.5rem, 3vw, 3rem); }
 
-.page-head { padding-block: clamp(3rem, 7vw, 6.5rem) clamp(2.5rem, 5vw, 4.5rem); }
-.page-head h1 { max-width: 17ch; }
-.page-head .lead { margin-top: 1.75rem; max-width: 52ch; }
-
-.skip { position: absolute; left: 1rem; top: -5rem; z-index: 20; }
+.page-head { padding-block: clamp(3rem, 6vw, 6rem) clamp(3rem, 6vw, 6rem); }
+.page-head h1 { font-size: clamp(2.9rem, 7.2vw, 7rem); max-width: 14ch; }
+.page-head .lead { margin-top: 1.5rem; max-width: 46ch; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: 1rem; top: -6rem; z-index: 30; }
 .skip:focus { top: 1rem; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

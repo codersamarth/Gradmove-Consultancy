@@ -17,15 +17,20 @@ npm run build    # writes dist/
 | Prices and what each service includes | `src/data/services.ts` |
 | Testimonials | `src/data/testimonials.ts` |
 | Booking link, email, social links, menu | `src/data/site.ts` |
+| Blog posts | add a Markdown file to `src/content/blog/`; copy the heading block from an existing post |
+| University facts | `src/data/universities.json`; every fact carries its source link and the date it was checked |
 | Colours and type | `src/styles/global.css` |
-| The CV example on the homepage | `src/components/MarkedUpCv.astro` |
+| The CV exercise on the homepage | `src/components/FixTheCv.astro` |
 
 A service with `price: null` shows "Quoted in writing after your free call". Set it to a full, all-in price to show that instead.
 
+A university fact set to `null` shows "Not confirmed. Check with the school". Leave it that way rather than guessing.
+
 ## Design rules
 
-- Sans type is GradMove's voice. Serif type is only for applicants' own words.
-- Yellow is a highlighter: use it to mark something up, or for the main button on green.
+- Colours come from the scheme named by `data-scheme` on `<html>` in `src/layouts/Base.astro`: `blue`, `plum` or `gold`. If you change it, update `theme-color`, `public/favicon.svg` and `public/share.png` to match.
+- Anybody (narrow, heavy) is for headlines, Instrument Sans for everything GradMove says, and Literata only for applicants' own words.
+- The accent colour marks the main action on a page. The university filters use [Astryx](https://github.com/meta/astryx) and load only on that page.
 - No unexplained numbers, countdowns or guarantees.
 
 ## Deploy

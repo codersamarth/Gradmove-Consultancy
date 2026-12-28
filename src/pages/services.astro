@@ -4,14 +4,14 @@ import { site } from '../data/site';
 import { services, quoteMessage } from '../data/services';
 ---
 <Base title="Services and fees | GradMove" description="CV review, application review, end-to-end support and future-cycle mentorship for MiM and MSc applicants. See what each includes and how fees work.">
-  <section class="wrap page-head">
+  <section class="brand"><div class="wrap page-head">
     <h1>Pick the help you need, and no more.</h1>
     <p class="lead">Everything starts with a free 30-minute call. If you’re not sure which service fits, that’s what the call is for.</p>
-  </section>
-  <section class="paper">
+  </div></section>
+  <section>
     <div class="wrap list">
       {services.map((s) => (
-        <article id={s.id}>
+        <article id={s.id} class="panel tint">
           <div>
             <h2>{s.name}</h2>
             <p>{s.summary}</p>
@@ -30,7 +30,7 @@ import { services, quoteMessage } from '../data/services';
       ))}
     </div>
   </section>
-  <section class="band">
+  <section class="tail">
     <div class="wrap qa">
       <h2>Before you pay</h2>
       <dl>
@@ -45,14 +45,14 @@ import { services, quoteMessage } from '../data/services';
   </section>
 </Base>
 <style>
-  article { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.2fr) minmax(0, 0.75fr); gap: 1.5rem clamp(2rem, 5vw, 5rem); padding-block: clamp(2.75rem, 5.5vw, 5rem); }
-  .list { padding-block: clamp(1rem, 2vw, 2rem); }
-  h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); }
+  article { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.2fr) minmax(0, 0.75fr); gap: 1.5rem clamp(2rem, 5vw, 5rem); scroll-margin-top: 7rem; } article + article { margin-top: clamp(0.75rem, 1.4vw, 1.25rem); }
+  .list { padding-block: clamp(2rem, 4vw, 4rem) var(--band); } .tail { padding-bottom: var(--band); }
+  h2 { font-size: clamp(2.2rem, 3.8vw, 3.6rem); }
   article h2 + p { margin-top: 1rem; font-size: 1.125rem; max-width: 36ch; }
   h3 { font-size: 1.125rem; margin-bottom: 0.75rem; }
   article ul { list-style: disc; padding-left: 1.15rem; }
   article li + li { margin-top: 0.45rem; }
-  article li::marker { color: var(--green); }
+  article li::marker { color: var(--brand); }
   .ex { margin-top: 0.9rem; }
   .price { font-size: 1.75rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.15; }
   .fee .text-link { margin-top: 0.4rem; }

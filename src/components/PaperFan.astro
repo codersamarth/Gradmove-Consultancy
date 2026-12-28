@@ -1,0 +1,60 @@
+---
+// The pieces of an application, spread out like papers on a desk. Decorative: text is invented.
+---
+<div class="fan" role="img" aria-label="Five parts of an application spread out: CV, essay, reference, interview notes and an offer letter">
+  <div class="sheet cv" aria-hidden="true">
+    <b>Curriculum vitae</b>
+    <p><strong>Finance Society</strong><br />Grew weekly readers from <mark>40 to 310</mark> in two terms.</p>
+    <p><strong>Retail internship</strong><br />Found why returns doubled on Mondays, and <mark>fixed it</mark>.</p>
+    <p><strong>Languages</strong><br />English, Hindi, some French.</p>
+  </div>
+  <div class="sheet essay" aria-hidden="true">
+    <b>Why this programme?</b>
+    <p>The shop closed on a Tuesday. <mark>I was nineteen and had kept its books for two years.</mark></p>
+    <p>I had every number that showed it coming, and no idea how to make anyone listen.</p>
+    <p>That’s the gap I want to close.</p>
+  </div>
+  <div class="sheet offer" aria-hidden="true">
+    <b>Your application</b>
+    <p class="big">We’re pleased to offer you a place.</p>
+    <p>Please reply by the date below to accept.</p>
+  </div>
+  <div class="sheet ref" aria-hidden="true">
+    <b>Reference</b>
+    <p>I’ve taught for eleven years. <mark>She is the only student who has changed my mind in a seminar.</mark></p>
+    <p>She did it with one question, asked politely.</p>
+  </div>
+  <div class="sheet notes" aria-hidden="true">
+    <b>Interview practice</b>
+    <p>“Tell me about a time you failed.”</p>
+    <p>Too rehearsed. <mark>Start with the moment, not the lesson.</mark></p>
+    <p>Second try: much better.</p>
+  </div>
+</div>
+<style>
+  .fan { position: relative; height: clamp(15.5rem, 27vw, 27rem); margin-inline: auto; max-width: 84rem; }
+  .sheet {
+    --w: clamp(10.5rem, 20.5vw, 19.5rem); position: absolute; left: 50%; bottom: 0; width: var(--w); aspect-ratio: 0.78;
+    margin-left: calc(var(--w) / -2); padding: clamp(0.9rem, 1.7vw, 1.75rem); border-radius: 0.375rem; background: #fff; color: var(--ink);
+    font: 400 clamp(0.75rem, 1.18vw, 1.125rem)/1.45 var(--serif); transform-origin: 50% 160%;
+    transform: translateX(var(--x)) translateY(var(--y)) rotate(var(--r)); box-shadow: 0 0 0 1px rgb(0 0 0 / 0.06), 0 1.25rem 2.5rem -1.25rem rgb(0 0 0 / 0.45);
+  }
+  .sheet b { display: block; font: 650 1em/1.2 var(--sans); margin-bottom: 0.9em; }
+  .sheet p + p { margin-top: 0.75em; }
+  .cv { --x: -178%; --y: 17%; --r: -9deg; } .essay { --x: -90%; --y: 8%; --r: -4deg; }
+  .offer { --x: 0%; --y: 5%; --r: 1deg; z-index: 2; background: var(--accent); color: var(--on-accent); }
+  .ref { --x: 90%; --y: 9%; --r: 5deg; z-index: 1; } .notes { --x: 178%; --y: 18%; --r: 10deg; }
+  .big { font: 640 2em/1.03 var(--display); font-stretch: 78%; }
+  mark { background: var(--mark); color: inherit; }
+  @media (max-width: 700px) {
+    .fan { height: 17.5rem; }
+    .cv, .notes { display: none; }
+    .essay { --x: -62%; --y: 8%; --r: -8deg; } .ref { --x: 62%; --y: 8%; --r: 8deg; } .offer { --y: 3%; }
+  }
+  /* One entrance: the papers are dealt out from the middle. */
+  @media (prefers-reduced-motion: no-preference) {
+    .sheet { animation: deal 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+    .essay, .ref { animation-delay: 0.08s; } .cv, .notes { animation-delay: 0.16s; }
+    @keyframes deal { from { transform: translateX(0) translateY(55%) rotate(0deg); } }
+  }
+</style>

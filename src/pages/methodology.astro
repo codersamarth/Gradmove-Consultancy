@@ -10,11 +10,11 @@ const steps = [
 ];
 ---
 <Base title="How it works | GradMove" description="Six steps from a free strategy call to choosing between offers. See what happens at each stage of a GradMove MiM or MSc application.">
-  <section class="wrap page-head">
+  <section class="brand"><div class="wrap page-head">
     <h1>You do the thinking. We make sure it’s hard enough.</h1>
     <p class="lead">The process takes time on purpose. You’ll be asked to think and explain, not handed answers, so the application holds up when someone questions it.</p>
-  </section>
-  <section class="paper">
+  </div></section>
+  <section>
     <ol class="wrap steps">
       {steps.map(([name, what, result]) => (
         <li>
@@ -25,7 +25,7 @@ const steps = [
       ))}
     </ol>
   </section>
-  <section class="band">
+  <section class="tint band">
     <div class="wrap fit">
       <h2>This suits you if</h2>
       <ul>
@@ -41,8 +41,8 @@ const steps = [
   .page-head h1 { max-width: 14em; }
   .steps { counter-reset: step; padding-block: clamp(1.5rem, 3vw, 3rem); }
   .steps li { counter-increment: step; display: grid; grid-template-columns: 4.5rem minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 0.95fr); gap: 0.75rem clamp(1.5rem, 3.5vw, 3.5rem); padding-block: clamp(1.75rem, 3.4vw, 3rem); align-items: baseline; }
-  .steps li::before { content: counter(step); font-size: clamp(2.5rem, 4.5vw, 4rem); font-weight: 700; letter-spacing: -0.05em; line-height: 1; color: var(--green); }
-  .steps h2 { font-size: clamp(1.5rem, 2.4vw, 2rem); }
+  .steps li::before { content: counter(step); font: 680 clamp(3.25rem, 6vw, 6rem)/0.9 var(--display); font-stretch: 78%; color: var(--brand); }
+  .steps h2 { font-size: clamp(1.9rem, 3vw, 2.75rem); }
   .steps p { font-size: 1.125rem; }
   mark { background: var(--mark); color: inherit; padding: 0.1em 0.3em; margin-left: -0.3em; -webkit-box-decoration-break: clone; box-decoration-break: clone; font-weight: 600; }
   .fit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: 1.5rem clamp(2rem, 5vw, 5rem); }

@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import Finder from '../../components/Finder.tsx';
+import { programmes, place } from '../../data/universities';
+const rows = programmes.map((p) => ({
+  id: p.id, school: p.school, programme: p.programme, type: p.type, city: p.city, country: p.country, place: place(p), months: p.durationMonths,
+  tuition: p.facts.tuition?.value ?? null, amount: p.facts.tuition?.amount ?? null, deadline: p.facts.deadlines?.value ?? null, rounds: p.facts.deadlines?.rounds ?? [],
+}));
+---
+<Base title="Compare MiM and MSc programmes | GradMove" description="Compare tuition, deadlines and entry requirements for top Master in Management and MSc programmes. Every fact links to the school’s own page.">
+  <section class="brand"><div class="wrap page-head">
+    <h1>Find a programme that fits.</h1>
+    <p class="lead">Tuition, deadlines and entry requirements in one place. Every fact links to the school’s own page and shows when we checked it.</p>
+  </div></section>
+  <section class="wrap band"><Finder client:load rows={rows} builtOn={new Date().toISOString().slice(0, 10)} /></section>
+  <section class="wrap note"><p>GradMove isn’t affiliated with these schools. A listing doesn’t mean we’ve placed a client there. Schools change their details, so confirm on their site before you apply.</p></section>
+</Base>
+<style>.band { padding-top: clamp(2rem, 4vw, 4rem); padding-bottom: 2.5rem; } .note { padding-bottom: var(--band); }</style>

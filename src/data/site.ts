@@ -8,7 +8,9 @@ export const site = {
 };
 
 export const nav = [
-  { href: '/methodology', label: 'How it works' },
-  { href: '/services', label: 'Services and fees' },
-  { href: '/about', label: 'About Samarth' },
+  { href: '/services', label: 'Services' },
+  { href: '/universities', label: 'Universities' },
+  { href: '/cv-maker', label: 'CV maker' },
+  { href: '/blog', label: 'Blog' },
+  { href: '/about', label: 'About' },
 ];

@@ -9,10 +9,17 @@
     "preview": "astro preview"
   },
   "dependencies": {
+    "@astrojs/react": "^7.1.11",
     "@astrojs/sitemap": "^3.7.8",
+    "@astryxdesign/core": "^0.7.36",
+    "@astryxdesign/theme-neutral": "^0.7.36",
+    "@fontsource-variable/anybody": "^6.0.1",
+    "@fontsource-variable/instrument-sans": "^6.0.0",
     "@fontsource-variable/literata": "^6.0.2",
-    "@fontsource-variable/schibsted-grotesk": "^6.0.1",
+    "@stylexjs/stylex": "^0.19.2",
     "astro": "^7.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "sharp": "^0.35.6"
   }
 }

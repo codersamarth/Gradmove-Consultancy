@@ -1,0 +1,1758 @@
+[
+  {
+    "id": "insead-mim",
+    "school": "INSEAD",
+    "programme": "Master in Management",
+    "type": "MiM",
+    "city": "Fontainebleau and Singapore",
+    "country": "France",
+    "durationMonths": 14,
+    "officialUrl": "https://www.insead.edu/master-programmes/master-management",
+    "summary": "A 14-month, full-time programme taught across INSEAD's campuses in France and Singapore.",
+    "facts": {
+      "tuition": {
+        "value": "€57,870",
+        "intake": "2027",
+        "source": "https://www.insead.edu/master-programmes/master-management/financing",
+        "checked": "2026-12-28",
+        "amount": 57870,
+        "currency": "EUR",
+        "amountBasis": "Whole programme"
+      },
+      "applicationFee": {
+        "value": "€180",
+        "intake": "2027",
+        "source": "https://www.insead.edu/master-programmes/master-management/admissions",
+        "checked": "2026-12-27"
+      },
+      "entryRequirements": {
+        "value": "A bachelor's degree or equivalent",
+        "intake": "2027",
+        "source": "https://www.insead.edu/master-programmes/master-management/admissions",
+        "checked": "2026-12-27"
+      },
+      "tests": {
+        "value": "GMAT or GRE required. No minimum score.",
+        "intake": null,
+        "source": "https://www.insead.edu/master-programmes/master-management/faqs",
+        "checked": "2026-12-28",
+        "note": "INSEAD suggests roughly the 60th percentile in Verbal and the 66th in Quantitative and Data Insights on the GMAT Focus, or 80% and above in both GRE sections."
+      },
+      "english": {
+        "value": "An accepted English test, or a degree taught entirely in English",
+        "intake": null,
+        "source": "https://www.insead.edu/master-programmes/master-management/faqs",
+        "checked": "2026-12-28",
+        "note": "Native English speakers must show practical knowledge of a second language."
+      },
+      "workExperience": {
+        "value": "Not required. Some exposure to business is valued.",
+        "intake": "2027",
+        "source": "https://www.insead.edu/master-programmes/master-management/admissions",
+        "checked": "2026-12-27"
+      },
+      "deadlines": {
+        "value": "Four rounds, October to April",
+        "intake": "2027",
+        "source": "https://www.insead.edu/master-programmes/master-management/admissions",
+        "checked": "2026-12-27",
+        "rounds": [
+          {
+            "name": "Round 1",
+            "date": "2026-10-06"
+          },
+          {
+            "name": "Round 2",
+            "date": "2026-12-08"
+          },
+          {
+            "name": "Round 3",
+            "date": "2027-02-23"
+          },
+          {
+            "name": "Round 4",
+            "date": "2027-04-27"
+          }
+        ]
+      },
+      "classSize": {
+        "value": "296 students",
+        "intake": null,
+        "source": "https://www.insead.edu/master-programmes/master-management",
+        "checked": "2026-12-28",
+        "note": "Class of 2028."
+      },
+      "classProfile": {
+        "value": "54 nationalities, 45% women, average age 23, average 11 months of work or internship experience",
+        "intake": null,
+        "source": "https://www.insead.edu/master-programmes/master-management",
+        "checked": "2026-12-28",
+        "note": "Class of 2028."
+      },
+      "startDate": {
+        "value": "August 2027",
+        "intake": "2027",
+        "source": "https://www.insead.edu/master-programmes/master-management/admissions",
+        "checked": "2026-12-27"
+      }
+    }
+  },
+  {
+    "id": "lse-global-mim",
+    "school": "London School of Economics (LSE)",
+    "programme": "Global Master's in Management",
+    "type": "MiM",
+    "city": "London",
+    "country": "UK",
+    "durationMonths": 24,
+    "officialUrl": "https://www.lse.ac.uk/study-at-lse/graduate/global-masters-management",
+    "summary": "A two-year programme with an optional CEMS or MBA exchange route in the second year.",
+    "facts": {
+      "tuition": {
+        "value": "£44,200 for year one, then £44,000 (provisional) for year two",
+        "intake": "2027",
+        "source": "https://www.lse.ac.uk/study-at-lse/graduate/global-masters-management",
+        "checked": "2026-12-28",
+        "note": "Home and overseas students pay the same.",
+        "amount": 88200,
+        "currency": "GBP",
+        "amountBasis": "Both years added together. The second-year fee is provisional."
+      },
+      "applicationFee": null,
+      "entryRequirements": {
+        "value": "A first or upper second-class bachelor's degree, or international equivalent, in any discipline",
+        "intake": "2027",
+        "source": "https://www.lse.ac.uk/study-at-lse/graduate/global-masters-management",
+        "checked": "2026-12-28"
+      },
+      "tests": {
+        "value": "GMAT or GRE required unless you hold a UK degree",
+        "intake": "2027",
+        "source": "https://www.lse.ac.uk/study-at-lse/graduate/global-masters-management",
+        "checked": "2026-12-28"
+      },
+      "english": {
+        "value": "IELTS 7.0 overall with 6.5 in each part, or an accepted equivalent",
+        "intake": "2027",
+        "source": "https://www.lse.ac.uk/study-at-lse/Graduate/Prospective-students/Entry-requirements/English-language-requirements",
+        "checked": "2026-12-28"
+      },
+      "workExperience": {
+        "value": "Not required. Applicants with three months to more than five years are welcome.",
+        "intake": "2027",
+        "source": "https://www.lse.ac.uk/study-at-lse/graduate/global-masters-management",
+        "checked": "2026-12-28"
+      },
+      "deadlines": {
+        "value": "Rolling admissions, no fixed deadline",
+        "intake": "2027",
+        "source": "https://www.lse.ac.uk/study-at-lse/graduate/global-masters-management",
+        "checked": "2026-12-28",
+        "note": "The deadline for LSE needs-based funding is 22 April 2027.",
+        "rounds": []
+      },
+      "classSize": {
+        "value": "101 students",
+        "intake": "2025",
+        "source": "https://www.lse.ac.uk/study-at-lse/graduate/global-masters-management",
+        "checked": "2026-12-28",
+        "note": "657 applications for 101 places in 2025."
+      },
+      "classProfile": null,
+      "startDate": {
+        "value": "September 2027",
+        "intake": "2027",
+        "source": "https://www.lse.ac.uk/study-at-lse/graduate/global-masters-management",
+        "checked": "2026-12-28"
+      }
+    }
+  },
+  {
+    "id": "lse-mim",
+    "school": "London School of Economics (LSE)",
+    "programme": "Master's in Management",
+    "type": "MiM",
+    "city": "London",
+    "country": "UK",
+    "durationMonths": 12,
+    "officialUrl": "https://www.lse.ac.uk/study-at-lse/graduate/masters-in-management",
+    "summary": "A one-year management master's for recent graduates from any academic background.",
+    "facts": {
+      "tuition": {
+        "value": "£44,900",
+        "intake": "2027",
+        "source": "https://www.lse.ac.uk/study-at-lse/graduate/masters-in-management",
+        "checked": "2026-12-28",
+        "note": "Home and overseas students pay the same.",
+        "amount": 44900,
+        "currency": "GBP",
+        "amountBasis": "Whole programme"
+      },
+      "applicationFee": null,
+      "entryRequirements": {
+        "value": "An upper second-class (2:1) degree or above, or international equivalent",
+        "intake": "2027",
+        "source": "https://www.lse.ac.uk/study-at-lse/graduate/masters-in-management",
+        "checked": "2026-12-28"
+      },
+      "tests": {
+        "value": "GMAT or GRE required unless you studied for a UK degree taught entirely in the UK",
+        "intake": "2027",
+        "source": "https://www.lse.ac.uk/study-at-lse/Graduate/Prospective-students/Entry-requirements/GRE-and-GMAT",
+        "checked": "2026-12-28"
+      },
+      "english": {
+        "value": "IELTS 7.0 overall with 6.5 in each part, or an accepted equivalent",
+        "intake": "2027",
+        "source": "https://www.lse.ac.uk/study-at-lse/Graduate/Prospective-students/Entry-requirements/English-language-requirements",
+        "checked": "2026-12-28"
+      },
+      "workExperience": {
+        "value": "Less than 12 months is ideal, but not required",
+        "intake": "2027",
+        "source": "https://www.lse.ac.uk/study-at-lse/graduate/masters-in-management",
+        "checked": "2026-12-28"
+      },
+      "deadlines": {
+        "value": "Rolling admissions, no fixed deadline",
+        "intake": "2027",
+        "source": "https://www.lse.ac.uk/study-at-lse/graduate/masters-in-management",
+        "checked": "2026-12-28",
+        "rounds": []
+      },
+      "classSize": {
+        "value": "102 students",
+        "intake": "2025",
+        "source": "https://www.lse.ac.uk/study-at-lse/graduate/masters-in-management",
+        "checked": "2026-12-28",
+        "note": "1,031 applications for 102 places in 2025."
+      },
+      "classProfile": null,
+      "startDate": {
+        "value": "September 2027, after online preparation from July",
+        "intake": "2027",
+        "source": "https://www.lse.ac.uk/study-at-lse/graduate/masters-in-management",
+        "checked": "2026-12-28"
+      }
+    }
+  },
+  {
+    "id": "imperial-mim",
+    "school": "Imperial Business School",
+    "programme": "MSc in Management",
+    "type": "MiM",
+    "city": "London",
+    "country": "UK",
+    "durationMonths": 12,
+    "officialUrl": "https://www.imperial.ac.uk/business-school/study/masters/management/",
+    "summary": "A one-year management master's with an option to extend to 16 months for a placement or exchange.",
+    "facts": {
+      "tuition": {
+        "value": "£51,000",
+        "intake": "2027",
+        "source": "https://www.imperial.ac.uk/business-school/study/masters/management/",
+        "checked": "2026-12-28",
+        "note": "Extending to 16 months costs a further £1,500.",
+        "amount": 51000,
+        "currency": "GBP",
+        "amountBasis": "12-month programme"
+      },
+      "applicationFee": {
+        "value": "£125",
+        "intake": "2027",
+        "source": "https://www.imperial.ac.uk/business-school/study/masters/management/",
+        "checked": "2026-12-28"
+      },
+      "entryRequirements": {
+        "value": "A first or upper second-class degree, or international equivalent, in any discipline",
+        "intake": "2027",
+        "source": "https://www.imperial.ac.uk/business-school/study/masters/management/",
+        "checked": "2026-12-28"
+      },
+      "tests": {
+        "value": "GMAT or GRE strongly recommended, not required",
+        "intake": "2027",
+        "source": "https://www.imperial.ac.uk/business-school/study/masters/management/",
+        "checked": "2026-12-28",
+        "note": "Any GMAT submitted needs an overall percentile of at least 55%."
+      },
+      "english": {
+        "value": "IELTS 7.0 overall with 6.5 in each part, TOEFL iBT 5.0, or Duolingo 125",
+        "intake": "2027",
+        "source": "https://www.imperial.ac.uk/business-school/study/masters/management/",
+        "checked": "2026-12-28",
+        "note": "TOEFL scores from before 21 January 2026 use the old scale, with a minimum of 100."
+      },
+      "workExperience": {
+        "value": "For recent graduates. More than two years is considered case by case.",
+        "intake": "2027",
+        "source": "https://www.imperial.ac.uk/business-school/study/masters/management/",
+        "checked": "2026-12-28"
+      },
+      "deadlines": {
+        "value": "Four rounds, September to April",
+        "intake": "2027",
+        "source": "https://www.imperial.ac.uk/business-school/study/masters/management/",
+        "checked": "2026-12-28",
+        "rounds": [
+          {
+            "name": "Round 1",
+            "date": "2026-09-29"
+          },
+          {
+            "name": "Round 2",
+            "date": "2027-01-06"
+          },
+          {
+            "name": "Round 3",
+            "date": "2027-03-10"
+          },
+          {
+            "name": "Round 4",
+            "date": "2027-04-28"
+          }
+        ]
+      },
+      "classSize": {
+        "value": "268 students",
+        "intake": null,
+        "source": "https://www.imperial.ac.uk/business-school/study/masters/management/",
+        "checked": "2026-12-28",
+        "note": "Class of 2027."
+      },
+      "classProfile": {
+        "value": "54 nationalities, 49% women",
+        "intake": null,
+        "source": "https://www.imperial.ac.uk/business-school/study/masters/management/",
+        "checked": "2026-12-28",
+        "note": "Class of 2027."
+      },
+      "startDate": {
+        "value": "August 2027",
+        "intake": "2027",
+        "source": "https://www.imperial.ac.uk/business-school/study/masters/management/",
+        "checked": "2026-12-28"
+      }
+    }
+  },
+  {
+    "id": "essec-mim",
+    "school": "ESSEC Business School",
+    "programme": "Master in Management",
+    "type": "MiM",
+    "city": "Cergy and Singapore",
+    "country": "France",
+    "durationMonths": 24,
+    "officialUrl": "https://www.essec.edu/en/program/master-in-management-admission-with-degree/",
+    "summary": "A flexible two to three-year programme, with a one-year intensive track for applicants who already have experience.",
+    "facts": {
+      "tuition": {
+        "value": "€57,490 for the flexible track, or €43,580 for the one-year intensive track",
+        "intake": "2027",
+        "source": "https://www.essec.edu/en/program/master-in-management-admission-with-degree/",
+        "checked": "2026-12-28",
+        "amount": 57490,
+        "currency": "EUR",
+        "amountBasis": "Flexible track, including registration and service fees"
+      },
+      "applicationFee": {
+        "value": "€180",
+        "intake": "2027",
+        "source": "https://www.essec.edu/en/program/master-in-management-admission-with-degree/",
+        "checked": "2026-12-28"
+      },
+      "entryRequirements": {
+        "value": "At least a three-year bachelor's degree in any field, finished or in progress. Applicants must be under 32.",
+        "intake": "2027",
+        "source": "https://www.essec.edu/en/program/master-in-management-admission-with-degree/",
+        "checked": "2026-12-28",
+        "note": "The intensive track also asks for at least 10 weeks of academic experience outside France."
+      },
+      "tests": {
+        "value": "GMAT, GRE, TAGE MAGE or CAT required",
+        "intake": "2027",
+        "source": "https://www.essec.edu/en/program/master-in-management-admission-with-degree/",
+        "checked": "2026-12-28",
+        "note": "CAT is for Indian applicants. ESSEC publishes no minimum score."
+      },
+      "english": {
+        "value": "IELTS 6.5, TOEFL iBT 95 (or 5 on the new scale), TOEIC 850 or Cambridge B2 First 175",
+        "intake": "2027",
+        "source": "https://www.essec.edu/en/program/master-in-management-admission-with-degree/",
+        "checked": "2026-12-28",
+        "note": "Waived after at least three years of full-time study entirely in English."
+      },
+      "workExperience": {
+        "value": "Little or none needed for the flexible track. At least six months for the intensive track.",
+        "intake": "2027",
+        "source": "https://www.essec.edu/en/program/master-in-management-admission-with-degree/",
+        "checked": "2026-12-28"
+      },
+      "deadlines": {
+        "value": "Four rounds, October to April",
+        "intake": "2027",
+        "source": "https://www.essec.edu/en/program/master-in-management-admission-with-degree/",
+        "checked": "2026-12-28",
+        "note": "Each closes at noon, Paris time.",
+        "rounds": [
+          {
+            "name": "Round 1",
+            "date": "2026-10-07"
+          },
+          {
+            "name": "Round 2",
+            "date": "2026-11-26"
+          },
+          {
+            "name": "Round 3",
+            "date": "2027-02-17"
+          },
+          {
+            "name": "Round 4",
+            "date": "2027-04-19"
+          }
+        ]
+      },
+      "classSize": null,
+      "classProfile": {
+        "value": "More than 50 nationalities, 50% women, average age 23",
+        "intake": null,
+        "source": "https://www.essec.edu/en/program/master-in-management-admission-with-degree/",
+        "checked": "2026-12-28"
+      },
+      "startDate": null
+    }
+  },
+  {
+    "id": "lbs-mim",
+    "school": "London Business School",
+    "programme": "Masters in Management",
+    "type": "MiM",
+    "city": "London",
+    "country": "UK",
+    "durationMonths": 12,
+    "officialUrl": "https://www.london.edu/masters-degrees/masters-in-management",
+    "summary": "A 12 to 16-month, in-person management master's in London.",
+    "facts": {
+      "tuition": {
+        "value": "£54,950",
+        "intake": "2027",
+        "source": "https://www.london.edu/masters-degrees/masters-in-management/fees-financing-and-scholarships",
+        "checked": "2026-12-28",
+        "note": "A £200 Student Association fee is charged on top.",
+        "amount": 54950,
+        "currency": "GBP",
+        "amountBasis": "Whole programme"
+      },
+      "applicationFee": {
+        "value": "£125",
+        "intake": "2027",
+        "source": "https://www.london.edu/masters-degrees/masters-in-management/apply",
+        "checked": "2026-12-27"
+      },
+      "entryRequirements": {
+        "value": "A UK first or 2:1, or a GPA of 3.3 or above, in any subject",
+        "intake": "2027",
+        "source": "https://www.london.edu/masters-degrees/masters-in-management/apply",
+        "checked": "2026-12-27"
+      },
+      "tests": {
+        "value": "GMAT or GRE required. No minimum, but a GMAT of 555 or above is recommended.",
+        "intake": "2027",
+        "source": "https://www.london.edu/masters-degrees/masters-in-management/apply",
+        "checked": "2026-12-28"
+      },
+      "english": {
+        "value": "IELTS, TOEFL, Cambridge, PTE Academic or Duolingo for non-native speakers",
+        "intake": "2027",
+        "source": "https://www.london.edu/masters-degrees/masters-in-management/apply",
+        "checked": "2026-12-28",
+        "note": "The minimum scores weren't confirmed."
+      },
+      "workExperience": {
+        "value": "Up to two years after graduating",
+        "intake": null,
+        "source": "https://www.london.edu/programmes/masters-courses/masters-in-management/class-profiles",
+        "checked": "2026-12-27"
+      },
+      "deadlines": {
+        "value": "Four stages, October to May",
+        "intake": "2027",
+        "source": "https://www.london.edu/masters-degrees/masters-in-management/apply",
+        "checked": "2026-12-28",
+        "note": "LBS encourages scholarship applicants to apply by 8 March.",
+        "rounds": [
+          {
+            "name": "Stage 1",
+            "date": "2026-10-05"
+          },
+          {
+            "name": "Stage 2",
+            "date": "2027-01-06"
+          },
+          {
+            "name": "Stage 3",
+            "date": "2027-03-08"
+          },
+          {
+            "name": "Stage 4",
+            "date": "2027-05-04"
+          }
+        ]
+      },
+      "classSize": {
+        "value": "295 students",
+        "intake": null,
+        "source": "https://www.london.edu/programmes/masters-courses/masters-in-management/class-profiles",
+        "checked": "2026-12-27",
+        "note": "Class of 2027."
+      },
+      "classProfile": {
+        "value": "54 nationalities, 49% women",
+        "intake": null,
+        "source": "https://www.london.edu/programmes/masters-courses/masters-in-management/class-profiles",
+        "checked": "2026-12-27",
+        "note": "Class of 2027."
+      },
+      "startDate": {
+        "value": "16 August 2027",
+        "intake": "2027",
+        "source": "https://www.london.edu/masters-degrees/masters-in-management",
+        "checked": "2026-12-28"
+      }
+    }
+  },
+  {
+    "id": "hec-mim",
+    "school": "HEC Paris",
+    "programme": "Master in Management",
+    "type": "MiM",
+    "city": "Jouy-en-Josas (Paris)",
+    "country": "France",
+    "durationMonths": 18,
+    "officialUrl": "https://www.hec.edu/en/master-s-programs/master-management",
+    "summary": "HEC's flagship management master's, described as an 18-month programme and billed over two academic years.",
+    "facts": {
+      "tuition": {
+        "value": "€58,970, plus €2,500 for international students from outside the EU",
+        "intake": "2027",
+        "source": "https://www.hec.edu/en/master-s-programs/master-management/fees-and-financing",
+        "checked": "2026-12-28",
+        "note": "An optional gap year adds a further €2,985. Fees are indicative.",
+        "amount": 58970,
+        "currency": "EUR",
+        "amountBasis": "Two years, before the €2,500 international supplement"
+      },
+      "applicationFee": {
+        "value": "€180",
+        "intake": "2027",
+        "source": "https://www.hec.edu/en/master-s-programs/master-management/fees-and-financing",
+        "checked": "2026-12-28"
+      },
+      "entryRequirements": {
+        "value": "At least a three-year bachelor's degree in any field",
+        "intake": "2027",
+        "source": "https://www.hec.edu/en/master-s-programs/master-management/admissions",
+        "checked": "2026-12-28"
+      },
+      "tests": {
+        "value": "GMAT, GRE or TAGE MAGE required. No minimum score.",
+        "intake": null,
+        "source": "https://www.hec.edu/en/master-s-programs/master-management/faq",
+        "checked": "2026-12-28",
+        "note": "HEC gives averages of 645 to 655 on the GMAT Focus, 320 on the GRE and 440 on the TAGE MAGE."
+      },
+      "english": {
+        "value": "A test at C1 level: TOEFL, IELTS, Cambridge or TOEIC",
+        "intake": null,
+        "source": "https://www.hec.edu/en/master-s-programs/master-management/faq",
+        "checked": "2026-12-28",
+        "note": "Native speakers and holders of a degree taught entirely in English can be exempt."
+      },
+      "workExperience": {
+        "value": "Less than three years",
+        "intake": null,
+        "source": "https://www.hec.edu/en/master-s-programs/master-management/faq",
+        "checked": "2026-12-28"
+      },
+      "deadlines": {
+        "value": "Four rounds, October to April",
+        "intake": "2027",
+        "source": "https://www.hec.edu/en/master-s-programs/master-management/admissions",
+        "checked": "2026-12-28",
+        "note": "These are the direct admission dates. The Join a School in France route has its own.",
+        "rounds": [
+          {
+            "name": "Round 1",
+            "date": "2026-10-07"
+          },
+          {
+            "name": "Round 2",
+            "date": "2026-11-26"
+          },
+          {
+            "name": "Round 3",
+            "date": "2027-02-17"
+          },
+          {
+            "name": "Round 4",
+            "date": "2027-04-28"
+          }
+        ]
+      },
+      "classSize": null,
+      "classProfile": {
+        "value": "52 nationalities",
+        "intake": null,
+        "source": "https://www.hec.edu/en/master-s-programs/master-management",
+        "checked": "2026-12-28",
+        "note": "From a 2024 graduation survey."
+      },
+      "startDate": {
+        "value": "September 2027",
+        "intake": "2027",
+        "source": "https://www.hec.edu/en/master-s-programs/master-management/admissions",
+        "checked": "2026-12-28"
+      }
+    }
+  },
+  {
+    "id": "ie-mim",
+    "school": "IE Business School",
+    "programme": "Master in Management",
+    "type": "MiM",
+    "city": "Madrid",
+    "country": "Spain",
+    "durationMonths": 15,
+    "officialUrl": "https://www.ie.edu/business-school/programs/masters/master-in-management/admissions-fees/",
+    "summary": "A 15-month, full-time programme in Madrid with September and January intakes.",
+    "facts": {
+      "tuition": {
+        "value": "€52,500 for September, €50,000 for January",
+        "intake": null,
+        "source": "https://www.ie.edu/business-school/programs/masters/master-in-management/admissions-fees/",
+        "checked": "2026-12-28",
+        "note": "A one-off €1,200 contribution to the IE Foundation is extra. The page doesn't name the intake year.",
+        "amount": 52500,
+        "currency": "EUR",
+        "amountBasis": "September intake"
+      },
+      "applicationFee": {
+        "value": "€150",
+        "intake": null,
+        "source": "https://www.ie.edu/business-school/programs/masters/master-in-management/admissions-fees/",
+        "checked": "2026-12-28"
+      },
+      "entryRequirements": {
+        "value": "A bachelor's degree from an accredited university, finished before the programme starts",
+        "intake": null,
+        "source": "https://www.ie.edu/business-school/programs/masters/master-in-management/admissions-fees/",
+        "checked": "2026-12-28"
+      },
+      "tests": {
+        "value": "GMAT, GRE or IE's own admission test (ieGAT) required",
+        "intake": null,
+        "source": "https://www.ie.edu/business-school/programs/masters/master-in-management/admissions-fees/",
+        "checked": "2026-12-28"
+      },
+      "english": {
+        "value": "IELTS 7.0, TOEFL 100, Duolingo 130 or Cambridge Advanced",
+        "intake": null,
+        "source": "https://www.ie.edu/business-school/programs/masters/master-in-management/admissions-fees/",
+        "checked": "2026-12-28",
+        "note": "IE recommends IELTS 7.5 or TOEFL 105."
+      },
+      "workExperience": {
+        "value": "None required. Aimed at people with up to three years.",
+        "intake": null,
+        "source": "https://www.ie.edu/business-school/programs/masters/master-in-management/",
+        "checked": "2026-12-28"
+      },
+      "deadlines": {
+        "value": "Rolling admissions, no fixed deadline",
+        "intake": null,
+        "source": "https://www.ie.edu/business-school/programs/masters/master-in-management/admissions-fees/",
+        "checked": "2026-12-28",
+        "rounds": []
+      },
+      "classSize": null,
+      "classProfile": {
+        "value": "43 or more nationalities, 91% international, 39% women, average age 24",
+        "intake": null,
+        "source": "https://www.ie.edu/business-school/programs/masters/master-in-management/",
+        "checked": "2026-12-28"
+      },
+      "startDate": {
+        "value": "September or January",
+        "intake": null,
+        "source": "https://www.ie.edu/business-school/programs/masters/master-in-management/admissions-fees/",
+        "checked": "2026-12-28"
+      }
+    }
+  },
+  {
+    "id": "escp-mim",
+    "school": "ESCP Business School",
+    "programme": "Master in Management",
+    "type": "MiM",
+    "city": "Paris and other European campuses",
+    "country": "France",
+    "durationMonths": 24,
+    "officialUrl": "https://escp.eu/programmes/master-in-management",
+    "summary": "A two to three-year programme taught across ESCP's European campuses.",
+    "facts": {
+      "tuition": {
+        "value": "€28,800 a year for non-European students, €25,100 for European students",
+        "intake": "2027",
+        "source": "https://escp.eu/programmes/master-in-management",
+        "checked": "2026-12-28",
+        "note": "Includes €2,900 of additional fees a year. The London campus costs a further €1,200.",
+        "amount": 57600,
+        "currency": "EUR",
+        "amountBasis": "Two years at the non-European rate"
+      },
+      "applicationFee": {
+        "value": "€180",
+        "intake": "2027",
+        "source": "https://escp.eu/programmes/master-in-management",
+        "checked": "2026-12-28"
+      },
+      "entryRequirements": {
+        "value": "A bachelor's degree in any discipline, after at least three years of study",
+        "intake": "2027",
+        "source": "https://escp.eu/programmes/master-in-management",
+        "checked": "2026-12-26"
+      },
+      "tests": {
+        "value": "GMAT, GRE, CAT or TAGE MAGE required. No minimum score.",
+        "intake": "2027",
+        "source": "https://escp.eu/programmes/master-in-management",
+        "checked": "2026-12-28"
+      },
+      "english": {
+        "value": "IELTS 6.5, TOEFL iBT 4.5, TOEIC 900 or Cambridge 175",
+        "intake": "2027",
+        "source": "https://escp.eu/programmes/master-in-management",
+        "checked": "2026-12-28"
+      },
+      "workExperience": {
+        "value": "Not required",
+        "intake": "2027",
+        "source": "https://escp.eu/programmes/master-in-management",
+        "checked": "2026-12-26"
+      },
+      "deadlines": {
+        "value": "Four rounds, October to May",
+        "intake": "2027",
+        "source": "https://escp.eu/programmes/master-in-management",
+        "checked": "2026-12-28",
+        "note": "These are the direct admission dates. Round 4 is only for students who studied outside France.",
+        "rounds": [
+          {
+            "name": "Round 1",
+            "date": "2026-10-22"
+          },
+          {
+            "name": "Round 2",
+            "date": "2027-01-14"
+          },
+          {
+            "name": "Round 3",
+            "date": "2027-03-11"
+          },
+          {
+            "name": "Round 4",
+            "date": "2027-05-04"
+          }
+        ]
+      },
+      "classSize": {
+        "value": "About 1,300 students",
+        "intake": null,
+        "source": "https://escp.eu/programmes/master-in-management",
+        "checked": "2026-12-26"
+      },
+      "classProfile": {
+        "value": "57 nationalities, 50% women, average age 22",
+        "intake": null,
+        "source": "https://escp.eu/programmes/master-in-management",
+        "checked": "2026-12-26"
+      },
+      "startDate": {
+        "value": "September 2027",
+        "intake": "2027",
+        "source": "https://escp.eu/programmes/master-in-management",
+        "checked": "2026-12-28"
+      }
+    }
+  },
+  {
+    "id": "st-gallen-sim",
+    "school": "University of St.Gallen (HSG)",
+    "programme": "Strategy and International Management (SIM)",
+    "type": "MiM",
+    "city": "St. Gallen",
+    "country": "Switzerland",
+    "durationMonths": 18,
+    "officialUrl": "https://www.unisg.ch/en/studying/programmes/master/strategy-and-international-management-sim/",
+    "summary": "A three-semester strategy and management master's with a small class.",
+    "facts": {
+      "tuition": {
+        "value": "CHF 3,557.50 a semester for foreign students, CHF 1,524.50 for Swiss students",
+        "intake": "2026",
+        "source": "https://www.unisg.ch/en/studying/studying-at-hsg/costs-of-an-hsg-degree/",
+        "checked": "2026-12-28",
+        "note": "Rates in force from autumn 2026. They may change for 2027.",
+        "amount": 10672.5,
+        "currency": "CHF",
+        "amountBasis": "Three semesters at the foreign student rate"
+      },
+      "applicationFee": {
+        "value": "CHF 268",
+        "intake": null,
+        "source": "https://www.unisg.ch/en/studying/admission/admission-master/strategy-and-international-management/",
+        "checked": "2026-12-28"
+      },
+      "entryRequirements": {
+        "value": "A bachelor's degree in business or economics with 180 ECTS credits, including at least 60 in business or economics and 6 in mathematics or statistics",
+        "intake": null,
+        "source": "https://www.unisg.ch/en/studying/admission/admission-master/strategy-and-international-management/",
+        "checked": "2026-12-28",
+        "note": "Holders of a consecutive bachelor's and master's in another subject can also apply. Graduates of universities of applied sciences face an extra minimum grade."
+      },
+      "tests": {
+        "value": "GMAT or GRE counts for 20% of the selection score. No minimum is published.",
+        "intake": null,
+        "source": "https://www.unisg.ch/en/studying/admission/admission-master/strategy-and-international-management/",
+        "checked": "2026-12-28"
+      },
+      "english": {
+        "value": "C1 level recommended. No certificate needed to apply.",
+        "intake": null,
+        "source": "https://www.unisg.ch/en/studying/admission/admission-master/strategy-and-international-management/",
+        "checked": "2026-12-28"
+      },
+      "workExperience": {
+        "value": "Counts for 25% of the selection score, with proof",
+        "intake": null,
+        "source": "https://www.unisg.ch/en/studying/admission/admission-master/strategy-and-international-management/",
+        "checked": "2026-12-28"
+      },
+      "deadlines": {
+        "value": "Four rounds, November to April",
+        "intake": "2027",
+        "source": "https://www.unisg.ch/en/studying/admission/admission-master/strategy-and-international-management/",
+        "checked": "2026-12-28",
+        "note": "The page gives days and months only. The years are worked out for an autumn 2027 start.",
+        "rounds": [
+          {
+            "name": "Round 1",
+            "date": "2026-11-04"
+          },
+          {
+            "name": "Round 2",
+            "date": "2027-01-31"
+          },
+          {
+            "name": "Round 3",
+            "date": "2027-03-31"
+          },
+          {
+            "name": "Round 4",
+            "date": "2027-04-30"
+          }
+        ]
+      },
+      "classSize": {
+        "value": "Described as small, with no figure given",
+        "intake": null,
+        "source": "https://www.unisg.ch/en/studying/programmes/master/strategy-and-international-management-sim/curriculum/",
+        "checked": "2026-12-28"
+      },
+      "classProfile": null,
+      "startDate": {
+        "value": "Early September (week 36)",
+        "intake": null,
+        "source": "https://www.unisg.ch/en/studying/admission/admission-master/strategy-and-international-management/",
+        "checked": "2026-12-28"
+      }
+    }
+  },
+  {
+    "id": "bocconi-im",
+    "school": "Bocconi University",
+    "programme": "MSc in International Management",
+    "type": "MiM",
+    "city": "Milan",
+    "country": "Italy",
+    "durationMonths": 24,
+    "officialUrl": "https://www.unibocconi.it/en/programs/master-science/international-management",
+    "summary": "A two-year, English-taught management master's with CEMS and double degree options.",
+    "facts": {
+      "tuition": {
+        "value": "€19,300 a year",
+        "intake": "2027",
+        "source": "https://www.unibocconi.it/en/applying-bocconi/master-science-and-ma-programs/fees",
+        "checked": "2026-12-28",
+        "note": "Partial waivers of 20% and 60% exist. A €365 graduation fee is extra.",
+        "amount": 38600,
+        "currency": "EUR",
+        "amountBasis": "Two years at the 2027-28 rate"
+      },
+      "applicationFee": {
+        "value": "€100",
+        "intake": "2027",
+        "source": "https://www.unibocconi.it/en/applying-bocconi/master-science-and-ma-programs/application-and-admissions/admissions",
+        "checked": "2026-12-28"
+      },
+      "entryRequirements": {
+        "value": "A bachelor's degree finished by October 2027",
+        "intake": "2027",
+        "source": "https://www.unibocconi.it/en/applying-bocconi/master-science-and-ma-programs/application-and-admissions/admissions",
+        "checked": "2026-12-28"
+      },
+      "tests": {
+        "value": "GMAT, GRE or Bocconi's own test required",
+        "intake": "2027",
+        "source": "https://www.unibocconi.it/en/applying-bocconi/master-science-and-ma-programs/application-and-admissions/admissions",
+        "checked": "2026-12-28"
+      },
+      "english": {
+        "value": "Not needed to apply. Proof is due by the enrolment deadline, and by the end of June 2027 at the latest.",
+        "intake": "2027",
+        "source": "https://www.unibocconi.it/en/applying-bocconi/master-science-and-ma-programs/application-and-admissions/admissions",
+        "checked": "2026-12-28"
+      },
+      "workExperience": null,
+      "deadlines": {
+        "value": "Four rounds, October to April",
+        "intake": "2027",
+        "source": "https://www.unibocconi.it/en/applying-bocconi/master-science-and-ma-programs/application-and-admissions/admissions",
+        "checked": "2026-12-28",
+        "note": "For international candidates. Each closes at 3pm, Italian time.",
+        "rounds": [
+          {
+            "name": "Round 1",
+            "date": "2026-10-29"
+          },
+          {
+            "name": "Round 2",
+            "date": "2027-01-26"
+          },
+          {
+            "name": "Round 3",
+            "date": "2027-03-11"
+          },
+          {
+            "name": "Round 4",
+            "date": "2027-04-29"
+          }
+        ]
+      },
+      "classSize": null,
+      "classProfile": null,
+      "startDate": null
+    }
+  },
+  {
+    "id": "esade-mim",
+    "school": "Esade Business School",
+    "programme": "MSc in International Management",
+    "type": "MiM",
+    "city": "Barcelona",
+    "country": "Spain",
+    "durationMonths": 12,
+    "officialUrl": "https://www.esade.edu/master-of-science/en/program/masters-in-international-management",
+    "summary": "A full-time programme lasting one academic year.",
+    "facts": {
+      "tuition": {
+        "value": "€39,000",
+        "intake": "2027",
+        "source": "https://www.esade.edu/master-of-science/en/program/masters-in-international-management/fees-and-financing",
+        "checked": "2026-12-28",
+        "amount": 39000,
+        "currency": "EUR",
+        "amountBasis": "Whole programme"
+      },
+      "applicationFee": {
+        "value": "€150",
+        "intake": "2027",
+        "source": "https://www.esade.edu/master-of-science/en/program/masters-in-international-management/admissions",
+        "checked": "2026-12-28"
+      },
+      "entryRequirements": {
+        "value": "A bachelor's degree or equivalent. Final-year students can apply.",
+        "intake": "2027",
+        "source": "https://www.esade.edu/master-of-science/en/program/masters-in-international-management/admissions",
+        "checked": "2026-12-28"
+      },
+      "tests": {
+        "value": "GMAT, GRE or Esade's own test required",
+        "intake": "2027",
+        "source": "https://www.esade.edu/master-of-science/en/program/masters-in-international-management/admissions",
+        "checked": "2026-12-28",
+        "note": "Esade gives averages of about 615 on the current GMAT and 160 Verbal and 162 Quantitative on the GRE."
+      },
+      "english": {
+        "value": "IELTS 7.0, TOEFL iBT 100 or Duolingo 130",
+        "intake": "2027",
+        "source": "https://www.esade.edu/master-of-science/en/program/masters-in-international-management/admissions",
+        "checked": "2026-12-28"
+      },
+      "workExperience": {
+        "value": "Not required. Esade points people with more than two years to its MBA.",
+        "intake": "2027",
+        "source": "https://www.esade.edu/master-of-science/en/program/masters-in-international-management/admissions",
+        "checked": "2026-12-28"
+      },
+      "deadlines": {
+        "value": "Nine rounds, September to June",
+        "intake": "2027",
+        "source": "https://www.esade.edu/master-of-science/en/program/masters-in-international-management/admissions",
+        "checked": "2026-12-28",
+        "rounds": [
+          {
+            "name": "Round 1",
+            "date": "2026-09-30"
+          },
+          {
+            "name": "Round 2",
+            "date": "2026-11-18"
+          },
+          {
+            "name": "Round 3",
+            "date": "2027-01-13"
+          },
+          {
+            "name": "Round 4",
+            "date": "2027-02-17"
+          },
+          {
+            "name": "Round 5",
+            "date": "2027-03-17"
+          },
+          {
+            "name": "Round 6",
+            "date": "2027-04-21"
+          },
+          {
+            "name": "Round 7",
+            "date": "2027-05-12"
+          },
+          {
+            "name": "Round 8",
+            "date": "2027-06-02"
+          },
+          {
+            "name": "Round 9",
+            "date": "2027-06-30"
+          }
+        ]
+      },
+      "classSize": null,
+      "classProfile": {
+        "value": "Nearly 40 nationalities",
+        "intake": null,
+        "source": "https://esade.edu/master-of-science/en/programme/esade-master-in-international-management/class-profile",
+        "checked": "2026-12-28",
+        "note": "Recent cohorts across Esade's MSc programmes."
+      },
+      "startDate": {
+        "value": "September 2027",
+        "intake": "2027",
+        "source": "https://www.esade.edu/master-of-science/en/program/masters-in-international-management",
+        "checked": "2026-12-28"
+      }
+    }
+  },
+  {
+    "id": "cambridge-mphil-management",
+    "school": "Cambridge Judge Business School",
+    "programme": "MPhil in Management",
+    "type": "MiM",
+    "city": "Cambridge",
+    "country": "UK",
+    "durationMonths": 9,
+    "officialUrl": "https://www.jbs.cam.ac.uk/masters-degrees/mphil-management/",
+    "summary": "A nine-month management course for graduates of subjects other than business.",
+    "facts": {
+      "tuition": {
+        "value": "£45,018",
+        "intake": "2027",
+        "source": "https://www.postgraduate.study.cam.ac.uk/courses/directory/bmjbmpmgt/finance",
+        "checked": "2026-12-28",
+        "note": "The same for home and overseas students.",
+        "amount": 45018,
+        "currency": "GBP",
+        "amountBasis": "Whole programme"
+      },
+      "applicationFee": {
+        "value": "£85",
+        "intake": "2027",
+        "source": "https://www.jbs.cam.ac.uk/masters-degrees/mphil-management/apply/",
+        "checked": "2026-12-27"
+      },
+      "entryRequirements": {
+        "value": "A UK first-class honours degree or equivalent, in a subject other than business or management",
+        "intake": "2027",
+        "source": "https://www.jbs.cam.ac.uk/masters-degrees/mphil-management/apply/",
+        "checked": "2026-12-27"
+      },
+      "tests": {
+        "value": "GMAT and GRE not required",
+        "intake": "2027",
+        "source": "https://www.jbs.cam.ac.uk/masters-degrees/mphil-management/apply/",
+        "checked": "2026-12-27"
+      },
+      "english": {
+        "value": "IELTS 7.5 overall with 7.0 in each part, or a TOEFL equivalent",
+        "intake": "2027",
+        "source": "https://www.jbs.cam.ac.uk/masters-degrees/mphil-management/apply/",
+        "checked": "2026-12-27"
+      },
+      "workExperience": {
+        "value": "None needed. Applicants should have less than one year.",
+        "intake": "2027",
+        "source": "https://www.postgraduate.study.cam.ac.uk/courses/directory/bmjbmpmgt",
+        "checked": "2026-12-27"
+      },
+      "deadlines": {
+        "value": "One deadline, 25 February 2027",
+        "intake": "2027",
+        "source": "https://www.postgraduate.study.cam.ac.uk/courses/directory/bmjbmpmgt",
+        "checked": "2026-12-28",
+        "rounds": [
+          {
+            "name": "Deadline",
+            "date": "2027-02-25"
+          }
+        ]
+      },
+      "classSize": {
+        "value": "40 students",
+        "intake": null,
+        "source": "https://www.jbs.cam.ac.uk/programmes/mphil-management/class-profile/",
+        "checked": "2026-12-28",
+        "note": "The page doesn't name the class year."
+      },
+      "classProfile": {
+        "value": "19 nationalities, 50% women, average age 23",
+        "intake": null,
+        "source": "https://www.jbs.cam.ac.uk/programmes/mphil-management/class-profile/",
+        "checked": "2026-12-28",
+        "note": "The page doesn't name the class year."
+      },
+      "startDate": {
+        "value": "1 October 2027",
+        "intake": "2027",
+        "source": "https://www.postgraduate.study.cam.ac.uk/courses/directory/bmjbmpmgt",
+        "checked": "2026-12-28"
+      }
+    }
+  },
+  {
+    "id": "warwick-mim",
+    "school": "Warwick Business School",
+    "programme": "MSc Management",
+    "type": "MiM",
+    "city": "Coventry",
+    "country": "UK",
+    "durationMonths": 12,
+    "officialUrl": "https://www.wbs.ac.uk/courses/masters/management/",
+    "summary": "A one-year management master's open to graduates of any discipline.",
+    "facts": {
+      "tuition": {
+        "value": "£41,500 for EU and international students, £33,200 for UK students",
+        "intake": "2027",
+        "source": "https://www.wbs.ac.uk/courses/masters/management/",
+        "checked": "2026-12-28",
+        "amount": 41500,
+        "currency": "GBP",
+        "amountBasis": "Whole programme, international rate"
+      },
+      "applicationFee": {
+        "value": "£75",
+        "intake": "2027",
+        "source": "https://www.wbs.ac.uk/courses/masters/management/",
+        "checked": "2026-12-28"
+      },
+      "entryRequirements": {
+        "value": "A UK 2:1 or overseas equivalent, in any subject",
+        "intake": "2027",
+        "source": "https://www.wbs.ac.uk/courses/masters/management/requirements/",
+        "checked": "2026-12-28"
+      },
+      "tests": null,
+      "english": {
+        "value": "IELTS 7.0 overall, with at most two parts at 6.0 or 6.5",
+        "intake": "2027",
+        "source": "https://www.wbs.ac.uk/courses/masters/management/requirements/",
+        "checked": "2026-12-28"
+      },
+      "workExperience": {
+        "value": "None required. Warwick points people with three or more years to its MBA.",
+        "intake": "2027",
+        "source": "https://www.wbs.ac.uk/courses/masters/management/requirements/",
+        "checked": "2026-12-28"
+      },
+      "deadlines": {
+        "value": "One deadline, 2 August 2027",
+        "intake": "2027",
+        "source": "https://www.wbs.ac.uk/courses/masters/management/",
+        "checked": "2026-12-28",
+        "note": "Warwick advises applying as early as possible.",
+        "rounds": [
+          {
+            "name": "Deadline",
+            "date": "2027-08-02"
+          }
+        ]
+      },
+      "classSize": null,
+      "classProfile": null,
+      "startDate": {
+        "value": "September 2027",
+        "intake": "2027",
+        "source": "https://www.wbs.ac.uk/courses/masters/management/",
+        "checked": "2026-12-28"
+      }
+    }
+  },
+  {
+    "id": "ucl-mim",
+    "school": "UCL School of Management",
+    "programme": "MSc Management",
+    "type": "MiM",
+    "city": "London",
+    "country": "UK",
+    "durationMonths": 12,
+    "officialUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/management-msc",
+    "summary": "A one-year management master's based in Canary Wharf.",
+    "facts": {
+      "tuition": {
+        "value": "£44,400",
+        "intake": "2027",
+        "source": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/management-msc",
+        "checked": "2026-12-27",
+        "note": "The same for UK and international students.",
+        "amount": 44400,
+        "currency": "GBP",
+        "amountBasis": "Whole programme"
+      },
+      "applicationFee": {
+        "value": "£160",
+        "intake": "2027",
+        "source": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/management-msc",
+        "checked": "2026-12-27"
+      },
+      "entryRequirements": {
+        "value": "A UK upper second-class degree or overseas equivalent, in any subject",
+        "intake": "2027",
+        "source": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/management-msc",
+        "checked": "2026-12-27"
+      },
+      "tests": null,
+      "english": {
+        "value": "IELTS 7.0 overall with 6.5 in each part, or TOEFL iBT 5.0",
+        "intake": "2027",
+        "source": "https://www.ucl.ac.uk/study/prospective-students/graduate/how-apply/english-language-requirements",
+        "checked": "2026-12-28"
+      },
+      "workExperience": null,
+      "deadlines": {
+        "value": "25 June 2027 if you need a visa, 27 August 2027 if you don't",
+        "intake": "2027",
+        "source": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/management-msc",
+        "checked": "2026-12-27",
+        "rounds": [
+          {
+            "name": "Visa needed",
+            "date": "2027-06-25"
+          },
+          {
+            "name": "No visa needed",
+            "date": "2027-08-27"
+          }
+        ]
+      },
+      "classSize": null,
+      "classProfile": null,
+      "startDate": {
+        "value": "September 2027",
+        "intake": "2027",
+        "source": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/management-msc",
+        "checked": "2026-12-27"
+      }
+    }
+  },
+  {
+    "id": "rsm-cems",
+    "school": "Rotterdam School of Management (RSM)",
+    "programme": "MSc International Management / CEMS",
+    "type": "MiM",
+    "city": "Rotterdam",
+    "country": "Netherlands",
+    "durationMonths": 18,
+    "officialUrl": "https://www.rsm.nl/education/master/msc-programmes/msc-international-management-cems/",
+    "summary": "An 18-month management master's combined with the CEMS programme.",
+    "facts": {
+      "tuition": {
+        "value": "About €42,000 for non-EEA students, about €4,157 for EEA students",
+        "intake": "2027",
+        "source": "https://www.rsm.nl/education/master/msc-programmes/msc-international-management-cems/",
+        "checked": "2026-12-28",
+        "amount": 42000,
+        "currency": "EUR",
+        "amountBasis": "Non-EEA rate. RSM calls this figure expected."
+      },
+      "applicationFee": {
+        "value": "€100 handling fee if your degree is from outside the Netherlands",
+        "intake": "2027",
+        "source": "https://www.rsm.nl/education/master/msc-programmes/msc-international-management-cems/",
+        "checked": "2026-12-28"
+      },
+      "entryRequirements": null,
+      "tests": {
+        "value": "GMAT scores rank applicants whose degree is from outside the Netherlands",
+        "intake": "2026",
+        "source": "https://admissions-support.rsm.nl/support/solutions/articles/80001040998-how-high-should-my-gpa-or-gmat-score-be-in-order-to-get-selected-to-the-msc-international-management-",
+        "checked": "2026-12-28",
+        "note": "The lowest GMAT accepted in 2026 was 635."
+      },
+      "english": {
+        "value": "TOEFL iBT 100, or IELTS 7.0 with 6.5 in each part",
+        "intake": null,
+        "source": "https://admissions-support.rsm.nl/support/solutions/articles/80000887604-which-standardized-english-tests-does-rsm-accept-and-what-are-the-minimum-score-requirements-msc-",
+        "checked": "2026-12-28"
+      },
+      "workExperience": null,
+      "deadlines": {
+        "value": "One deadline, 31 January 2027",
+        "intake": "2027",
+        "source": "https://www.rsm.nl/education/deadlines/",
+        "checked": "2026-12-28",
+        "rounds": [
+          {
+            "name": "Deadline",
+            "date": "2027-01-31"
+          }
+        ]
+      },
+      "classSize": {
+        "value": "66 students on average, 80 at most",
+        "intake": null,
+        "source": "https://www.rsm.nl/education/master/msc-programmes/msc-international-management-cems/",
+        "checked": "2026-12-28"
+      },
+      "classProfile": {
+        "value": "65% international",
+        "intake": null,
+        "source": "https://www.rsm.nl/education/master/msc-programmes/msc-international-management-cems/",
+        "checked": "2026-12-28"
+      },
+      "startDate": {
+        "value": "September 2027",
+        "intake": "2027",
+        "source": "https://www.rsm.nl/education/master/msc-programmes/msc-international-management-cems/",
+        "checked": "2026-12-28"
+      }
+    }
+  },
+  {
+    "id": "mannheim-mim",
+    "school": "University of Mannheim",
+    "programme": "Mannheim Master in Management",
+    "type": "MiM",
+    "city": "Mannheim",
+    "country": "Germany",
+    "durationMonths": 24,
+    "officialUrl": "https://www.uni-mannheim.de/en/academics/before-your-studies/programs/mannheim-master-in-management/",
+    "summary": "A two-year management master's with an English track and a German-English track.",
+    "facts": {
+      "tuition": {
+        "value": "€1,500 a semester for non-EU students, plus a €194 semester fee",
+        "intake": null,
+        "source": "https://www.uni-mannheim.de/en/academics/during-your-studies/organizing-your-studies/fees/",
+        "checked": "2026-12-28",
+        "note": "EU students pay only the semester fee, unless it is a second degree. The €194 is the spring 2027 figure.",
+        "amount": 6776,
+        "currency": "EUR",
+        "amountBasis": "Four semesters at the non-EU rate, including the semester fee"
+      },
+      "applicationFee": null,
+      "entryRequirements": {
+        "value": "A bachelor's degree with 180 ECTS credits or three years of study, at least 36 ECTS in business, and a final grade of 2.5 or better on the German scale",
+        "intake": "2027",
+        "source": "https://www.bwl.uni-mannheim.de/en/programs/master/mmm/application-information/",
+        "checked": "2026-12-28"
+      },
+      "tests": {
+        "value": "Not required, but a GMAT Focus score of 555 or an equivalent GRE adds points to the selection score",
+        "intake": "2027",
+        "source": "https://www.bwl.uni-mannheim.de/en/programs/master/mmm/application-information/",
+        "checked": "2026-12-28"
+      },
+      "english": {
+        "value": "Proof of C1 level. The German-English track also needs C1 German.",
+        "intake": "2027",
+        "source": "https://www.bwl.uni-mannheim.de/en/programs/master/mmm/application-information/",
+        "checked": "2026-12-28"
+      },
+      "workExperience": {
+        "value": "Not required. Practical experience adds points to the selection score.",
+        "intake": "2027",
+        "source": "https://www.bwl.uni-mannheim.de/en/programs/master/mmm/application-information/",
+        "checked": "2026-12-28"
+      },
+      "deadlines": {
+        "value": "Applications open 1 April and close 15 May 2027",
+        "intake": "2027",
+        "source": "https://www.bwl.uni-mannheim.de/en/programs/master/mmm/application-information/",
+        "checked": "2026-12-28",
+        "rounds": [
+          {
+            "name": "Deadline",
+            "date": "2027-05-15"
+          }
+        ]
+      },
+      "classSize": null,
+      "classProfile": null,
+      "startDate": {
+        "value": "September 2027",
+        "intake": "2027",
+        "source": "https://www.uni-mannheim.de/en/academics/before-your-studies/programs/mannheim-master-in-management/",
+        "checked": "2026-12-28"
+      }
+    }
+  },
+  {
+    "id": "sse-mib",
+    "school": "Stockholm School of Economics",
+    "programme": "MSc in International Business",
+    "type": "MiM",
+    "city": "Stockholm",
+    "country": "Sweden",
+    "durationMonths": 24,
+    "officialUrl": "https://www.hhs.se/mib",
+    "summary": "A two-year international business master's with a class of about 55.",
+    "facts": {
+      "tuition": {
+        "value": "SEK 180,000 a year. Free for EU, EEA, Swiss and Ukrainian citizens.",
+        "intake": "2027",
+        "source": "https://www.hhs.se/mib",
+        "checked": "2026-12-27",
+        "amount": 360000,
+        "currency": "SEK",
+        "amountBasis": "Two years at the rate for other nationalities"
+      },
+      "applicationFee": {
+        "value": "Free",
+        "intake": "2027",
+        "source": "https://www.hhs.se/en/education/msc/mib/mib-admission/",
+        "checked": "2026-12-28"
+      },
+      "entryRequirements": {
+        "value": "A bachelor's degree with at least 90 ECTS credits in social sciences or humanities, including 30 in business administration",
+        "intake": "2027",
+        "source": "https://www.hhs.se/en/education/msc/mib/mib-admission/",
+        "checked": "2026-12-28"
+      },
+      "tests": {
+        "value": "GMAT of at least 555, or GRE Quantitative of at least 155",
+        "intake": "2027",
+        "source": "https://www.hhs.se/en/education/msc/mib/mib-admission/",
+        "checked": "2026-12-28",
+        "note": "The 2026 intake had a median GMAT Focus score of 645 and a range of 565 to 715."
+      },
+      "english": {
+        "value": "IELTS 7.0 or PTE Academic 68",
+        "intake": "2027",
+        "source": "https://www.hhs.se/en/education/msc/mib/mib-admission/",
+        "checked": "2026-12-28"
+      },
+      "workExperience": {
+        "value": "Not required. Relevant experience is considered.",
+        "intake": "2027",
+        "source": "https://www.hhs.se/en/education/msc/mib/mib-admission/",
+        "checked": "2026-12-28"
+      },
+      "deadlines": {
+        "value": "Early deadline 15 November, general deadline 15 January",
+        "intake": "2027",
+        "source": "https://www.hhs.se/en/education/msc/mib/mib-admission/",
+        "checked": "2026-12-28",
+        "note": "The page gives days and months only. The years are worked out for the 2027 intake.",
+        "rounds": [
+          {
+            "name": "Early deadline",
+            "date": "2026-11-15"
+          },
+          {
+            "name": "General deadline",
+            "date": "2027-01-15"
+          }
+        ]
+      },
+      "classSize": {
+        "value": "55 students",
+        "intake": null,
+        "source": "https://www.hhs.se/mib",
+        "checked": "2026-12-27"
+      },
+      "classProfile": {
+        "value": "12 nationalities",
+        "intake": null,
+        "source": "https://www.hhs.se/mib",
+        "checked": "2026-12-27",
+        "note": "Counted from the list on the page, which includes India."
+      },
+      "startDate": {
+        "value": "August 2027",
+        "intake": "2027",
+        "source": "https://www.hhs.se/mib",
+        "checked": "2026-12-27"
+      }
+    }
+  },
+  {
+    "id": "edhec-mim",
+    "school": "EDHEC Business School",
+    "programme": "Master in Management, Business Management track",
+    "type": "MiM",
+    "city": "Lille",
+    "country": "France",
+    "durationMonths": 24,
+    "officialUrl": "https://www.edhec.edu/en/programmes/masters-in-management/business-management",
+    "summary": "A two-year programme that can be combined with a year of professional experience.",
+    "facts": {
+      "tuition": {
+        "value": "€53,050 for non-EU students, €46,500 for EU students",
+        "intake": "2027",
+        "source": "https://www.edhec.edu/en/programmes/masters-in-management/business-management",
+        "checked": "2026-12-28",
+        "note": "EDHEC offers €3,000 off for applications completed by 15 January 2027.",
+        "amount": 53050,
+        "currency": "EUR",
+        "amountBasis": "Full programme at the non-EU rate, paid in one instalment"
+      },
+      "applicationFee": {
+        "value": "€100",
+        "intake": "2027",
+        "source": "https://www.edhec.edu/en/programmes/masters-in-management/business-management",
+        "checked": "2026-12-28"
+      },
+      "entryRequirements": null,
+      "tests": {
+        "value": "GMAT, GRE, TAGE MAGE, EDHEC's own test or CAT",
+        "intake": null,
+        "source": "https://www.edhec.edu/en/programmes/masters-in-management/business-management",
+        "checked": "2026-12-28",
+        "note": "CAT is for Indian students only."
+      },
+      "english": {
+        "value": "IELTS 6.5, TOEFL iBT 92, TOEIC 850, PTE Academic 65 or Duolingo 110",
+        "intake": null,
+        "source": "https://www.edhec.edu/en/programmes/masters-in-management/business-management",
+        "checked": "2026-12-28"
+      },
+      "workExperience": null,
+      "deadlines": {
+        "value": "Rolling until 22 June 2027",
+        "intake": "2027",
+        "source": "https://www.edhec.edu/en/programmes/masters-degree/apply-online",
+        "checked": "2026-12-28",
+        "note": "For applicants without a French degree.",
+        "rounds": [
+          {
+            "name": "Final deadline",
+            "date": "2027-06-22"
+          }
+        ]
+      },
+      "classSize": null,
+      "classProfile": {
+        "value": "55% women, average age 22",
+        "intake": null,
+        "source": "https://www.edhec.edu/en/programmes/masters-in-management/business-management",
+        "checked": "2026-12-28"
+      },
+      "startDate": {
+        "value": "Early September 2027",
+        "intake": "2027",
+        "source": "https://www.edhec.edu/en/programmes/masters-in-management/business-management",
+        "checked": "2026-12-28"
+      }
+    }
+  },
+  {
+    "id": "imperial-msc-finance",
+    "school": "Imperial Business School",
+    "programme": "MSc Finance",
+    "type": "MSc Finance",
+    "city": "London",
+    "country": "UK",
+    "durationMonths": 12,
+    "officialUrl": "https://www.imperial.ac.uk/business-school/study/masters/finance/",
+    "summary": "A one-year quantitative finance master's with an option to extend to 16 months.",
+    "facts": {
+      "tuition": {
+        "value": "£54,000",
+        "intake": "2027",
+        "source": "https://www.imperial.ac.uk/business-school/study/masters/finance/",
+        "checked": "2026-12-28",
+        "note": "The extended work placement option costs a further £1,500.",
+        "amount": 54000,
+        "currency": "GBP",
+        "amountBasis": "12-month programme"
+      },
+      "applicationFee": {
+        "value": "£125",
+        "intake": "2027",
+        "source": "https://www.imperial.ac.uk/business-school/masters/finance/admissions/",
+        "checked": "2026-12-28"
+      },
+      "entryRequirements": {
+        "value": "Preferably a first-class degree. A 2:1 in a highly quantitative subject is also considered.",
+        "intake": "2027",
+        "source": "https://www.imperial.ac.uk/business-school/masters/finance/admissions/",
+        "checked": "2026-12-28"
+      },
+      "tests": {
+        "value": "GMAT or GRE not required, but a good score adds weight",
+        "intake": "2027",
+        "source": "https://www.imperial.ac.uk/business-school/study/masters/finance/",
+        "checked": "2026-12-28",
+        "note": "Any GMAT submitted needs an overall percentile of at least 55%. Imperial gives an average of 645."
+      },
+      "english": {
+        "value": "IELTS 7.0 overall with 6.5 in each part, TOEFL iBT 5.0, or Duolingo 125",
+        "intake": "2027",
+        "source": "https://www.imperial.ac.uk/business-school/study/masters/finance/",
+        "checked": "2026-12-28",
+        "note": "TOEFL scores from before 21 January 2026 use the old scale, with a minimum of 100."
+      },
+      "workExperience": {
+        "value": "Not required. Relevant internships are strongly recommended.",
+        "intake": "2027",
+        "source": "https://www.imperial.ac.uk/business-school/study/masters/finance/",
+        "checked": "2026-12-28"
+      },
+      "deadlines": {
+        "value": "Four rounds, September to April",
+        "intake": "2027",
+        "source": "https://www.imperial.ac.uk/business-school/masters/finance/admissions/",
+        "checked": "2026-12-28",
+        "rounds": [
+          {
+            "name": "Round 1",
+            "date": "2026-09-29"
+          },
+          {
+            "name": "Round 2",
+            "date": "2027-01-06"
+          },
+          {
+            "name": "Round 3",
+            "date": "2027-03-10"
+          },
+          {
+            "name": "Round 4",
+            "date": "2027-04-28"
+          }
+        ]
+      },
+      "classSize": {
+        "value": "101 students",
+        "intake": null,
+        "source": "https://www.imperial.ac.uk/business-school/study/masters/finance/",
+        "checked": "2026-12-28",
+        "note": "Class of 2027."
+      },
+      "classProfile": {
+        "value": "43 nationalities, 49% women",
+        "intake": null,
+        "source": "https://www.imperial.ac.uk/business-school/study/masters/finance/",
+        "checked": "2026-12-28",
+        "note": "Class of 2027."
+      },
+      "startDate": {
+        "value": "August 2027",
+        "intake": "2027",
+        "source": "https://www.imperial.ac.uk/business-school/study/masters/finance/",
+        "checked": "2026-12-28"
+      }
+    }
+  },
+  {
+    "id": "lse-msc-finance",
+    "school": "London School of Economics (LSE)",
+    "programme": "MSc Finance (full-time)",
+    "type": "MSc Finance",
+    "city": "London",
+    "country": "UK",
+    "durationMonths": 10,
+    "officialUrl": "https://www.lse.ac.uk/study-at-lse/graduate/msc-finance-full-time",
+    "summary": "A ten-month generalist finance master's.",
+    "facts": {
+      "tuition": {
+        "value": "£53,600",
+        "intake": "2027",
+        "source": "https://info.lse.ac.uk/staff/divisions/Planning-Division/Assets/Documents/Table-of-Fees-27-28-final-and-PGR-Structure-Oct-26.pdf",
+        "checked": "2026-12-27",
+        "note": "The same for home and overseas students.",
+        "amount": 53600,
+        "currency": "GBP",
+        "amountBasis": "Whole programme"
+      },
+      "applicationFee": null,
+      "entryRequirements": {
+        "value": "A 2:1 or equivalent in any discipline, plus A level Mathematics or equivalent",
+        "intake": "2027",
+        "source": "https://www.lse.ac.uk/study-at-lse/graduate/msc-finance-full-time",
+        "checked": "2026-12-28",
+        "note": "LSE says most recent entrants had a first or equivalent."
+      },
+      "tests": {
+        "value": "GMAT or GRE required without a UK undergraduate degree, GMAT strongly preferred",
+        "intake": "2027",
+        "source": "https://www.lse.ac.uk/study-at-lse/graduate/msc-finance-full-time",
+        "checked": "2026-12-28",
+        "note": "LSE also recommends the GMAT for UK graduates without a first or clear quantitative skills."
+      },
+      "english": {
+        "value": "IELTS 7.0 overall with 6.5 in each part, or an accepted equivalent",
+        "intake": "2027",
+        "source": "https://www.lse.ac.uk/study-at-lse/Graduate/Prospective-students/Entry-requirements/English-language-requirements",
+        "checked": "2026-12-28"
+      },
+      "workExperience": {
+        "value": "Not required, though it may strengthen an application",
+        "intake": "2027",
+        "source": "https://www.lse.ac.uk/study-at-lse/graduate/msc-finance-full-time",
+        "checked": "2026-12-28"
+      },
+      "deadlines": {
+        "value": "Rolling admissions, no fixed deadline",
+        "intake": "2027",
+        "source": "https://www.lse.ac.uk/study-at-lse/graduate/msc-finance-full-time",
+        "checked": "2026-12-28",
+        "rounds": []
+      },
+      "classSize": {
+        "value": "160 students",
+        "intake": "2025",
+        "source": "https://www.lse.ac.uk/study-at-lse/graduate/msc-finance-full-time",
+        "checked": "2026-12-28",
+        "note": "1,704 applications for 160 places in 2025."
+      },
+      "classProfile": null,
+      "startDate": {
+        "value": "August 2027",
+        "intake": "2027",
+        "source": "https://www.lse.ac.uk/study-at-lse/graduate/msc-finance-full-time",
+        "checked": "2026-12-28"
+      }
+    }
+  }
+]
