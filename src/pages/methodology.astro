@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+const steps = [
+  ['Strategy call', 'A free 30-minute conversation about why you want this degree and which programmes fit.', 'An honest read of your strengths and gaps'],
+  ['Discovery', 'Intake forms, then several interviews about the reasons behind your academic, work and personal choices.', 'The raw material for your story'],
+  ['CV', 'You rebuild your CV on our template, with up to three review sessions and changes for each school.', 'A CV that shows decisions and results'],
+  ['Essays and references', 'We work on structure and argument, and on briefing your referees. You do the writing. We also help you reach alumni and schools.', 'Essays only you could have written'],
+  ['Interview practice', 'Mock interviews in each school’s format, including competency questions.', 'Answers you can give under pressure'],
+  ['After the offer', 'Help comparing offers and scholarships, finding outside funding and preparing to join.', 'A decision you’re happy with'],
+];
+---
+<Base title="How it works | GradMove" description="Six steps from a free strategy call to choosing between offers. See what happens at each stage of a GradMove MiM or MSc application.">
+  <section class="wrap page-head">
+    <h1>You do the thinking. We make sure it’s hard enough.</h1>
+    <p class="lead">The process takes time on purpose. You’ll be asked to think and explain, not handed answers, so the application holds up when someone questions it.</p>
+  </section>
+  <section class="paper">
+    <ol class="wrap steps">
+      {steps.map(([name, what, result]) => (
+        <li>
+          <h2>{name}</h2>
+          <p>{what}</p>
+          <p class="result"><mark>{result}</mark></p>
+        </li>
+      ))}
+    </ol>
+  </section>
+  <section class="band">
+    <div class="wrap fit">
+      <h2>This suits you if</h2>
+      <ul>
+        <li>You want to understand your own case, not just submit it.</li>
+        <li>You’d rather hear a hard truth in October than a rejection in March.</li>
+        <li>You’re ready to write several drafts yourself.</li>
+      </ul>
+      <p class="end">You don’t need every step. <a href="/services">See which service covers what</a></p>
+    </div>
+  </section>
+</Base>
+<style>
+  .page-head h1 { max-width: 14em; }
+  .steps { counter-reset: step; padding-block: clamp(1.5rem, 3vw, 3rem); }
+  .steps li { counter-increment: step; display: grid; grid-template-columns: 4.5rem minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 0.95fr); gap: 0.75rem clamp(1.5rem, 3.5vw, 3.5rem); padding-block: clamp(1.75rem, 3.4vw, 3rem); align-items: baseline; }
+  .steps li::before { content: counter(step); font-size: clamp(2.5rem, 4.5vw, 4rem); font-weight: 700; letter-spacing: -0.05em; line-height: 1; color: var(--green); }
+  .steps h2 { font-size: clamp(1.5rem, 2.4vw, 2rem); }
+  .steps p { font-size: 1.125rem; }
+  mark { background: var(--mark); color: inherit; padding: 0.1em 0.3em; margin-left: -0.3em; -webkit-box-decoration-break: clone; box-decoration-break: clone; font-weight: 600; }
+  .fit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: 1.5rem clamp(2rem, 5vw, 5rem); }
+  .fit li { font-size: clamp(1.25rem, 2.1vw, 1.75rem); line-height: 1.35; letter-spacing: -0.015em; }
+  .fit li + li { margin-top: 1.1rem; }
+  .end { grid-column: 2; margin-top: 1rem; font-size: 1.125rem; }
+  @media (max-width: 860px) {
+    .steps li { grid-template-columns: 3rem minmax(0, 1fr); }
+    .steps p { grid-column: 2; }
+    .fit { grid-template-columns: 1fr; } .end { grid-column: 1; }
+  }
+</style>

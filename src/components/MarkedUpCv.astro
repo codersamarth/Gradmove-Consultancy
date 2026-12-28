@@ -1,0 +1,78 @@
+---
+// The site's signature: what a review looks like. Works without JavaScript.
+---
+<figure class="desk">
+  <fieldset>
+    <legend>Version of the CV entry</legend>
+    <label><input type="radio" name="cv" value="draft" checked /><span>First draft</span></label>
+    <label><input type="radio" name="cv" value="rewrite" /><span>After review</span></label>
+  </fieldset>
+
+  <div class="view draft">
+    <div class="page">
+      <p class="role">Communications Officer, Finance Society</p>
+      <p class="entry"><mark>Responsible for</mark> the society newsletter. <mark>Helped to increase engagement</mark> among members and <mark>worked with a team</mark> to deliver regular content.</p>
+    </div>
+    <div class="notes">
+      <h3>What we’d ask</h3>
+      <ul>
+        <li><q>Responsible for</q> What did you decide that someone else wouldn’t have?</li>
+        <li><q>Increase engagement</q> From what, to what?</li>
+        <li><q>Worked with a team</q> Which part was yours?</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="view rewrite">
+    <div class="page">
+      <p class="role">Communications Officer, Finance Society</p>
+      <p class="entry"><mark>Replaced event listings with interviews</mark> of recent graduates, taking the newsletter from <mark>40 readers a week to 310</mark>. <mark>Trained two first-years</mark> to run it after me.</p>
+    </div>
+    <div class="notes">
+      <h3>What a reader sees now</h3>
+      <ul>
+        <li><q>Replaced event listings</q> A decision, and the thinking behind it.</li>
+        <li><q>40 to 310</q> A result with a starting point.</li>
+        <li><q>Trained two first-years</q> Leadership, without using the word.</li>
+      </ul>
+    </div>
+  </div>
+  <figcaption>An invented example. We ask the questions; the words stay yours.</figcaption>
+</figure>
+<style>
+  .desk { display: grid; }
+  fieldset { border: 0; margin: 0 0 1rem; padding: 0; display: flex; gap: 0.375rem; }
+  legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  label { position: relative; cursor: pointer; }
+  input { position: absolute; inset: 0; opacity: 0; margin: 0; width: 100%; height: 100%; cursor: pointer; }
+  label span { display: flex; align-items: center; min-height: 2.75rem; padding: 0 1.1rem; border-radius: 0.375rem; font-weight: 600; font-size: 1rem; background: var(--tint); }
+  label:hover span { background: #cbdccd; }
+  input:checked + span { background: var(--ink); color: #fff; }
+  input:focus-visible + span { outline: 3px solid var(--green); outline-offset: 3px; }
+
+  .view { grid-area: 2 / 1; display: grid; grid-template-columns: 1.55fr 1fr; visibility: hidden; }
+  .desk:has([value='draft']:checked) .draft,
+  .desk:has([value='rewrite']:checked) .rewrite { visibility: visible; }
+  .page { background: var(--paper); padding: clamp(1.5rem, 3vw, 2.75rem); font-family: var(--serif); }
+  .role { font-size: 1.0625rem; font-weight: 600; margin-bottom: 0.9rem; }
+  .entry { font-size: clamp(1.25rem, 1.95vw, 1.75rem); line-height: 1.6; text-wrap: wrap; }
+  mark {
+    color: inherit; padding: 0.08em 0.12em; margin-inline: -0.12em; -webkit-box-decoration-break: clone; box-decoration-break: clone;
+    background: linear-gradient(var(--mark), var(--mark)) no-repeat 0 0 / 100% 100%;
+  }
+  .notes { background: var(--mark); padding: clamp(1.25rem, 2.2vw, 2rem); font-size: 1rem; line-height: 1.45; }
+  .notes h3 { font-size: 1.125rem; margin-bottom: 1rem; }
+  .notes li + li { margin-top: 0.85rem; }
+  q { display: block; font-family: var(--serif); font-weight: 600; }
+  q::before, q::after { content: none; }
+  figcaption { grid-area: 3 / 1; margin-top: 0.9rem; font-size: 1rem; }
+  @media (max-width: 720px) { .view { grid-template-columns: 1fr; align-content: start; grid-template-rows: auto 1fr; } }
+
+  /* The one piece of motion: the highlighter runs over each phrase in turn. */
+  @media (prefers-reduced-motion: no-preference) {
+    .draft mark { animation: sweep 0.5s 0.5s cubic-bezier(0.6, 0, 0.3, 1) backwards; }
+    .draft mark:nth-of-type(2) { animation-delay: 0.95s; }
+    .draft mark:nth-of-type(3) { animation-delay: 1.4s; }
+  }
+  @keyframes sweep { from { background-size: 0 100%; } }
+</style>

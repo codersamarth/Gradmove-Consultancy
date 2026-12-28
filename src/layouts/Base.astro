@@ -1,0 +1,112 @@
+---
+import '@fontsource-variable/schibsted-grotesk/wght.css';
+import '@fontsource-variable/literata/wght.css';
+import '../styles/global.css';
+import sansFont from '@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2?url';
+import { site, nav } from '../data/site';
+
+interface Props { title: string; description: string; closing?: boolean; noindex?: boolean }
+const { title, description, closing = true, noindex = false } = Astro.props;
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+const canonical = new URL(path === '/index' ? '/' : path, site.url).href;
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: 'GradMove Consultancy',
+  url: site.url,
+  email: site.email,
+  description: 'One-to-one admissions advice for MiM and MSc applicants.',
+  founder: { '@type': 'Person', name: 'Samarth Lakhanpal' },
+  sameAs: [site.linkedin, site.instagram],
+};
+---
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <meta name="theme-color" content="#f2f6f1" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={sansFont} as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="GradMove" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={`${site.url}/share.png`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </head>
+  <body>
+    <a class="skip button" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="wordmark" href="/" translate="no" aria-label="GradMove home">GradMove</a>
+        <nav aria-label="Main" class="links">
+          {nav.map((n) => <a href={n.href} aria-current={path === n.href ? 'page' : undefined}>{n.label}</a>)}
+        </nav>
+        <a class="button small" href={site.booking}>Book a free call</a>
+        <details class="menu">
+          <summary>Menu</summary>
+          <nav aria-label="Mobile">
+            {nav.map((n) => <a href={n.href} aria-current={path === n.href ? 'page' : undefined}>{n.label}</a>)}
+          </nav>
+        </details>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="dark">
+      {closing && (
+        <div class="wrap closing">
+          <h2>Start with a free 30-minute call.</h2>
+          <div class="stack">
+            <p class="lead">Bring your CV and a rough list of programmes. You’ll leave with a straight view of your strengths, your gaps and whether those programmes fit.</p>
+            <a class="button" href={site.booking}>Book a free call</a>
+          </div>
+        </div>
+      )}
+      <div class="wrap foot">
+        <p>GradMove is an independent admissions advisory. It has no university affiliation and does not guarantee outcomes.</p>
+        <ul>
+          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+          <li><a href={site.linkedin}>LinkedIn</a></li>
+          <li><a href={site.instagram}>Instagram</a></li>
+          <li><a href="/terms">Terms and conditions</a></li>
+        </ul>
+        <p class="copyright">© {new Date().getFullYear()} GradMove Consultancy</p>
+      </div>
+    </footer>
+  </body>
+</html>
+<style>
+  header { position: sticky; top: 0; z-index: 10; background: var(--ground); }
+  .bar { display: flex; align-items: center; gap: 1.75rem; min-height: 4.75rem; }
+  .wordmark { margin-right: auto; font-size: 1.5rem; font-weight: 800; letter-spacing: -0.045em; text-decoration: none; padding-block: 0.5rem; }
+  .links { display: flex; gap: 1.75rem; }
+  .links a { padding-block: 0.7rem; text-decoration: none; font-weight: 550; font-size: 1rem; }
+  .links a:hover, nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; }
+  .small { min-height: 2.75rem; padding: 0.6rem 1.1rem; font-size: 1rem; white-space: nowrap; }
+  .menu { display: none; }
+  @media (max-width: 860px) {
+    .small { padding-inline: 0.85rem; }
+    .bar { gap: 0.9rem; min-height: 4.25rem; position: relative; }
+    .links { display: none; }
+    .menu { display: block; }
+    .menu summary { cursor: pointer; font-weight: 600; min-height: 2.75rem; display: flex; align-items: center; list-style: none; }
+    .menu summary::-webkit-details-marker { display: none; }
+    .menu nav { position: absolute; inset: 100% 0 auto; display: grid; padding: 0.5rem var(--gutter) 1.5rem; background: var(--ground); }
+    .menu nav a { padding-block: 0.8rem; font-size: 1.375rem; font-weight: 650; letter-spacing: -0.02em; text-decoration: none; }
+    .menu nav a[aria-current] { text-decoration: underline; }
+  }
+  .closing { display: grid; grid-template-columns: 1.15fr 1fr; gap: 2rem 5rem; padding-block: var(--band); }
+  .closing h2 { font-size: clamp(2.25rem, 5.4vw, 4.5rem); letter-spacing: -0.04em; line-height: 1; }
+  .closing .button { margin-top: 1.75rem; }
+  .foot { display: grid; grid-template-columns: 1.15fr 1fr; gap: 1.5rem 5rem; padding-block: 2.5rem; }
+  .foot p { max-width: 46ch; }
+  .foot ul { display: flex; flex-wrap: wrap; gap: 0 1.75rem; align-content: start; }
+  .foot li a { display: inline-block; padding-block: 0.55rem; }
+  @media (max-width: 860px) { .closing, .foot { grid-template-columns: 1fr; } }
+</style>

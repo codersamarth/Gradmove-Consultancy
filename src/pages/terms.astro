@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+const terms = [
+  ['Independence', 'Independent advisory; no university affiliation.'],
+  ['No outcome guarantees', 'Advisory only — no outcome, interview, scholarship, or employment guarantees; not legal or immigration advice.'],
+  ['Admission is not guaranteed', 'Outcomes depend on factors outside our control.'],
+  ['No ghostwriting', 'All submitted work must be the candidate’s own; our role is strategic and structural feedback only.'],
+  ['Capacity caps', 'Client capacity is capped as described in Methodology; CV review is uncapped.'],
+  ['Pricing and payment', 'Pricing is indicative until confirmed in writing; payment is due in full before a service starts, unless agreed otherwise.'],
+  ['Refund policy', 'Strategy calls and started services are non-refundable. Missed sessions without notice are non-refundable. Reschedules or partial refunds are considered if we cannot deliver.'],
+  ['Client responsibilities', 'Provide accurate information, timely materials, and use guidance ethically.'],
+  ['Financial hardship', 'Reduced pricing is discretionary; it is not an entitlement.'],
+  ['Independence and conflicts of interest', 'The founder’s other roles do not affect outcomes or grant institutional access.'],
+  ['Liability', 'Liability is capped at the fee paid for the specific service.'],
+  ['Intellectual property', 'All content and frameworks are GradMove’s property.'],
+  ['Governing law', 'These terms are governed by the law of England and Wales.'],
+  ['Changes to these terms', 'Terms may be updated at any time; continued use constitutes acceptance.'],
+  ['Data protection', 'UK/EU GDPR compliant; data is not sold or shared except as required by law or with consent, and is deleted within 30 days of engagement ending.'],
+];
+---
+<Base title="Terms and conditions | GradMove" description="The terms that apply to GradMove Consultancy’s admissions advisory services." closing={false}>
+  <section class="wrap page-head"><h1>Terms and conditions</h1><p class="lead">Last updated 10 February 2026</p></section>
+  <section class="paper band">
+    <ol class="wrap">
+      {terms.map(([name, text], i) => <li><h2>{i + 1}. {name}</h2><p>{text}</p></li>)}
+    </ol>
+  </section>
+</Base>
+<style>
+  li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 0.5rem 3rem; }
+  li + li { margin-top: 2.25rem; }
+  h2 { font-size: 1.25rem; line-height: 1.3; letter-spacing: -0.015em; }
+  @media (max-width: 720px) { li { grid-template-columns: 1fr; } }
+</style>
