@@ -43,7 +43,8 @@ import portrait from '../assets/samarth-cutout.png';
   .top { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.8fr); gap: 2rem clamp(2rem, 6vw, 6rem); align-items: end; padding-top: clamp(2.5rem, 5vw, 4.5rem); }
   .top > div { padding-bottom: var(--band); }
   .body { margin-top: 2rem; }
-  .top img { width: 100%; aspect-ratio: 1 / 1.12; object-fit: cover; object-position: top; }
+  /* The accent arch keeps a dark suit visible on a dark brand colour. */
+  .top img { width: 100%; aspect-ratio: 1 / 1.12; object-fit: cover; object-position: top; padding-top: 2rem; background: var(--accent); border-radius: 50vw 50vw 0 0; }
   .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: clamp(3rem, 6vw, 5.5rem) clamp(2rem, 6vw, 6rem); }
   .split h2 { font-size: clamp(2.1rem, 3.6vw, 3.4rem); }
   .split p { font-size: 1.125rem; }
