@@ -25,6 +25,13 @@
     "source": "https://www.insead.edu/master-programmes/master-management/admissions",
     "checked": "2026-12-27"
    },
+   "scholarships": {
+    "value": "Merit and need-based awards. Some are automatic, others need a separate application.",
+    "intake": null,
+    "source": "https://www.insead.edu/master-programmes/master-management/insead-scholarships",
+    "checked": "2026-12-28",
+    "note": "Several awards are only open to people admitted in the early rounds."
+   },
    "entryRequirements": {
     "value": "A bachelor's degree or equivalent",
     "intake": "2027",
@@ -119,6 +126,13 @@
     "amountBasis": "Both years added together. The second-year fee is provisional."
    },
    "applicationFee": null,
+   "scholarships": {
+    "value": "Need-based awards, including the Graduate Support Scheme. You need an offer and a separate application by 22 April 2027.",
+    "intake": "2027",
+    "source": "https://www.lse.ac.uk/study-at-lse/graduate/global-masters-management",
+    "checked": "2026-12-28",
+    "note": "The Hinrich Foundation also funds up to three scholarships of £30,525."
+   },
    "entryRequirements": {
     "value": "A first or upper second-class bachelor's degree, or international equivalent, in any discipline",
     "intake": "2027",
@@ -189,6 +203,12 @@
     "amountBasis": "Whole programme"
    },
    "applicationFee": null,
+   "scholarships": {
+    "value": "Need-based awards, including the Graduate Support Scheme. You need an offer and a separate application by 22 April 2027.",
+    "intake": "2027",
+    "source": "https://www.lse.ac.uk/study-at-lse/graduate/masters-in-management",
+    "checked": "2026-10-27"
+   },
    "entryRequirements": {
     "value": "An upper second-class (2:1) degree or above, or international equivalent",
     "intake": "2027",
@@ -262,6 +282,13 @@
     "intake": "2027",
     "source": "https://www.imperial.ac.uk/business-school/study/masters/management/",
     "checked": "2026-12-28"
+   },
+   "scholarships": {
+    "value": "Scholarships with different criteria. You are considered automatically if you apply before the scholarship deadline.",
+    "intake": "2027",
+    "source": "https://www.imperial.ac.uk/business-school/masters/management/admissions/",
+    "checked": "2026-12-28",
+    "note": "Some awards ask for extra material, such as a video. Imperial graduates may get a 10% bursary."
    },
    "entryRequirements": {
     "value": "A first or upper second-class degree, or international equivalent, in any discipline",
@@ -361,6 +388,13 @@
     "source": "https://www.essec.edu/en/program/master-in-management-admission-with-degree/",
     "checked": "2026-12-28"
    },
+   "scholarships": {
+    "value": "Partial-tuition scholarships for international applicants. Show your interest in the application form.",
+    "intake": "2027",
+    "source": "https://www.essec.edu/en/program/master-in-management-admission-with-degree/",
+    "checked": "2026-12-28",
+    "note": "To be put forward for the French government's Eiffel scholarship, apply in the first round."
+   },
    "entryRequirements": {
     "value": "At least a three-year bachelor's degree in any field, finished or in progress. Applicants must be under 32.",
     "intake": "2027",
@@ -449,6 +483,13 @@
     "intake": "2027",
     "source": "https://www.london.edu/masters-degrees/masters-in-management/apply",
     "checked": "2026-12-27"
+   },
+   "scholarships": {
+    "value": "Merit awards, considered automatically with your application. About 20% of the class receives funding.",
+    "intake": null,
+    "source": "https://www.london.edu/masters-degrees/masters-in-management/fees-financing-and-scholarships",
+    "checked": "2026-12-28",
+    "note": "The 20% figure is for LBS's Graduate Masters class. A need-based bursary has a separate application."
    },
    "entryRequirements": {
     "value": "A UK first or 2:1, or a GPA of 3.3 or above, in any subject",
@@ -549,6 +590,13 @@
     "source": "https://www.hec.edu/en/master-s-programs/master-management/fees-and-financing",
     "checked": "2026-12-28"
    },
+   "scholarships": {
+    "value": "Merit awards of up to €15,000, mostly automatic, and need-based awards of up to 35% of tuition by separate application",
+    "intake": "2027",
+    "source": "https://www.hec.edu/en/hec-paris-scholarships",
+    "checked": "2026-12-28",
+    "note": "Need-based forms for the remaining rounds are due 16 March and 18 May 2027. Some awards are limited by nationality or gender."
+   },
    "entryRequirements": {
     "value": "At least a three-year bachelor's degree in any field",
     "intake": "2027",
@@ -643,6 +691,12 @@
     "source": "https://www.ie.edu/business-school/programs/masters/master-in-management/admissions-fees/",
     "checked": "2026-12-28"
    },
+   "scholarships": {
+    "value": "Merit awards are automatic, and other scholarships need an application before the programme starts",
+    "intake": null,
+    "source": "https://www.ie.edu/financial-aid/masters/",
+    "checked": "2026-12-28"
+   },
    "entryRequirements": {
     "value": "A bachelor's degree from an accredited university, finished before the programme starts",
     "intake": null,
@@ -713,6 +767,12 @@
    },
    "applicationFee": {
     "value": "€180",
+    "intake": "2027",
+    "source": "https://escp.eu/programmes/master-in-management",
+    "checked": "2026-12-28"
+   },
+   "scholarships": {
+    "value": "Merit and need-based scholarships, with around 400 awarded each year",
     "intake": "2027",
     "source": "https://escp.eu/programmes/master-in-management",
     "checked": "2026-12-28"
@@ -813,6 +873,13 @@
     "source": "https://www.unisg.ch/en/studying/admission/admission-master/strategy-and-international-management/",
     "checked": "2026-12-28"
    },
+   "scholarships": {
+    "value": "The HSG Best Talents programme gives financial support to outstanding EU, EFTA or Swiss C permit applicants",
+    "intake": null,
+    "source": "https://www.unisg.ch/en/studying/orientation/advice-and-support/financing-your-studies/hsg-funds-and-excellence-scholarships/",
+    "checked": "2026-12-28",
+    "note": "The means-tested university fund generally pays from the second semester onwards."
+   },
    "entryRequirements": {
     "value": "A bachelor's degree in business or economics with 180 ECTS credits, including at least 60 in business or economics and 6 in mathematics or statistics",
     "intake": null,
@@ -905,6 +972,12 @@
     "source": "https://www.unibocconi.it/en/applying-bocconi/master-science-and-ma-programs/application-and-admissions/admissions",
     "checked": "2026-12-28"
    },
+   "scholarships": {
+    "value": "Tuition waivers of different percentages, based on merit and need",
+    "intake": "2027",
+    "source": "https://www.unibocconi.it/en/applying-bocconi/master-science-and-ma-programs/funding",
+    "checked": "2026-12-28"
+   },
    "entryRequirements": {
     "value": "A bachelor's degree finished by October 2027",
     "intake": "2027",
@@ -979,6 +1052,13 @@
     "intake": "2027",
     "source": "https://www.esade.edu/master-of-science/en/program/masters-in-international-management/admissions",
     "checked": "2026-12-28"
+   },
+   "scholarships": {
+    "value": "Merit awards, typically 10% to 50% of tuition, and a merit and need award of up to 75%",
+    "intake": null,
+    "source": "https://www.esade.edu/master-of-science/en/program/masters-in-international-management/fees-and-financing",
+    "checked": "2026-12-28",
+    "note": "Esade advises applying for funding with your programme application."
    },
    "entryRequirements": {
     "value": "A bachelor's degree or equivalent. Final-year students can apply.",
@@ -1092,6 +1172,13 @@
     "source": "https://www.jbs.cam.ac.uk/masters-degrees/mphil-management/apply/",
     "checked": "2026-12-27"
    },
+   "scholarships": {
+    "value": "No scholarship specific to this course. Applicants can enter the University's general funding competition.",
+    "intake": "2027",
+    "source": "https://www.jbs.cam.ac.uk/phd-research-masters/fees-funding/",
+    "checked": "2026-12-28",
+    "note": "The Cambridge Trusts' main deadline for 2027 entry was 8 December 2026."
+   },
    "entryRequirements": {
     "value": "A UK first-class honours degree or equivalent, in a subject other than business or management",
     "intake": "2027",
@@ -1176,6 +1263,12 @@
     "source": "https://www.wbs.ac.uk/courses/masters/management/",
     "checked": "2026-12-28"
    },
+   "scholarships": {
+    "value": "Scholarships of 10% to 50% of tuition, decided on a rolling basis",
+    "intake": "2027",
+    "source": "https://www.wbs.ac.uk/courses/masters/management/",
+    "checked": "2026-12-28"
+   },
    "entryRequirements": {
     "value": "A UK 2:1 or overseas equivalent, in any subject",
     "intake": "2027",
@@ -1245,6 +1338,12 @@
     "source": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/management-msc",
     "checked": "2026-12-27"
    },
+   "scholarships": {
+    "value": "Director's Academic Excellence Scholarships of up to £20,000. All applicants are considered.",
+    "intake": "2027",
+    "source": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/management-msc",
+    "checked": "2026-12-28"
+   },
    "entryRequirements": {
     "value": "A UK upper second-class degree or overseas equivalent, in any subject",
     "intake": "2027",
@@ -1310,6 +1409,13 @@
     "intake": "2027",
     "source": "https://www.rsm.nl/education/master/msc-programmes/msc-international-management-cems/",
     "checked": "2026-12-28"
+   },
+   "scholarships": {
+    "value": "A limited number of mainly merit-based scholarships",
+    "intake": null,
+    "source": "https://www.rsm.nl/education/master/msc-programmes/msc-international-management-cems/",
+    "checked": "2026-12-28",
+    "note": "The Erasmus Trustfonds Scholarship is only for applicants from the European Economic Area (EEA)."
    },
    "entryRequirements": null,
    "tests": {
@@ -1380,6 +1486,13 @@
     "amountBasis": "Four semesters at the non-EU rate, including the semester fee"
    },
    "applicationFee": null,
+   "scholarships": {
+    "value": "The Deutschlandstipendium pays €300 a month for a year. International applicants can apply.",
+    "intake": null,
+    "source": "https://www.uni-mannheim.de/en/scholarships/deutschland-scholarship/frequently-asked-questions/",
+    "checked": "2026-12-28",
+    "note": "Applications open for the autumn semester only."
+   },
    "entryRequirements": {
     "value": "A bachelor's degree with 180 ECTS credits or three years of study, at least 36 ECTS in business, and a final grade of 2.5 or better on the German scale",
     "intake": "2027",
@@ -1451,6 +1564,13 @@
     "intake": "2027",
     "source": "https://www.hhs.se/en/education/msc/mib/mib-admission/",
     "checked": "2026-12-28"
+   },
+   "scholarships": {
+    "value": "Full and half tuition scholarships for non-EU applicants, based on merit and need. Apply with your programme application.",
+    "intake": null,
+    "source": "https://www.hhs.se/education/information/scholarships/",
+    "checked": "2026-12-27",
+    "note": "EU, EEA, Swiss and Ukrainian citizens pay no tuition fees."
    },
    "entryRequirements": {
     "value": "A bachelor's degree with at least 90 ECTS credits in social sciences or humanities, including 30 in business administration",
@@ -1542,6 +1662,13 @@
     "source": "https://www.edhec.edu/en/programmes/masters-in-management/business-management",
     "checked": "2026-12-28"
    },
+   "scholarships": {
+    "value": "Merit scholarships for international students, up to 50% of tuition",
+    "intake": null,
+    "source": "https://www.edhec.edu/en/student-experience/business-school-financial-aid",
+    "checked": "2026-12-28",
+    "note": "Most need-based aid is not open to students admitted through the international route."
+   },
    "entryRequirements": null,
    "tests": {
     "value": "GMAT, GRE, TAGE MAGE, EDHEC's own test or CAT",
@@ -1611,6 +1738,13 @@
     "intake": "2027",
     "source": "https://www.imperial.ac.uk/business-school/masters/finance/admissions/",
     "checked": "2026-12-28"
+   },
+   "scholarships": {
+    "value": "Scholarships with different criteria. You are considered automatically if you apply before the scholarship deadline.",
+    "intake": "2027",
+    "source": "https://www.imperial.ac.uk/business-school/masters/finance/admissions/",
+    "checked": "2026-12-28",
+    "note": "Some awards ask for extra material, such as a video. Imperial graduates may get a 10% bursary."
    },
    "entryRequirements": {
     "value": "Preferably a first-class degree. A 2:1 in a highly quantitative subject is also considered.",
@@ -1706,6 +1840,13 @@
     "amountBasis": "Whole programme"
    },
    "applicationFee": null,
+   "scholarships": {
+    "value": "Need-based awards by 22 April 2027, plus department scholarships of up to £25,000",
+    "intake": "2027",
+    "source": "https://www.lse.ac.uk/study-at-lse/graduate/msc-finance-full-time",
+    "checked": "2026-10-27",
+    "note": "The department awards are Women in Finance (merit) and Antoine Faure-Grimaud (merit and need), given on a rolling basis from November."
+   },
    "entryRequirements": {
     "value": "A 2:1 or equivalent in any discipline, plus A level Mathematics or equivalent",
     "intake": "2027",
@@ -1781,6 +1922,13 @@
     "intake": "2027",
     "source": "https://www.novasbe.unl.pt/en/programs/apply/masters/admission",
     "checked": "2026-12-27"
+   },
+   "scholarships": {
+    "value": "Merit awards of 20% or 50% of tuition, and need-based awards of 20% to 100%. Apply with your application.",
+    "intake": "2027",
+    "source": "https://www.novasbe.unl.pt/en/programs/scholarships-funding/masters",
+    "checked": "2026-12-28",
+    "note": "Most awards for autumn entry close on 22 March 2027."
    },
    "entryRequirements": {
     "value": "A bachelor's degree, with the official certificate due within the first month",
@@ -1872,6 +2020,13 @@
     "source": "https://en.sjtu.edu.cn/study-sjtu/prospective/degree-programs/268",
     "checked": "2026-12-27"
    },
+   "scholarships": {
+    "value": "Chinese government, university and programme scholarships, some covering full tuition",
+    "intake": null,
+    "source": "https://www.acem.sjtu.edu.cn/mib/admission/scholarships.html",
+    "checked": "2026-12-27",
+    "note": "The scholarship deadlines come before the self-funded one. The last is 31 March 2027."
+   },
    "entryRequirements": {
     "value": "A bachelor's degree or equivalent. Applicants must not be Chinese citizens.",
     "intake": null,
@@ -1947,6 +2102,13 @@
     "amountBasis": "Whole programme"
    },
    "applicationFee": null,
+   "scholarships": {
+    "value": "Merit, equal opportunity and need-based awards, most worth up to 50% of tuition",
+    "intake": "2027",
+    "source": "https://www.vlerick.com/en/programmes/masters-programmes/masters-in-international-management-and-strategy/",
+    "checked": "2026-12-28",
+    "note": "To be considered for a full scholarship, apply before February."
+   },
    "entryRequirements": {
     "value": "A master's degree, or a three to four-year bachelor's degree from outside Belgium",
     "intake": "2027",
@@ -2027,6 +2189,13 @@
     "intake": "2027",
     "source": "https://www.iese.edu/master-in-management/admissions-fees/",
     "checked": "2026-12-28"
+   },
+   "scholarships": {
+    "value": "Mostly merit-based scholarships, awarded on a rolling basis. Each application needs a cover letter.",
+    "intake": null,
+    "source": "https://www.iese.edu/loans-scholarships/",
+    "checked": "2026-12-28",
+    "note": "Some awards are limited by nationality or background."
    },
    "entryRequirements": null,
    "tests": {
@@ -2111,6 +2280,13 @@
   "facts": {
    "tuition": null,
    "applicationFee": null,
+   "scholarships": {
+    "value": "The university offers partial or full tuition reductions, based on academic results",
+    "intake": null,
+    "source": "https://www.uir.ac.ma/upload/media/68878a4dca326276600333.pdf",
+    "checked": "2026-12-28",
+    "note": "These are the rules for the whole university. Check with the school that they apply to this programme."
+   },
    "entryRequirements": null,
    "tests": {
     "value": "Admission tests required",
@@ -2157,6 +2333,13 @@
     "intake": "2027",
     "source": "https://cemsmim.vse.cz/admi/admissions/admission-requirements/",
     "checked": "2026-12-28"
+   },
+   "scholarships": {
+    "value": "No entry scholarship is listed. A merit scholarship is open from the third semester.",
+    "intake": null,
+    "source": "https://cemsmim.vse.cz/students/useful-information/scholarships/",
+    "checked": "2026-12-28",
+    "note": "Grants are also available for the semester abroad and internship."
    },
    "entryRequirements": {
     "value": "A bachelor's degree with credits in economics, statistics, management, marketing and accounting",
@@ -2236,6 +2419,13 @@
     "checked": "2026-12-28",
     "note": "For direct applications."
    },
+   "scholarships": {
+    "value": "Scholarships of up to 60%, including an individual award you request with your application",
+    "intake": "2027",
+    "source": "https://em-lyon.com/en/master-in-management",
+    "checked": "2026-12-28",
+    "note": "There are also discounts for high test scores and early applications."
+   },
    "entryRequirements": {
     "value": "A three-year degree from outside France, with at least two years studied outside France",
     "intake": "2027",
@@ -2298,6 +2488,13 @@
     "intake": "2027",
     "source": "https://www.skema.edu/en/programmes/grande-ecolemaster-management",
     "checked": "2026-12-28"
+   },
+   "scholarships": {
+    "value": "Need-based funds for enrolled students, with separate merit scholarships for international students",
+    "intake": null,
+    "source": "https://www.skema.edu/en/financial-support",
+    "checked": "2026-12-28",
+    "note": "SKEMA describes its need-based funds as a safety net, not a way to pay for the programme from the start."
    },
    "entryRequirements": {
     "value": "A bachelor's degree or equivalent, with at least two years studied outside France",
@@ -2362,6 +2559,12 @@
     "source": "https://www.psbedu.paris/en/admissions/grande-ecole-tuition-fees",
     "checked": "2026-12-28"
    },
+   "scholarships": {
+    "value": "Merit scholarships of up to €2,000 for postgraduates. Send a one-page request letter with your application.",
+    "intake": null,
+    "source": "https://www.psbedu.paris/en/international/faq-future-students",
+    "checked": "2026-12-28"
+   },
    "entryRequirements": null,
    "tests": {
     "value": "Application review and interview",
@@ -2418,6 +2621,13 @@
     "intake": "2027",
     "source": "https://www.whu.edu/en/programs/master-of-science-programs/master-in-management/application-admissions/",
     "checked": "2026-12-28"
+   },
+   "scholarships": {
+    "value": "Scholarships mostly worth 25% of tuition, and one worth 75%. Apply by 31 March.",
+    "intake": "2027",
+    "source": "https://www.whu.edu/en/programs/master-of-science-programs/fees-financing/",
+    "checked": "2026-12-28",
+    "note": "The 75% Responsible Leader Scholarship closes on 31 January. You can apply for two at most."
    },
    "entryRequirements": {
     "value": "A bachelor's degree in business or economics with 180 ECTS",
@@ -2503,6 +2713,13 @@
     "amountBasis": "Four semesters at the non-EU rate"
    },
    "applicationFee": null,
+   "scholarships": {
+    "value": "A yearly merit award for Austrian, EU and equivalent students. WU offers no grants based on social need.",
+    "intake": null,
+    "source": "https://www.wu.ac.at/en/programs/international-and-exchange-students/international-students/living-in-austria/scholarships-grants",
+    "checked": "2026-12-28",
+    "note": "An outside foundation funds some master's students from certain countries who face exceptional difficulties."
+   },
    "entryRequirements": null,
    "tests": null,
    "english": null,
@@ -2551,6 +2768,13 @@
   "facts": {
    "tuition": null,
    "applicationFee": null,
+   "scholarships": {
+    "value": "Need-based aid covering 20% to 100% for household incomes below INR 800,000, plus merit scholarships",
+    "intake": null,
+    "source": "https://www.iimb.ac.in/programmes/pgp/financial-aid-scholarships",
+    "checked": "2026-12-28",
+    "note": "Some awards are only for the second year or for particular groups in India."
+   },
    "entryRequirements": null,
    "tests": null,
    "english": null,
@@ -2610,6 +2834,13 @@
     "source": "https://www.ieseg.fr/en/programs/grande-ecole-program/admission/",
     "checked": "2026-12-28",
     "note": "For applicants with a degree from outside France."
+   },
+   "scholarships": {
+    "value": "Merit reductions of up to 30% of tuition, plus 10% off if you apply before 1 March 2027",
+    "intake": "2027",
+    "source": "https://www.ieseg.fr/en/programs/grande-ecole-program/admission/",
+    "checked": "2026-12-28",
+    "note": "For applicants with a degree from outside France. Reductions can be combined up to 50%."
    },
    "entryRequirements": {
     "value": "A bachelor's degree in a management or business subject",
@@ -2712,6 +2943,12 @@
     "source": "https://www.clsbe.lisboa.ucp.pt/international-msc-management/admissions",
     "checked": "2026-12-28"
    },
+   "scholarships": {
+    "value": "The Católica TOP+ Scholarship. You can only apply inside the programme application form.",
+    "intake": "2027",
+    "source": "https://www.clsbe.lisboa.ucp.pt/international-msc-management/admissions",
+    "checked": "2026-12-28"
+   },
    "entryRequirements": {
     "value": "A degree in business or economics",
     "intake": "2027",
@@ -2775,6 +3012,13 @@
     "intake": "2027",
     "source": "https://www.kellogg.northwestern.edu/admissions/mim-admissions/mim-how-to-apply/",
     "checked": "2026-12-28"
+   },
+   "scholarships": {
+    "value": "Merit scholarships are automatic. Need-based ones need an extra form.",
+    "intake": null,
+    "source": "https://www.kellogg.northwestern.edu/admissions/mim-admissions/mim-tuition-and-fin-aid/",
+    "checked": "2026-10-26",
+    "note": "Decisions come with your admission result."
    },
    "entryRequirements": {
     "value": "A bachelor's degree finished between January 2025 and July 2027",
@@ -2867,6 +3111,12 @@
     "intake": "2027",
     "source": "https://michiganross.umich.edu/graduate/master-of-management/admissions/application-requirements",
     "checked": "2026-12-27"
+   },
+   "scholarships": {
+    "value": "Scholarships based on merit and financial need. Complete the scholarship section of the application.",
+    "intake": null,
+    "source": "https://michiganross.umich.edu/graduate/master-of-management/admissions/tuition-financial-aid",
+    "checked": "2026-12-28"
    },
    "entryRequirements": {
     "value": "A four-year bachelor's degree in a subject other than business",
@@ -2974,6 +3224,13 @@
     "source": "https://www.fuqua.duke.edu/programs/duke-mms/application-instructions",
     "checked": "2026-12-28"
    },
+   "scholarships": {
+    "value": "Merit scholarships. Every admitted applicant is considered.",
+    "intake": null,
+    "source": "https://www.fuqua.duke.edu/programs/duke-mms/financing-your-degree",
+    "checked": "2026-12-15",
+    "note": "Duke encourages early applications for the best chance of an award."
+   },
    "entryRequirements": {
     "value": "A bachelor's degree finished before the programme starts",
     "intake": "2027",
@@ -3067,6 +3324,13 @@
     "amountBasis": "All 72 credit points at the 2027 international rate"
    },
    "applicationFee": null,
+   "scholarships": {
+    "value": "The Business School's international scholarship excludes this programme. A $2,000 award helps with exchange travel.",
+    "intake": null,
+    "source": "https://www.sydney.edu.au/scholarships/international/postgraduate-coursework/faculty/business.html",
+    "checked": "2026-12-28",
+    "note": "Amounts are in Australian dollars."
+   },
    "entryRequirements": {
     "value": "An Australian bachelor's degree or equivalent with a 65% average",
     "intake": "2027",
@@ -3134,6 +3398,13 @@
     "intake": "2027",
     "source": "https://www.alliancembs.manchester.ac.uk/study/masters/msc-management/",
     "checked": "2026-12-28"
+   },
+   "scholarships": {
+    "value": "No award specific to this course. International offer-holders from some countries can apply for £12,000 to £19,000.",
+    "intake": "2027",
+    "source": "https://www.alliancembs.manchester.ac.uk/study/masters/scholarships-and-funding/",
+    "checked": "2026-12-28",
+    "note": "This is the Global Futures Scholarship: £19,000 for Africa and £12,000 for other selected markets."
    },
    "entryRequirements": {
     "value": "A 2:1 or equivalent with a 60% average",
@@ -3219,6 +3490,7 @@
     "source": "https://english.phbs.pku.edu.cn/Academics/Master/How_to_apply.htm",
     "checked": "2026-12-28"
    },
+   "scholarships": null,
    "entryRequirements": {
     "value": "A bachelor's degree. Applicants must not be Chinese citizens.",
     "intake": "2027",
@@ -3297,6 +3569,13 @@
     "intake": "2027",
     "source": "https://www.hec.edu/en/master-s-programs/master-international-finance/fees-and-financing",
     "checked": "2026-12-28"
+   },
+   "scholarships": {
+    "value": "Merit awards of up to €15,000, mostly automatic, and need-based awards of up to 35% of tuition by separate application",
+    "intake": "2027",
+    "source": "https://www.hec.edu/en/hec-paris-scholarships",
+    "checked": "2026-12-28",
+    "note": "Need-based forms for the remaining rounds are due 16 March and 18 May 2027. Some awards are limited by nationality or gender."
    },
    "entryRequirements": {
     "value": "A bachelor's or master's degree",
@@ -3390,6 +3669,13 @@
     "source": "https://www.sbs.ox.ac.uk/programmes/degrees/msc-financial-economics/application-requirements",
     "checked": "2026-12-28"
    },
+   "scholarships": {
+    "value": "Merit scholarships. Only applicants with an offer from the first two rounds are eligible.",
+    "intake": "2027",
+    "source": "https://www.sbs.ox.ac.uk/programmes/degrees/msc-financial-economics",
+    "checked": "2026-12-28",
+    "note": "The second round closes on 6 January 2027. The Weidenfeld-Hoffmann scholarship needs an extra application."
+   },
    "entryRequirements": {
     "value": "A first or strong 2:1 degree, or equivalent",
     "intake": "2027",
@@ -3481,6 +3767,13 @@
     "source": "https://mitsloan.mit.edu/mfin/admissions/how-to-apply",
     "checked": "2026-12-28"
    },
+   "scholarships": {
+    "value": "MIT fellowships, considered automatically with your application",
+    "intake": null,
+    "source": "https://mitsloan.mit.edu/mfin/admissions/tuition-and-financial-aid",
+    "checked": "2026-12-27",
+    "note": "A few outside awards for particular nationalities need their own application."
+   },
    "entryRequirements": {
     "value": "A four-year bachelor's degree, or a three-year equivalent",
     "intake": "2027",
@@ -3559,6 +3852,13 @@
     "checked": "2026-12-27",
     "note": "Another page on the school's site says £50."
    },
+   "scholarships": {
+    "value": "No scholarship specific to this course. Applicants can enter the University's general funding competition.",
+    "intake": "2027",
+    "source": "https://www.jbs.cam.ac.uk/phd-research-masters/fees-funding/",
+    "checked": "2026-12-28",
+    "note": "The Cambridge Trusts' main deadline for 2027 entry was 8 December 2026."
+   },
    "entryRequirements": {
     "value": "A UK first-class degree or equivalent",
     "intake": "2027",
@@ -3629,6 +3929,12 @@
     "value": "£125",
     "intake": "2027",
     "source": "https://www.london.edu/masters-degrees/masters-in-financial-analysis/apply",
+    "checked": "2026-12-28"
+   },
+   "scholarships": {
+    "value": "Merit scholarships of up to £20,000, considered automatically with your application",
+    "intake": null,
+    "source": "https://www.london.edu/masters-degrees/financial-aid/search-for-funding/masters-in-financial-analysis-merit-scholarship",
     "checked": "2026-12-28"
    },
    "entryRequirements": {
@@ -3716,6 +4022,12 @@
     "source": "https://mfe.haas.berkeley.edu/admissions/requirements",
     "checked": "2026-12-28"
    },
+   "scholarships": {
+    "value": "Partial-tuition merit scholarships, considered automatically, and a need-based scholarship",
+    "intake": null,
+    "source": "https://haas.berkeley.edu/financial-aid/master-of-financial-engineering/haas-scholarships/",
+    "checked": "2026-11-06"
+   },
    "entryRequirements": {
     "value": "A degree finished before the programme starts",
     "intake": null,
@@ -3802,6 +4114,12 @@
     "amountBasis": "Whole programme"
    },
    "applicationFee": null,
+   "scholarships": {
+    "value": "Merit scholarships are automatic. A limited number of need-based ones are considered after admission.",
+    "intake": null,
+    "source": "https://som.yale.edu/programs/mms-asset-management/affording-your-mms",
+    "checked": "2026-12-27"
+   },
    "entryRequirements": {
     "value": "A bachelor's degree. No particular subject is required.",
     "intake": "2027",
@@ -3880,6 +4198,13 @@
     "intake": null,
     "source": "https://www.anderson.ucla.edu/degrees/master-of-financial-engineering/financing",
     "checked": "2026-12-26"
+   },
+   "scholarships": {
+    "value": "Merit scholarships, with no extra application",
+    "intake": null,
+    "source": "https://www.anderson.ucla.edu/degrees/master-of-financial-engineering/financing",
+    "checked": "2026-12-26",
+    "note": "California residents can also get a $10,000 fellowship."
    },
    "entryRequirements": {
     "value": "A bachelor's degree",
@@ -3967,6 +4292,13 @@
     "amountBasis": "One-year track"
    },
    "applicationFee": null,
+   "scholarships": {
+    "value": "Merit-based, partial-tuition scholarships for international applicants. Show your interest in the application form.",
+    "intake": "2027",
+    "source": "https://www.essec.edu/en/program/master-in-finance/",
+    "checked": "2026-12-28",
+    "note": "To be put forward for the French government's Eiffel scholarship, apply in the first round."
+   },
    "entryRequirements": null,
    "tests": {
     "value": "GMAT, GRE or TAGE MAGE required",
