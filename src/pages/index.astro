@@ -141,12 +141,11 @@ const schools = ['INSEAD', 'London Business School', 'HEC Paris', 'LSE', 'Imperi
 </Base>
 <style>
   .hero { padding-top: clamp(1.5rem, 3.5vw, 3.5rem); overflow: clip; }
-  .hero .lead { max-width: 40ch; }
   .hero h1 { text-align: center; max-width: 13.5em; margin-inline: auto; }
   .face { display: inline-block; vertical-align: -0.09em; width: 1.35em; height: 0.8em; border-radius: 99em; background: var(--accent); overflow: hidden; }
   .face img { width: 100%; height: auto; margin-top: -0.02em; transform: scale(0.92); transform-origin: 50% 0; }
   .under { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; margin-block: clamp(1.25rem, 2.2vw, 2.25rem) clamp(2.5rem, 4vw, 4rem); text-align: center; }
-  .under .lead { max-width: 40ch; }
+  .under .lead { max-width: 40ch; text-wrap: balance; }
 
   .proof { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 3rem clamp(2rem, 6vw, 7rem); align-items: end; }
   .score { font: 680 clamp(6rem, 16vw, 16rem)/0.82 var(--display); font-stretch: 78%; letter-spacing: -0.03em; color: var(--brand); margin-bottom: 1.5rem; white-space: nowrap; }
