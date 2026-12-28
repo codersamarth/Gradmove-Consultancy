@@ -4,6 +4,7 @@ import { site } from '../../data/site';
 import { programmes, factLabels, formatDate, place, type Programme } from '../../data/universities';
 export function getStaticPaths() { return programmes.map((p) => ({ params: { id: p.id }, props: { p } })); }
 const { p } = Astro.props as { p: Programme };
+const ukGrade = /\b2:[12]\b|first[- ]class|second[- ]class|\ba first\b/i;
 const host = (u: string) => new URL(u).hostname.replace(/^www\./, '');
 ---
 <Base title={`${p.school} ${p.programme} | GradMove`} description={`${p.school} ${p.programme} in ${p.city}: tuition, deadlines and entry requirements, each linked to the school’s own page.`}>
@@ -30,6 +31,7 @@ const host = (u: string) => new URL(u).hostname.replace(/^www\./, '');
                     <ul class="rounds">{f.rounds.map((r) => <li data-date={r.date}><span>{r.name}</span><time datetime={r.date}>{formatDate(r.date)}</time></li>)}</ul>
                   ) : <p class="value">{f.value}</p>}
                   {f.note && <p>{f.note}</p>}
+                  {key === 'entryRequirements' && ukGrade.test(f.value + (f.note ?? '')) && <p>A 2:1 is a UK degree grade, usually 60 to 69%, and a first is usually 70% or more. Schools publish equivalents by country.</p>}
                   <p class="src">{f.intake && <>For {f.intake} entry. </>}<a href={f.source}>{host(f.source)}</a>, checked {formatDate(f.checked)}</p>
                 </>
               ) : <p>Not confirmed. <a href={p.officialUrl}>Check with the school</a></p>}
