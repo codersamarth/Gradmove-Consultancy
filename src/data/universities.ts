@@ -15,8 +15,8 @@ export const factLabels: [FactKey, string][] = [
   ['workExperience', 'Work experience'], ['classSize', 'Class size'], ['classProfile', 'Class profile'],
 ];
 
-/** Schools with campuses in several countries already name them in `city`. */
-export const place = (p: Pick<Programme, 'city' | 'country'>) => (p.city.includes(' and ') ? p.city : `${p.city}, ${p.country}`);
+/** Leaves the country off when `city` already covers campuses in more than one. */
+export const place = (p: Pick<Programme, 'city' | 'country'>) => (/Singapore|European/.test(p.city) ? p.city : `${p.city}, ${p.country}`);
 
 export const formatDate = (iso: string) =>
   new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(iso));
