@@ -7,7 +7,7 @@ import {
   blankCv, blankEntry, cvHasContent, entryHasContent, exampleCv, extraFields, reviveCv, sections,
   type Cv, type Entry, type SectionKey,
 } from './model';
-import { bulletHint, clean, fieldWarning, stripBullet, toPrintable } from './text';
+import { bulletHint, clean, fieldWarning, stripBullet, unprintable } from './text';
 
 const storageKey = 'gradmove-cv-draft';
 const svgNs = 'http://www.w3.org/2000/svg';
@@ -33,7 +33,10 @@ function load(): Cv {
   }
 }
 
+let unsaved = false;
+
 function save() {
+  unsaved = false;
   try {
     if (cvHasContent(cv)) localStorage.setItem(storageKey, JSON.stringify(cv));
     else localStorage.removeItem(storageKey);
@@ -161,9 +164,15 @@ function drawPreview() {
 let timer = 0;
 let pdfCode: Promise<unknown> | undefined;
 function changed() {
+  unsaved = true;
+  find('[data-cleared]').replaceChildren();
   clearTimeout(timer);
   timer = window.setTimeout(() => { save(); drawPreview(); }, 150);
-  // Fetch the PDF code once someone is making a CV, so the download is quick and survives a dropped connection.
+  fetchPdfCode();
+}
+
+/** Called once someone is making a CV, so the download is quick and survives a dropped connection. */
+function fetchPdfCode() {
   pdfCode ??= import('./pdf').catch(() => { pdfCode = undefined; });
 }
 
@@ -336,8 +345,16 @@ function renderForm() {
   sections.forEach((k) => renderSection(k));
 }
 
+/** After Back or a reload the browser refills the form from its own memory, which could show a deleted CV. */
+function browserRefills() {
+  const [visit] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[];
+  return Boolean(visit) && visit.type !== 'navigate';
+}
+
 /** Keeps anything typed before this script arrived, which happens on slow connections. */
 function adoptEarlyTyping() {
+  if (browserRefills()) return;
+  const before = JSON.stringify(cv);
   document.querySelectorAll<HTMLInputElement>('[data-contact]').forEach((i) => {
     const key = i.dataset.contact as 'name';
     if (!cv[key].trim() && i.value.trim()) cv[key] = i.value;
@@ -346,6 +363,7 @@ function adoptEarlyTyping() {
     const key = i.dataset.extra as (typeof extraFields)[number]['key'];
     if (!cv.extra[key].trim() && i.value.trim()) cv.extra[key] = i.value;
   });
+  if (JSON.stringify(cv) !== before) save();
 }
 
 const fieldChecks: (() => void)[] = [];
@@ -357,12 +375,13 @@ function bindStaticFields() {
     fieldChecks.push(check);
   });
   const email = find<HTMLInputElement>('[data-contact="email"]');
-  const emailNote = el('p', { className: 'cv-error' });
+  const emailNote = el('p', { className: 'cv-error', id: 'cv-email-check' });
   email.after(emailNote);
+  email.setAttribute('aria-describedby', `${email.getAttribute('aria-describedby')} ${emailNote.id}`);
   email.addEventListener('input', () => { emailNote.textContent = ''; });
   email.addEventListener('blur', () => afterPress(() => {
     const typed = email.value.trim();
-    emailNote.textContent = typed && !/^\S+@\S+\.\S{2,}$/.test(typed) ? 'This doesn’t look like a full email address.' : '';
+    emailNote.textContent = typed && !/^[^\s@,;]+@[^\s@.,;]+(\.[^\s@.,;]+)*\.[^\s@.,;]{2,}$/.test(typed) ? 'This doesn’t look like a full email address.' : '';
     if (emailNote.textContent) announce(emailNote.textContent);
   }));
   document.querySelectorAll<HTMLInputElement>('[data-contact]').forEach((i) =>
@@ -389,10 +408,12 @@ function showNameError(message: string) {
   find('[data-name-error]').textContent = message;
 }
 
-async function download() {
-  const name = toPrintable(cv.name);
-  if (!name) {
-    showNameError(clean(cv.name) ? 'Write your name in Latin letters, as in your passport, so it can be printed.' : 'Add your name first, then download.');
+async function download(event: Event) {
+  const pressed = event.currentTarget as HTMLButtonElement;
+  let failed = false;
+  const name = clean(cv.name);
+  if (!name || unprintable(name).length) {
+    showNameError(name ? 'Write your name in Latin letters, as in your passport, so it can be printed.' : 'Add your name first, then download.');
     find<HTMLInputElement>('[data-contact="name"]').focus();
     return;
   }
@@ -419,9 +440,12 @@ async function download() {
     find('[data-next] h2').focus({ preventScroll: true });
   } catch (error) {
     console.error(error);
+    failed = true;
     showError('The PDF couldn’t be made. Check your connection and try again; your details are still here.');
   } finally {
     buttons.forEach((b) => { b.disabled = false; b.textContent = 'Download PDF'; });
+    // Disabling the button dropped the visitor's place.
+    if (failed) pressed.focus();
   }
 }
 
@@ -441,7 +465,6 @@ function bindClear() {
     find('[data-next]').hidden = true;
     const { note, back } = undoNote('Your CV is deleted from this browser. Any PDF you downloaded is still in your downloads folder.', () => {
       cv = old;
-      status.replaceChildren();
       renderForm();
       changed();
       clear.focus();
@@ -449,6 +472,12 @@ function bindClear() {
     status.replaceChildren(note);
     note.scrollIntoView({ block: 'center' });
     back.focus({ preventScroll: true });
+    // On a shared computer, the next person shouldn't be able to bring the CV back.
+    window.setTimeout(() => {
+      if (!note.isConnected) return;
+      if (document.activeElement === back) clear.focus({ preventScroll: true });
+      note.remove();
+    }, 30_000);
   };
   find('[data-delete-copy]').addEventListener('click', wipe);
   clear.addEventListener('click', () => {
@@ -467,7 +496,21 @@ bindStaticFields();
 bindClear();
 renderForm();
 document.querySelectorAll('[data-download]').forEach((b) => b.addEventListener('click', download));
-window.addEventListener('pagehide', save);
+if (cvHasContent(cv)) fetchPdfCode();
+window.addEventListener('pagehide', () => { if (unsaved) save(); });
+
+/** Follows the saved draft, so an older tab can't overwrite newer work or bring back a deleted CV. */
+function reloadDraft() {
+  clearTimeout(timer);
+  unsaved = false;
+  cv = load();
+  find('[data-cleared]').replaceChildren();
+  find('[data-next]').hidden = true;
+  renderForm();
+  drawPreview();
+}
+window.addEventListener('storage', (e) => { if (e.key === storageKey || e.key === null) reloadDraft(); });
+window.addEventListener('pageshow', (e) => { if (e.persisted || browserRefills()) reloadDraft(); });
 // On phones, the shortcut to the preview steps aside once the preview is on screen.
 new IntersectionObserver(([e]) => { find('[data-shortcut]').hidden = e.isIntersecting; }, { rootMargin: '0px 0px -25% 0px' }).observe(find('.cv-preview'));
 prepareMeasure().then(drawPreview).catch(() => {
