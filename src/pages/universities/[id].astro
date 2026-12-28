@@ -50,7 +50,7 @@ const host = (u: string) => new URL(u).hostname.replace(/^www\./, '');
   // Marks past rounds using the visitor's own date.
   const today = new Date().toLocaleDateString('en-CA');
   document.querySelectorAll<HTMLElement>('[data-date]').forEach((el) => {
-    if (el.dataset.date! < today) { el.classList.add('past'); el.querySelector('time')!.append(' (closed)'); }
+    if (el.dataset.date! < today) { el.classList.add('past'); el.querySelector('span')!.append(' (closed)'); }
   });
 </script>
 <style>
@@ -61,7 +61,7 @@ const host = (u: string) => new URL(u).hostname.replace(/^www\./, '');
   dl > div:nth-child(odd) { background: var(--tint); }
   dt { font-weight: 650; font-size: 1.125rem; }
   .value, .rounds { font-size: 1.1875rem; } dd { overflow-wrap: anywhere; } dd p + p { margin-top: 0.4rem; }
-  .rounds li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1.5rem; } .rounds + p { margin-top: 0.5rem; }
+  .rounds li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 1rem; } .rounds time { text-align: end; } .rounds + p { margin-top: 0.5rem; }
   .rounds time { font-variant-numeric: tabular-nums; } .rounds .past { opacity: 0.72; }
   .end { padding-bottom: var(--band); } .end h2 { font-size: clamp(2.1rem, 4vw, 3.75rem); } .end .lead { margin-block: 0.9rem 1.5rem; } .end > p { margin-top: 1.5rem; }
   @media (max-width: 900px) { .body { grid-template-columns: minmax(0, 1fr); } }

@@ -8,10 +8,12 @@ import '@astryxdesign/theme-neutral/theme.css';
 import './finder.css';
 
 export interface Row {
-  id: string; school: string; programme: string; type: string; city: string; country: string; place: string;
+  id: string; school: string; programme: string; type: string; city: string; country: string; place: string; keywords: string;
   months: number | null; tuition: string | null; amount: number | null; deadline: string | null; rounds: { name: string; date: string }[];
 }
 const ALL = 'all';
+/** Lower case, no accents, punctuation as spaces, so "st gallen" finds "St.Gallen". */
+const words = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
 const day = (iso: string) => new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(iso));
 
 export default function Finder({ rows, builtOn }: { rows: Row[]; builtOn: string }) {
@@ -25,7 +27,7 @@ export default function Finder({ rows, builtOn }: { rows: Row[]; builtOn: string
 
   useEffect(() => {
     const p = new URLSearchParams(location.search);
-    setQuery(p.get('q') ?? '');
+    setQuery(p.get('q') ?? document.getElementById('finder')?.dataset.typed ?? '');
     setCountry(p.get('country') ?? ALL);
     setType(p.get('type') ?? ALL);
     setSort(p.get('sort') ?? 'school');
@@ -48,11 +50,12 @@ export default function Finder({ rows, builtOn }: { rows: Row[]; builtOn: string
   ];
   const next = (r: Row) => r.rounds.filter((d) => d.date >= today).sort((a, b) => a.date.localeCompare(b.date))[0];
 
+  const index = useMemo(() => new Map(rows.map((r) => [r.id, words(r.keywords)])), [rows]);
   const shown = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = words(query);
     return rows
       .filter((r) => (country === ALL || r.country === country) && (type === ALL || r.type === type) &&
-        (!q || `${r.school} ${r.programme} ${r.city} ${r.country}`.toLowerCase().includes(q)))
+        q.every((w) => index.get(r.id)!.some((k) => k.startsWith(w))))
       .sort((a, b) => sort === 'deadline'
         ? (next(a)?.date ?? '9999').localeCompare(next(b)?.date ?? '9999') || a.school.localeCompare(b.school)
         : sort === 'length' ? (a.months ?? 999) - (b.months ?? 999) || a.school.localeCompare(b.school)
@@ -69,8 +72,9 @@ export default function Finder({ rows, builtOn }: { rows: Row[]; builtOn: string
           <Selector label="Degree" size="lg" options={options('type', 'All degrees')} value={type} onChange={(v: string) => setType(v)} />
           <Selector label="Sort by" size="lg" value={sort} onChange={(v: string) => setSort(v)}
             options={[{ value: 'school', label: 'School name' }, { value: 'deadline', label: 'Next deadline' }, { value: 'length', label: 'Shortest first' }]} />
+          <p className="tally" aria-live="polite">{shown.length === 1 ? '1 programme' : `${shown.length} programmes`}</p>
         </div>
-        <p className="tally" aria-live="polite">{shown.length === 1 ? '1 programme' : `${shown.length} programmes`}</p>
+        <p className="basis">Tuition is shown the way each school quotes it. Some give the whole programme, others a year or a semester.</p>
         {shown.length ? (
           <ul className="results">
             {shown.map((r) => {
@@ -90,7 +94,7 @@ export default function Finder({ rows, builtOn }: { rows: Row[]; builtOn: string
           </ul>
         ) : (
           <div className="none">
-            <p>No programmes match those filters.</p>
+            <p>Nothing matches. We list {rows.length} programmes, not every school, so check the spelling or clear the filters.</p>
             <button className="button" type="button" onClick={clear}>Clear filters</button>
           </div>
         )}

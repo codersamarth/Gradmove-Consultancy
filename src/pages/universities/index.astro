@@ -1,9 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Finder from '../../components/Finder.tsx';
-import { programmes, place } from '../../data/universities';
+import { programmes, place, keywords } from '../../data/universities';
 const rows = programmes.map((p) => ({
-  id: p.id, school: p.school, programme: p.programme, type: p.type, city: p.city, country: p.country, place: place(p), months: p.durationMonths,
+  id: p.id, school: p.school, programme: p.programme, type: p.type, city: p.city, country: p.country, place: place(p), keywords: keywords(p), months: p.durationMonths,
   tuition: p.facts.tuition?.value ?? null, amount: p.facts.tuition?.amount ?? null, deadline: p.facts.deadlines?.value ?? null, rounds: p.facts.deadlines?.rounds ?? [],
 }));
 ---
@@ -12,7 +12,13 @@ const rows = programmes.map((p) => ({
     <h1>Find a programme that fits.</h1>
     <p class="lead">Tuition, deadlines and entry requirements in one place. Every fact links to the school’s own page and shows when we checked it.</p>
   </div></section>
-  <section class="wrap band"><Finder client:load rows={rows} builtOn={new Date().toISOString().slice(0, 10)} /></section>
+  <section class="wrap band" id="finder">
+    <script is:inline>
+      // Keeps anything typed before the filters finish loading.
+      (() => { const el = document.getElementById('finder'); el.addEventListener('input', (e) => { if (e.target.type === 'search') el.dataset.typed = e.target.value; }); })();
+    </script>
+    <Finder client:load rows={rows} builtOn={new Date().toISOString().slice(0, 10)} />
+  </section>
   <section class="wrap note"><p>We list programmes in the top 25 of the FT Masters in Management 2026 or QS Masters in Management 2027 rankings, or the top 10 of QS Masters in Finance 2027, plus a few other well-known programmes.</p><p>GradMove isn’t affiliated with these schools. A listing doesn’t mean we’ve placed a client there. Schools change their details, so confirm on their site before you apply.</p></section>
 </Base>
 <style>.band { padding-top: clamp(2rem, 4vw, 4rem); padding-bottom: 2.5rem; } .note { padding-bottom: var(--band); } .note p + p { margin-top: 0.75rem; }</style>

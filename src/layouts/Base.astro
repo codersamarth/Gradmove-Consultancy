@@ -51,7 +51,7 @@ const schema = {
         </nav>
         <a class="button small" href={site.booking}>Book a free call</a>
         <details class="menu">
-          <summary>Menu</summary>
+          <summary><span class="shut">Menu</span><span class="open">Close</span></summary>
           <nav aria-label="Mobile">
             {nav.map((n) => <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
           </nav>
@@ -81,6 +81,15 @@ const schema = {
         <p class="copyright">© {new Date().getFullYear()} GradMove Consultancy</p>
       </div>
     </footer>
+    <script>
+      const menu = document.querySelector<HTMLDetailsElement>('.menu')!;
+      document.addEventListener('click', (e) => { if (menu.open && !menu.contains(e.target as Node)) menu.open = false; });
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape' || !menu.open) return;
+        menu.open = false;
+        menu.querySelector('summary')!.focus();
+      });
+    </script>
   </body>
 </html>
 <style>
@@ -91,20 +100,22 @@ const schema = {
   .links a { padding-block: 0.75rem; text-decoration: none; font-weight: 520; }
   .links a:hover, .links a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.35em; }
   .small { min-height: 2.75rem; padding: 0.6rem 1.2rem; font-size: 1rem; white-space: nowrap; }
-  .menu { display: none; }
+  .menu { display: none; } .menu .open, .menu[open] .shut { display: none; } .menu[open] .open { display: inline; }
   @media (max-width: 960px) {
     .bar { gap: 0.9rem; min-height: 4.25rem; position: relative; }
     .wordmark { font-size: 1.75rem; }
-    .small { padding-inline: 0.95rem; }
+    .small { padding-inline: 0.95rem; min-width: 0; flex-shrink: 1; white-space: normal; text-align: center; }
     .links { display: none; }
     .menu { display: block; }
     .menu summary { cursor: pointer; font-weight: 600; min-height: 2.75rem; display: flex; align-items: center; list-style: none; }
     .menu summary::-webkit-details-marker { display: none; }
-    .menu nav { position: absolute; inset: 100% 0 auto; display: grid; padding: 0.5rem var(--gutter) 1.75rem; background: var(--brand); }
+    .menu nav { position: absolute; inset: 100% 0 auto; display: grid; padding: 0.5rem var(--gutter) 1.75rem; background: var(--brand); border-block: 1px solid color-mix(in srgb, var(--on-brand), transparent 70%); box-shadow: 0 1.5rem 2.5rem rgb(0 0 0 / 0.45); }
     .menu nav a { padding-block: 0.6rem; font-family: var(--display); font-stretch: 78%; font-size: 2.1rem; font-weight: 640; line-height: 1.1; text-decoration: none; }
     .menu nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 3px; }
   }
-  @media (max-width: 23.125em) { .bar { gap: 0 0.6rem; flex-wrap: wrap; } .wordmark { font-size: 1.5rem; } .small { padding-inline: 0.75rem; font-size: 0.9375rem; } }
+  @media (max-width: 23.125em) { .bar { gap: 0 0.5rem; } .wordmark { font-size: 1.4rem; } .small { padding-inline: 0.7rem; font-size: 0.875rem; } }
+  /* Zoomed in or on its side, a fixed header would cover too much. */
+  @media (max-height: 26em) { header { position: static; } }
   .closing { padding-block: var(--band); display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 2rem clamp(2rem, 6vw, 7rem); align-items: end; }
   .closing h2 { font-size: clamp(3rem, 8vw, 8rem); line-height: 0.98; }
   .closing .button { margin-top: 1.6rem; }

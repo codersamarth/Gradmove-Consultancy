@@ -45,6 +45,8 @@ const lines = [
         ask.textContent = b.dataset.ask!;
         why.textContent = fixed ? b.dataset.why! : 'Back to the first draft.';
         update();
+        // On a phone the answer sits below the line, so bring it into view.
+        if (matchMedia('(max-width: 800px)').matches) root.querySelector('.note')!.scrollIntoView({ block: 'nearest' });
       }),
     );
     reset.addEventListener('click', () => {
