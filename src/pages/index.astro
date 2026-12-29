@@ -11,7 +11,7 @@ import { services, quoteMessage } from '../data/services';
 import { testimonials } from '../data/testimonials';
 import { programmes } from '../data/universities';
 const [first, ...rest] = testimonials;
-const posts = (await getCollection('blog')).sort((a, b) => +b.data.date - +a.data.date).slice(0, 2);
+const posts = (await getCollection('blog', (p) => !p.data.linkedin)).sort((a, b) => +b.data.date - +a.data.date).slice(0, 2);
 const schools = ['INSEAD', 'London Business School', 'HEC Paris', 'LSE', 'Imperial', 'ESSEC', 'IE'];
 ---
 <Base title="MiM and MSc admissions consulting, one to one | GradMove" description="One-to-one help with Master in Management and MSc applications from Samarth Lakhanpal, admitted to INSEAD with a 615 GMAT. Book a free 15-minute call." schema={[website]}>

@@ -17,7 +17,7 @@ npm run build    # writes dist/
 | Prices and what each service includes | `src/data/services.ts` |
 | Testimonials | `src/data/testimonials.ts` |
 | Booking link, email, social links, menu | `src/data/site.ts` |
-| Blog posts | add a Markdown file to `src/content/blog/`; copy the heading block from an existing post |
+| Blog posts | add a Markdown file to `src/content/blog/`; copy the heading block from an existing post. For one of Samarth's own LinkedIn articles, add `linkedin:` with its address |
 | University facts | `src/data/universities.json`; every fact carries its source link and the date it was checked |
 | Comparison guides (`/guides/...`) | `src/data/guides.ts`; the tables come from the university facts |
 | Search titles and descriptions | the `<Base title=... description=...>` line on each page; programme pages use `searchText` in `src/data/guides.ts` |

@@ -2,7 +2,9 @@
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { formatDate } from '../../data/universities';
-const posts = (await getCollection('blog')).sort((a, b) => +b.data.date - +a.data.date);
+const all = (await getCollection('blog')).sort((a, b) => +b.data.date - +a.data.date);
+const posts = all.filter((p) => !p.data.linkedin);
+const articles = all.filter((p) => p.data.linkedin);
 const [lead, ...rest] = posts;
 const iso = (d: Date) => d.toISOString().slice(0, 10);
 ---
@@ -27,12 +29,23 @@ const iso = (d: Date) => d.toISOString().slice(0, 10);
       </article>
     ))}
   </section>
+  <section class="brand band" id="articles"><div class="wrap two">
+    <div class="stack">
+      <h2>Samarth on strategy and law</h2>
+      <p>Articles from Samarth’s LinkedIn newsletter, Strategic Legal Lens.</p>
+      <a class="text-link" href="https://www.linkedin.com/in/samarth-lakhanpal/">Follow Samarth on LinkedIn</a>
+    </div>
+    <ul class="articles">{articles.map((p) => (
+      <li><a href={`/blog/${p.id}`}>{p.data.title}</a><p>{p.data.summary}</p><p class="when"><time datetime={iso(p.data.date)}>{formatDate(iso(p.data.date))}</time>, {p.data.minutes} minute read</p></li>
+    ))}</ul>
+  </div></section>
 </Base>
 <style>
   .list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(0.75rem, 1.4vw, 1.25rem); padding-top: clamp(2rem, 4vw, 4rem); }
   article { position: relative; display: flex; flex-direction: column; min-height: 20rem; }
   .first { grid-column: 1 / -1; background: var(--accent); color: var(--on-accent); min-height: 24rem; }
-  h2 { font-size: clamp(1.9rem, 3.2vw, 3rem); margin-block: 0.75rem 1rem; } .first h2 { font-size: clamp(2.5rem, 6vw, 5.75rem); max-width: 14ch; }
+  .articles li + li { margin-top: 2rem; } .articles a { font: 640 clamp(1.6rem, 2.4vw, 2.25rem)/1.1 var(--display); font-stretch: 78%; } .articles p { margin-top: 0.5rem; } #articles h2 { font-size: clamp(2.1rem, 4vw, 3.75rem); }
+  article h2 { font-size: clamp(1.9rem, 3.2vw, 3rem); margin-block: 0.75rem 1rem; } .first h2 { font-size: clamp(2.5rem, 6vw, 5.75rem); max-width: 14ch; }
   h2 a { text-decoration: none; } h2 a::after { content: ''; position: absolute; inset: 0; border-radius: var(--round); }
   article:hover h2 a { text-decoration: underline; text-decoration-thickness: 3px; }
   h2 a:focus-visible { outline: 0; } h2 a:focus-visible::after { outline: 3px solid var(--brand); outline-offset: 3px; }
