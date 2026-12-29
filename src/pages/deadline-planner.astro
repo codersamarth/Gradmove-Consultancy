@@ -3,11 +3,24 @@ import Base from '../layouts/Base.astro';
 import { site } from '../data/site';
 import { programmes, keywords, place, formatDate } from '../data/universities';
 import type { School } from '../planner/plan';
+// A round closes when the day ends at the school, so each one needs its time zone.
+const zones: Record<string, string> = {
+  UK: 'Europe/London', Portugal: 'Europe/Lisbon', Morocco: 'Africa/Casablanca', India: 'Asia/Kolkata', China: 'Asia/Shanghai', Australia: 'Australia/Sydney',
+  Austria: 'Europe/Vienna', Belgium: 'Europe/Brussels', 'Czech Republic': 'Europe/Prague', France: 'Europe/Paris', Germany: 'Europe/Berlin', Italy: 'Europe/Rome',
+  Netherlands: 'Europe/Amsterdam', Spain: 'Europe/Madrid', Sweden: 'Europe/Stockholm', Switzerland: 'Europe/Zurich',
+  Evanston: 'America/Chicago', Berkeley: 'America/Los_Angeles', 'Los Angeles': 'America/Los_Angeles',
+  Durham: 'America/New_York', 'New Haven': 'America/New_York', 'Cambridge, Massachusetts': 'America/New_York', 'Ann Arbor': 'America/Detroit',
+};
+function zoneOf(p: (typeof programmes)[number]) {
+  const zone = zones[p.country === 'USA' ? p.city : p.country];
+  if (!zone) throw new Error(`Add a time zone for ${p.city}, ${p.country} to the deadline planner`);
+  return zone;
+}
 const list = programmes.map((p) => {
   const d = p.facts.deadlines;
   const data: School = {
     id: p.id, school: p.school, programme: p.programme, rounds: d?.rounds ?? [], rolling: Boolean(d) && !d?.rounds?.length,
-    note: d?.note, source: d?.source ?? p.officialUrl, checked: d?.checked, url: `${site.url}/universities/${p.id}`,
+    zone: zoneOf(p), terms: d?.value, closes: d?.closes, note: d?.note, source: d?.source ?? p.officialUrl, checked: d?.checked, url: `${site.url}/universities/${p.id}`,
   };
   return { p, data };
 }).sort((a, b) => a.p.school.localeCompare(b.p.school, 'en') || a.p.programme.localeCompare(b.p.programme, 'en'));
@@ -19,7 +32,7 @@ const checked = programmes.flatMap((p) => p.facts.deadlines?.checked ?? []).sort
 >
   <section class="brand"><div class="wrap page-head">
     <h1>Never miss a round.</h1>
-    <p class="lead">Pick your schools. You’ll get the dates, a task list that works back from each one, and a file for your phone calendar. It’s free, with no login.</p>
+    <p class="lead">Pick your schools. You’ll get the dates, a task list that works back from each one, and a file for your phone calendar. The dates are for 2027 entry. It’s free, with no login.</p>
   </div></section>
 
   <div class="wrap dp">
@@ -49,7 +62,7 @@ const checked = programmes.flatMap((p) => p.facts.deadlines?.checked ?? []).sort
         <div data-dated>
           <div class="panel brand dp-out">
             <h3>Put it in your calendar</h3>
-            <p>You’ll get a reminder a week before each deadline, and again the day before.</p>
+            <p>The file asks for a reminder a week before each deadline and again the day before. Google Calendar may use its own reminder settings instead.</p>
             <label class="dp-check"><input type="checkbox" data-tasks checked /><span>Include the task list</span></label>
             <div class="dp-actions">
               <button class="button" type="button" data-download>Download calendar file</button>
@@ -114,6 +127,7 @@ const checked = programmes.flatMap((p) => p.facts.deadlines?.checked ?? []).sort
   .dp-list .dp-deadline { background: var(--accent); color: var(--on-accent); margin-block: 0.4rem; } .dp-deadline strong, .dp-deadline span:not(.sr) { display: block; } .dp-deadline a { justify-self: start; padding-block: 0.5rem; }
   .dp-jump { display: none; } .dp-foot { padding-bottom: var(--band); }
   @media (max-width: 860px) {
+    html { scroll-padding-bottom: 6rem; }
     .dp { grid-template-columns: minmax(0, 1fr); } .dp-pick { position: static; } .dp-options { max-height: 24rem; }
     .dp-jump.ready { display: block; position: sticky; bottom: 0; margin-inline: calc(var(--gutter) * -1); padding: 0.6rem var(--gutter); background: var(--ground); border-top: 1px solid color-mix(in srgb, var(--ink) 30%, transparent); }
     .dp-jump .button { width: 100%; } .dp-jump[hidden] { display: none; }

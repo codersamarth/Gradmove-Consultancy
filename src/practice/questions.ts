@@ -38,10 +38,10 @@ export const questions: Question[] = [
   { topic: 'opinion', text: 'Is it better to be liked or respected at work?', tip: '“Both” is allowed only if you say which comes first, and when.' },
 ];
 
-/** Picks questions at random without repeats, and avoids any used recently while others are left. */
+/** Picks questions at random without repeats. `used` is newest first: unused questions come first, then the oldest. */
 export function pick(count: number, topic: Topic | 'any', used: string[], random = Math.random): Question[] {
   const pool = questions.filter((q) => topic === 'any' || q.topic === topic);
   const shuffled = [...pool].map((q) => [random(), q] as const).sort((a, b) => a[0] - b[0]).map(([, q]) => q);
   const fresh = shuffled.filter((q) => !used.includes(q.text));
-  return [...fresh, ...shuffled.filter((q) => used.includes(q.text))].slice(0, count);
+  return [...fresh, ...shuffled.filter((q) => used.includes(q.text)).sort((a, b) => used.indexOf(b.text) - used.indexOf(a.text))].slice(0, count);
 }

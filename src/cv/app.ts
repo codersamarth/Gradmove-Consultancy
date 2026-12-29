@@ -34,14 +34,17 @@ function load(): Cv {
 }
 
 let unsaved = false;
+let stored = true;
 
 function save() {
   unsaved = false;
+  stored = true;
   try {
     if (cvHasContent(cv)) localStorage.setItem(storageKey, JSON.stringify(cv));
     else localStorage.removeItem(storageKey);
   } catch {
     document.querySelectorAll('[data-saved]').forEach((e) => { e.textContent = 'This browser won’t save your draft, so download your CV before you leave.'; });
+    stored = false;
   }
 }
 
@@ -413,7 +416,8 @@ async function download(event: Event) {
   let failed = false;
   const name = clean(cv.name);
   if (!name || unprintable(name).length) {
-    showNameError(name ? 'Write your name in Latin letters, as in your passport, so it can be printed.' : 'Add your name first, then download.');
+    // The field already explains letters we can’t print.
+    showNameError(name ? '' : 'Add your name first, then download.');
     find<HTMLInputElement>('[data-contact="name"]').focus();
     return;
   }
@@ -436,7 +440,7 @@ async function download(event: Event) {
     const next = find('[data-next]');
     next.hidden = false;
     next.scrollIntoView({ block: 'start' });
-    find('[data-kept]').hidden = false;
+    find('[data-kept]').hidden = !stored;
     find('[data-next] h2').focus({ preventScroll: true });
   } catch (error) {
     console.error(error);

@@ -127,13 +127,14 @@ function build(cv: Cv, size: number, { air, leading, side: margin }: Fit, measur
     y += size * 0.55;
   }
   const email = toPrintable(cv.email);
-  const linkedin = toPrintable(cv.linkedin).replace(/^https?:\/\/(www\.)?/i, '').replace(/\/$/, '');
+  // A link copied from the LinkedIn app carries tracking after the “?”, which would run off the page.
+  const linkedin = toPrintable(cv.linkedin).replace(/^https?:\/\/(www\.)?/i, '').replace(/[?#].*$/, '').replace(/\/$/, '');
   const contact = [
     { t: toPrintable(cv.city) },
     { t: toPrintable(cv.phone) },
     { t: email, href: /^\S+@\S+$/.test(email) ? `mailto:${email}` : undefined },
     { t: linkedin, href: linkedin ? linkFor(linkedin) : undefined },
-  ].filter((c) => c.t);
+  ].filter((c) => c.t).flatMap((c) => (measure(c.t, 'regular', size) <= width ? [c] : wrap([{ text: c.t, face: 'regular' }], size, width, measure).map((l) => ({ ...c, t: l[0].text }))));
   if (contact.length) {
     const gap = '  |  ';
     const gapWidth = measure(gap, 'regular', size);

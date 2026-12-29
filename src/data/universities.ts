@@ -1,6 +1,6 @@
 import data from './universities.json';
 
-export interface Fact { value: string; intake?: string | null; source: string; checked: string; note?: string; amount?: number; currency?: string; rounds?: { name: string; date: string }[] }
+export interface Fact { value: string; intake?: string | null; source: string; checked: string; note?: string; amount?: number; currency?: string; rounds?: { name: string; date: string }[]; /** Last day for a school with rolling admissions. */ closes?: string }
 export type FactKey = 'tuition' | 'applicationFee' | 'scholarships' | 'entryRequirements' | 'tests' | 'english' | 'workExperience' | 'deadlines' | 'classSize' | 'classProfile' | 'startDate';
 export interface Programme {
   id: string; school: string; programme: string; type: string; city: string; country: string;

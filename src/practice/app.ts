@@ -16,6 +16,9 @@ let queue: Question[] = [];
 let at = 0;
 let mode: Mode = 'video';
 let answerStarted = 0;
+let speaking = 0;
+/** Set while the browser is asking to use the camera. Calling it puts the buttons back. */
+let stopWaiting: (() => void) | undefined;
 
 const value = (name: string) => find<HTMLSelectElement>(`[data-set="${name}"]`).value;
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
@@ -23,12 +26,16 @@ const spoken = (s: number) => (s % 60 === 0 ? (s === 60 ? '1 minute' : `${s / 60
 
 function announce(message: string) {
   const live = find('[data-announce]');
+  clearTimeout(speaking);
   live.textContent = '';
-  window.setTimeout(() => { live.textContent = message; }, 50);
+  speaking = window.setTimeout(() => { live.textContent = message; }, 50);
 }
 
 function go(step: (typeof steps)[number]) {
   for (const s of steps) find(`[data-step="${s}"]`).hidden = s !== step;
+  // Otherwise a screen reader could still find “Recording” here after it has stopped.
+  clearTimeout(speaking);
+  find('[data-announce]').textContent = '';
   find('[data-practice]').scrollIntoView({ block: 'start' });
 }
 
@@ -62,8 +69,8 @@ const soundType = () => ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm'].fi
 function cameraProblem(e: unknown): string {
   const name = (e as Error)?.name;
   const what = mode === 'audio' ? 'microphone' : 'camera or microphone';
-  if (name === 'NotAllowedError' || name === 'SecurityError') return `Your browser blocked the ${what}. Allow it in the browser’s site settings, then start again. You can also practise without recording.`;
-  if (name === 'NotFoundError' || name === 'OverconstrainedError') return `We couldn’t find a ${what}. Plug one in and start again, or choose another way to practise.`;
+  if (name === 'NotAllowedError' || name === 'SecurityError') return `Your browser blocked the ${what}. To allow it, open the settings beside the web address, then start again. You can also practise without recording.`;
+  if (name === 'NotFoundError' || name === 'OverconstrainedError') return `We couldn’t find a ${what}. Connect one and start again, or choose another way to practise.`;
   if (name === 'NotReadableError' || name === 'AbortError') return `Another app may be using your ${what}. Close it and start again, or practise without recording.`;
   return `This browser can’t record here. If you opened this page inside another app, open it in Chrome or Safari. You can also practise without recording.`;
 }
@@ -77,6 +84,15 @@ async function openCamera(mine: number): Promise<boolean> {
 }
 
 // ---------- One question ----------
+
+/** Says what went wrong, where the visitor can see it. */
+function problem(message: string) {
+  go('setup');
+  const error = find('[data-error]');
+  error.textContent = message;
+  error.focus({ preventScroll: true });
+  error.scrollIntoView({ block: 'center', behavior: 'instant' });
+}
 
 /** Counts down to a fixed moment, so a slow or hidden tab can't stretch the time. */
 function countdown(seconds: number, warnings: number[], done: () => void) {
@@ -116,22 +132,29 @@ async function begin(mine: number) {
   if (mode !== 'none' && !stream) {
     const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-start], [data-again], [data-next], [data-new]')];
     const wait = find('[data-waiting]');
+    const skip = find('[data-skip]');
+    const done = () => {
+      clearTimeout(hint);
+      wait.textContent = '';
+      skip.hidden = true;
+      buttons.forEach((b) => { b.disabled = false; });
+      stopWaiting = undefined;
+    };
     // Someone may not notice the browser asking, so say what we're waiting for.
-    const hint = window.setTimeout(() => { wait.textContent = `Your browser is asking to use your ${mode === 'audio' ? 'microphone' : 'camera and microphone'}. Choose “Allow” to carry on, or go back and practise without recording.`; }, 1200);
+    const hint = window.setTimeout(() => { wait.textContent = `Your browser is asking to use your ${mode === 'audio' ? 'microphone' : 'camera and microphone'}. Choose “Allow” to carry on.`; skip.hidden = false; }, 1200);
+    stopWaiting = done;
     buttons.forEach((b) => { b.disabled = true; });
     try {
       if (!(await openCamera(mine))) return;
     } catch (e) {
       if (mine !== turn) return;
       release();
-      go('setup');
-      error.textContent = cameraProblem(e);
-      find<HTMLInputElement>('[name="mode"][value="none"]').focus();
+      done();
+      problem(cameraProblem(e));
       return;
     } finally {
-      clearTimeout(hint);
-      wait.textContent = '';
-      buttons.forEach((b) => { b.disabled = false; });
+      // The visitor may have moved on, and a newer wait may own the buttons now.
+      if (stopWaiting === done) done();
     }
   }
   prepare(mine);
@@ -157,15 +180,14 @@ function prepare(mine: number) {
       if (mine !== turn) return;
       ++turn;
       release();
-      go('setup');
-      find('[data-error]').textContent = 'The camera or microphone stopped. Check it’s still connected, then start again.';
-      announce('The camera or microphone stopped.');
+      problem('The camera or microphone stopped. Check it’s still connected, then start again.');
     };
   });
   const lock = (navigator as unknown as { wakeLock?: { request(t: 'screen'): Promise<{ release(): Promise<void> }> } }).wakeLock;
   if (!awake) void lock?.request('screen').then((w) => { if (mine === turn) awake = w; else void w.release(); }).catch(() => {});
   const move = find<HTMLButtonElement>('[data-move]');
   move.textContent = 'Start my answer now';
+  find('[data-cancel]').hidden = false;
   move.onclick = () => answer(mine);
   title.focus({ preventScroll: true });
   announce(`You have ${spoken(seconds)} to think.`);
@@ -191,13 +213,14 @@ function answer(mine: number) {
       console.error(e);
       ++turn;
       release();
-      go('setup');
-      find('[data-error]').textContent = cameraProblem(e);
+      problem(cameraProblem(e));
       return;
     }
   }
   const move = find<HTMLButtonElement>('[data-move]');
   move.textContent = 'Finish my answer';
+  // While someone is speaking there’s one way to end, and it keeps the recording.
+  find('[data-cancel]').hidden = true;
   const finish = () => {
     if (mine !== turn) return;
     clearInterval(ticking);
@@ -206,7 +229,8 @@ function answer(mine: number) {
     if (recorder && recorder.state !== 'inactive') recorder.stop();
     else review(mine);
   };
-  move.onclick = finish;
+  // The same button started the answer, so a double press mustn’t end it.
+  move.onclick = () => { if (performance.now() - answerStarted > 1000) finish(); };
   countdown(seconds, [30, 10], finish);
 }
 
@@ -240,6 +264,8 @@ function review(mine: number, blob?: Blob) {
     link.href = clip;
     link.download = `practice-answer-${at + 1}.${blob.type.includes('mp4') ? (mode === 'audio' ? 'm4a' : 'mp4') : 'webm'}`;
   }
+  find('[data-check-title]').textContent = mode === 'video' ? 'Watch it once, then tick what’s true' : mode === 'audio' ? 'Listen once, then tick what’s true' : 'Tick what’s true';
+  document.querySelectorAll<HTMLElement>('[data-camera-only]').forEach((e) => { e.hidden = mode !== 'video'; });
   document.querySelectorAll<HTMLInputElement>('[data-check] input').forEach((i) => { i.checked = false; });
   const more = at + 1 < queue.length;
   const next = find<HTMLButtonElement>('[data-next]');
@@ -257,7 +283,7 @@ function recent(): string[] {
   try { const r = JSON.parse(localStorage.getItem(usedKey) ?? '[]'); return Array.isArray(r) ? r : []; } catch { return []; }
 }
 function remember(text: string) {
-  try { localStorage.setItem(usedKey, JSON.stringify([text, ...recent().filter((t) => t !== text)].slice(0, 20))); } catch { /* storage blocked */ }
+  try { localStorage.setItem(usedKey, JSON.stringify([text, ...recent().filter((t) => t !== text)].slice(0, 40))); } catch { /* storage blocked */ }
 }
 const draw = (count: number) => pick(count, value('topic') as Topic | 'any', recent());
 
@@ -267,12 +293,20 @@ find('[data-next]').addEventListener('click', () => { dropClip(); at++; void beg
 find('[data-new]').addEventListener('click', () => { void start(draw(1)); });
 function stop() {
   ++turn;
+  stopWaiting?.();
   release();
   dropClip();
   go('setup');
   find('[data-start]').focus({ preventScroll: true });
 }
 document.querySelectorAll('[data-stop]').forEach((b) => b.addEventListener('click', stop));
+// Someone who changes their mind while the browser is asking gets their buttons back, and a late “Allow” is ignored.
+document.querySelectorAll('[name="mode"]').forEach((r) => r.addEventListener('change', () => { if (stopWaiting) { ++turn; stopWaiting(); } }));
+find('[data-skip]').addEventListener('click', () => {
+  stopWaiting?.();
+  find<HTMLInputElement>('[name="mode"][value="none"]').checked = true;
+  void begin(++turn);
+});
 window.addEventListener('pagehide', () => { ++turn; release(); });
 window.addEventListener('pageshow', (e) => { if (e.persisted) stop(); });
 find<HTMLButtonElement>('[data-start]').disabled = false;

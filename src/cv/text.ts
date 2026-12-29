@@ -10,7 +10,14 @@ export const stripBullet = (s: string) => s.replace(/^\s*(?:[•●▪◦‣·*]
 export const unprintable = (s: string) => [...new Set([...clean(s)].filter((c) => !printable.test(c)))];
 
 /** Drops characters the fonts can't print. The form warns about them first. */
-export const toPrintable = (s: string) => clean([...clean(s)].filter((c) => printable.test(c)).join(''));
+export function toPrintable(s: string): string {
+  const all = clean(s);
+  const kept = [...all].filter((c) => printable.test(c)).join('');
+  if (kept === all) return all;
+  // Tidies what the missing letters leave behind, such as “()” or “, ,”.
+  return clean(kept.replace(/\(\s*[,;/|]\s*/g, '(').replace(/\s*[,;/|]\s*\)/g, ')').replace(/\(\s*\)/g, '')
+    .replace(/([,;/|])\s+(?=[,;/|])/g, '').replace(/^[\s,;/|]+|[\s,;/|]+$/g, '')).replace(/ (?=[,;])/g, '');
+}
 
 const weakOpeners = /^(responsible for|helped|assisted|worked (?:on|with)|was (?:involved|part|tasked)|involved in|participated in|duties included|tasked with|supported)\b/i;
 
