@@ -7,19 +7,19 @@ export async function getStaticPaths() { return (await getCollection('blog')).ma
 const { post } = Astro.props;
 const { Content } = await render(post);
 const iso = post.data.date.toISOString().slice(0, 10);
-const more = (await getCollection('blog')).filter((p) => p.id !== post.id && Boolean(p.data.linkedin) === Boolean(post.data.linkedin)).slice(0, 2);
+const more = (await getCollection('blog')).filter((p) => p.id !== post.id).slice(0, 2);
 ---
 <Base
   title={`${post.data.title} | GradMove`} description={post.data.description ?? post.data.summary} article={{ published: iso }}
   crumbs={[{ name: 'Blog', path: '/blog' }, { name: post.data.title, path: `/blog/${post.id}` }]}
-  schema={[blogPosting({ title: post.data.title, summary: post.data.summary, date: iso, path: `/blog/${post.id}`, byFounder: Boolean(post.data.linkedin) })]}
+  schema={[blogPosting({ title: post.data.title, summary: post.data.summary, date: iso, path: `/blog/${post.id}` })]}
 >
   <article>
     <header class="brand"><div class="wrap page-head">
       <p><a href="/blog">All posts</a></p>
       <h1>{post.data.title}</h1>
       <p class="lead">{post.data.summary}</p>
-      <p class="meta">{post.data.linkedin ? 'Samarth Lakhanpal' : 'GradMove'}, <time datetime={iso}>{formatDate(iso)}</time>, {post.data.minutes} minute read{post.data.linkedin && <>. First published <a href={post.data.linkedin}>on LinkedIn</a></>}</p>
+      <p class="meta">GradMove, <time datetime={iso}>{formatDate(iso)}</time>, {post.data.minutes} minute read</p>
     </div></header>
     <div class="wrap band prose"><Content /></div>
   </article>

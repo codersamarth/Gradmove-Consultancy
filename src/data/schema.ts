@@ -37,8 +37,8 @@ export const breadcrumbs = (crumbs: Crumb[], canonical: string) => ({
   itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: i === crumbs.length - 1 ? canonical : new URL(c.path, site.url).href })),
 });
 
-export const blogPosting = (post: { title: string; summary: string; date: string; path: string; byFounder?: boolean }) => ({
+export const blogPosting = (post: { title: string; summary: string; date: string; path: string }) => ({
   '@type': 'BlogPosting', headline: post.title, description: post.summary, datePublished: post.date, inLanguage: 'en-GB',
   mainEntityOfPage: new URL(post.path, site.url).href, image: `${site.url}/share.png`,
-  author: post.byFounder ? { '@id': founderId, '@type': 'Person', name: 'Samarth Lakhanpal' } : { '@id': organisationId }, publisher: { '@id': organisationId },
+  author: { '@id': organisationId }, publisher: { '@id': organisationId },
 });

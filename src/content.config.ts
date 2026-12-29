@@ -10,10 +10,8 @@ const blog = defineCollection({
     /** For search results, when the summary shown on the page isn’t specific enough. */
     description: z.string().optional(),
     date: z.coerce.date(),
-    topic: z.enum(['CV', 'Essays', 'References', 'Choosing a programme', 'Interviews', 'Strategy and law']),
+    topic: z.enum(['CV', 'Essays', 'References', 'Choosing a programme', 'Interviews']),
     minutes: z.number(),
-    /** Samarth’s own articles from LinkedIn. The link goes to the original, and the byline becomes theirs. */
-    linkedin: z.url().optional(),
   }),
 });
 export const collections = { blog };
