@@ -48,9 +48,9 @@ import { services, quoteMessage } from '../data/services';
   </section>
 </Base>
 <style>
-  article { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.2fr) minmax(0, 0.75fr); gap: 1.5rem clamp(2rem, 5vw, 5rem); scroll-margin-top: 7rem; } article + article { margin-top: clamp(0.75rem, 1.4vw, 1.25rem); }
-  .list { padding-block: clamp(2rem, 4vw, 4rem) var(--band); } .tail { padding-bottom: var(--band); }
-  h2 { font-size: clamp(2.2rem, 3.8vw, 3.6rem); }
+  article { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.2fr) minmax(0, 0.75fr); gap: 1.5rem clamp(2rem, 5 * var(--vw), 5rem); scroll-margin-top: 7rem; } article + article { margin-top: clamp(0.75rem, 1.4 * var(--vw), 1.25rem); }
+  .list { padding-block: clamp(2rem, 4 * var(--vw), 4rem) var(--band); } .tail { padding-bottom: var(--band); }
+  h2 { font-size: clamp(2.2rem, 3.8 * var(--vw), 3.6rem); }
   article h2 + p { margin-top: 1rem; font-size: 1.125rem; max-width: 36ch; }
   h3 { font-size: 1.125rem; margin-bottom: 0.75rem; }
   article ul { list-style: disc; padding-left: 1.15rem; }
@@ -59,8 +59,8 @@ import { services, quoteMessage } from '../data/services';
   .ex { margin-top: 0.9rem; }
   .price { font-size: 1.75rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.15; }
   .fee .text-link { margin-top: 0.4rem; }
-  .qa { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: 2rem clamp(2rem, 5vw, 5rem); }
-  dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem clamp(2rem, 4vw, 4rem); }
+  .qa { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: 2rem clamp(2rem, 5 * var(--vw), 5rem); }
+  dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem clamp(2rem, 4 * var(--vw), 4rem); }
   dt { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.015em; line-height: 1.25; margin-bottom: 0.5rem; }
   dd { overflow-wrap: anywhere; }
   @media (max-width: 860px) { article, .qa { grid-template-columns: 1fr; } }

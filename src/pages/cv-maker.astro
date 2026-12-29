@@ -140,16 +140,16 @@ const contact = [
     --cv-warning: #9c2f13;
     --cv-radius: 0.75rem;
   }
-  .cv-head { display: grid; grid-template-columns: 1.35fr 1fr; gap: 2.5rem clamp(2rem, 6vw, 6rem); align-items: end; padding-block: clamp(2.5rem, 5vw, 4.5rem); }
-  .cv-head h1 { font-size: clamp(2.9rem, 6.4vw, 6rem); }
+  .cv-head { display: grid; grid-template-columns: 1.35fr 1fr; gap: 2.5rem clamp(2rem, 6 * var(--vw), 6rem); align-items: end; padding-block: clamp(2.5rem, 5 * var(--vw), 4.5rem); }
+  .cv-head h1 { font-size: clamp(2.9rem, 6.4 * var(--vw), 6rem); }
   .cv-facts { display: grid; gap: 1.1rem; }
   .cv-facts div { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1rem; align-items: baseline; }
   .cv-facts dt { font: 640 1.75rem/1.1 var(--display); font-stretch: 78%; }
   .cv-facts dd { font-size: 1rem; line-height: 1.45; }
 
   .cv-work { background: var(--cv-surface); scroll-margin-top: 4.5rem; }
-  .cv-columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 4vw, 4rem); padding-block: clamp(2rem, 4vw, 3.5rem); align-items: start; }
-  .cv-form { display: grid; gap: clamp(2.75rem, 5vw, 4rem); }
+  .cv-columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 4 * var(--vw), 4rem); padding-block: clamp(2rem, 4 * var(--vw), 3.5rem); align-items: start; }
+  .cv-form { display: grid; gap: clamp(2.75rem, 5 * var(--vw), 4rem); }
   .cv-form h2 { font-size: 2.25rem; margin-bottom: 0.75rem; }
   .cv-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem 1rem; }
   .cv-grid .wide { grid-column: 1 / -1; }
@@ -202,8 +202,8 @@ const contact = [
   .cv-tag { position: absolute; bottom: 0; right: 0; padding: 0.3rem 0.7rem; background: var(--cv-highlight); color: var(--cv-text); font-size: 0.9375rem; font-weight: 600; }
   .cv-mobile, .cv-zoom { display: none; }
 
-  .cv-next { padding-block: clamp(2.5rem, 5vw, 4.5rem); }
-  .cv-next .brand { display: grid; grid-template-columns: 1.1fr 1fr; gap: 1.5rem clamp(2rem, 5vw, 5rem); padding: clamp(1.75rem, 4vw, 3.75rem); border-radius: var(--round); }
+  .cv-next { padding-block: clamp(2.5rem, 5 * var(--vw), 4.5rem); }
+  .cv-next .brand { display: grid; grid-template-columns: 1.1fr 1fr; gap: 1.5rem clamp(2rem, 5 * var(--vw), 5rem); padding: clamp(1.75rem, 4 * var(--vw), 3.75rem); border-radius: var(--round); }
   .cv-next[hidden] { display: none; }
   .cv-next { scroll-margin-top: 4.5rem; }
   .cv-done { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 0.75rem 3rem; margin-bottom: 2rem; }

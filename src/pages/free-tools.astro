@@ -25,11 +25,11 @@ import { tools } from '../data/site';
   </section>
 </Base>
 <style>
-  .band { padding-top: clamp(2rem, 4vw, 4rem); }
-  ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(0.75rem, 1.4vw, 1.25rem); }
+  .band { padding-top: clamp(2rem, 4 * var(--vw), 4rem); }
+  ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(0.75rem, 1.4 * var(--vw), 1.25rem); }
   li { display: flex; flex-direction: column; align-items: start; gap: 1rem; min-height: 20rem; } li .button { margin-top: auto; }
   .lead-tool { grid-column: 1 / -1; background: var(--accent); color: var(--on-accent); }
-  h2 { font-size: clamp(2.1rem, 4vw, 4rem); } .lead-tool h2 { font-size: clamp(2.5rem, 6vw, 5.75rem); }
+  h2 { font-size: clamp(2.1rem, 4 * var(--vw), 4rem); } .lead-tool h2 { font-size: clamp(2.5rem, 6 * var(--vw), 5.75rem); }
   .more { margin-top: 2rem; }
   @media (max-width: 700px) { ul { grid-template-columns: minmax(0, 1fr); } li { min-height: 0; } }
 </style>

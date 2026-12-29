@@ -141,26 +141,26 @@ const schools = ['INSEAD', 'London Business School', 'HEC Paris', 'LSE', 'Imperi
   </section>
 </Base>
 <style>
-  .hero { padding-top: clamp(1.5rem, 3.5vw, 3.5rem); overflow: clip; }
+  .hero { padding-top: clamp(1.5rem, 3.5 * var(--vw), 3.5rem); overflow: clip; }
   .hero h1 { text-align: center; max-width: 13.5em; margin-inline: auto; }
   .face { display: inline-block; vertical-align: -0.09em; width: 1.35em; height: 0.8em; border-radius: 99em; background: var(--accent); overflow: hidden; }
   .face img { width: 100%; height: auto; margin-top: -0.02em; transform: scale(0.92); transform-origin: 50% 0; }
-  .under { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; margin-block: clamp(1.25rem, 2.2vw, 2.25rem) clamp(2.5rem, 4vw, 4rem); text-align: center; }
+  .under { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; margin-block: clamp(1.25rem, 2.2 * var(--vw), 2.25rem) clamp(2.5rem, 4 * var(--vw), 4rem); text-align: center; }
   .under .lead { max-width: 40ch; text-wrap: balance; }
 
-  .proof { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 3rem clamp(2rem, 6vw, 7rem); align-items: end; }
-  .score { font: 680 clamp(6rem, 16vw, 16rem)/0.82 var(--display); font-stretch: 78%; letter-spacing: -0.03em; color: var(--brand); margin-bottom: 1.5rem; white-space: nowrap; }
+  .proof { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 3rem clamp(2rem, 6 * var(--vw), 7rem); align-items: end; }
+  .score { font: 680 clamp(6rem, 16 * var(--vw), 16rem)/0.82 var(--display); font-stretch: 78%; letter-spacing: -0.03em; color: var(--brand); margin-bottom: 1.5rem; white-space: nowrap; }
   .proof .lead { max-width: 34ch; }
   .plain { font: 620 1.25rem/1.3 var(--sans); letter-spacing: 0; font-stretch: 100%; margin-bottom: 0.75rem; }
-  .schools { display: flex; flex-wrap: wrap; gap: 0 1.1em; font: 620 clamp(1.9rem, 3.9vw, 3.75rem)/1.16 var(--display); font-stretch: 78%; margin-bottom: 1.25rem; }
+  .schools { display: flex; flex-wrap: wrap; gap: 0 1.1em; font: 620 clamp(1.9rem, 3.9 * var(--vw), 2.75rem)/1.16 var(--display); font-stretch: 78%; margin-bottom: 1.25rem; }
 
-  .intro { align-items: end; margin-bottom: clamp(2rem, 4vw, 3.5rem); }
+  .intro { align-items: end; margin-bottom: clamp(2rem, 4 * var(--vw), 3.5rem); }
 
-  .starts { border: 0; padding: 0; margin: clamp(2rem, 4vw, 3.5rem) 0 0; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1.5rem clamp(1.5rem, 4vw, 4rem); }
+  .starts { border: 0; padding: 0; margin: clamp(2rem, 4 * var(--vw), 3.5rem) 0 0; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1.5rem clamp(1.5rem, 4 * var(--vw), 4rem); }
   .choices { display: grid; gap: 0.5rem; }
   .choices label { position: relative; display: grid; cursor: pointer; }
   .choices input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-  .choices span { display: flex; align-items: center; min-height: 5rem; padding: 0.9rem 1.5rem; border-radius: var(--round); background: var(--tint); font-size: clamp(1.25rem, 2.1vw, 1.875rem); font-weight: 580; letter-spacing: -0.015em; line-height: 1.2; transition: background-color 0.18s; }
+  .choices span { display: flex; align-items: center; min-height: 5rem; padding: 0.9rem 1.5rem; border-radius: var(--round); background: var(--tint); font-size: clamp(1.25rem, 2.1 * var(--vw), 1.875rem); font-weight: 580; letter-spacing: -0.015em; line-height: 1.2; transition: background-color 0.18s; }
   .choices label:hover span { background: color-mix(in srgb, var(--tint), var(--brand) 12%); }
   .choices input:checked + span { background: var(--accent); color: var(--on-accent); }
   .choices input:focus-visible + span { outline: 3px solid var(--brand); outline-offset: 3px; }
@@ -170,39 +170,39 @@ const schools = ['INSEAD', 'London Business School', 'HEC Paris', 'LSE', 'Imperi
   .starts:has([value='application-review']:checked) [data-for='application-review'],
   .starts:has([value='end-to-end']:checked) [data-for='end-to-end'],
   .starts:has([value='mentorship']:checked) [data-for='mentorship'] { visibility: visible; }
-  .answer h3 { font: 640 clamp(2rem, 3.2vw, 3rem)/1.03 var(--display); font-stretch: 78%; margin-bottom: 1.1rem; }
+  .answer h3 { font: 640 clamp(2rem, 3.2 * var(--vw), 3rem)/1.03 var(--display); font-stretch: 78%; margin-bottom: 1.1rem; }
   .answer ul { list-style: disc; padding-left: 1.15rem; margin-bottom: 1.25rem; font-size: 1.125rem; }
   .answer li + li { margin-top: 0.35rem; }
   .answer .button { margin-top: auto; }
   .answer p { margin-bottom: 1.5rem; }
 
-  .founder { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr); gap: 1rem clamp(1.5rem, 5vw, 5rem); align-items: end; background: var(--accent); color: var(--on-accent); border-radius: var(--round); overflow: hidden; }
-  .founder img { width: 100%; max-width: 38rem; margin-inline: auto; padding: clamp(2rem, 4vw, 4rem) 0 0 clamp(1rem, 3vw, 3rem); aspect-ratio: 1; object-fit: cover; object-position: top; }
-  .founder > div { padding: clamp(2rem, 5vw, 5rem) clamp(1.5rem, 4vw, 4rem) clamp(2rem, 5vw, 5rem) 0; align-self: center; }
-  .founder h2 { font-size: clamp(2.6rem, 6vw, 6rem); margin-bottom: 1.25rem; }
+  .founder { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr); gap: 1rem clamp(1.5rem, 5 * var(--vw), 5rem); align-items: end; background: var(--accent); color: var(--on-accent); border-radius: var(--round); overflow: hidden; }
+  .founder img { width: 100%; max-width: 38rem; margin-inline: auto; padding: clamp(2rem, 4 * var(--vw), 4rem) 0 0 clamp(1rem, 3 * var(--vw), 3rem); aspect-ratio: 1; object-fit: cover; object-position: top; }
+  .founder > div { padding: clamp(2rem, 5 * var(--vw), 5rem) clamp(1.5rem, 4 * var(--vw), 4rem) clamp(2rem, 5 * var(--vw), 5rem) 0; align-self: center; }
+  .founder h2 { font-size: clamp(2.6rem, 6 * var(--vw), 6rem); margin-bottom: 1.25rem; }
   .founder :focus-visible { outline-color: var(--ink); }
 
-  .voices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(0.75rem, 1.4vw, 1.25rem); }
+  .voices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(0.75rem, 1.4 * var(--vw), 1.25rem); }
   .voices figure { display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; }
   .wide { grid-column: 1 / -1; }
-  blockquote { font: 400 clamp(1.125rem, 1.5vw, 1.375rem)/1.5 var(--serif); }
+  blockquote { font: 400 clamp(1.125rem, 1.5 * var(--vw), 1.375rem)/1.5 var(--serif); }
   blockquote::before { content: '“'; } blockquote::after { content: '”'; }
-  .wide blockquote { font-size: clamp(1.4rem, 2.9vw, 2.6rem); line-height: 1.32; letter-spacing: -0.012em; }
+  .wide blockquote { font-size: clamp(1.4rem, 2.9 * var(--vw), 2.6rem); line-height: 1.32; letter-spacing: -0.012em; }
   .markbg { background: var(--mark); } .accentbg { background: var(--accent); color: var(--on-accent); }
 
   .programmes li + li { margin-top: 0.5rem; }
   .programmes a { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.1rem 1.5rem; padding: 1.15rem 1.5rem; border-radius: var(--round); background: var(--ground); text-decoration: none; transition: background-color 0.18s; }
   .programmes a:hover { background: var(--accent); color: var(--on-accent); }
-  .programmes strong { font-size: clamp(1.25rem, 1.9vw, 1.625rem); letter-spacing: -0.015em; }
+  .programmes strong { font-size: clamp(1.25rem, 1.9 * var(--vw), 1.625rem); letter-spacing: -0.015em; }
 
-  .limits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.25rem clamp(1.5rem, 4vw, 4rem); }
-  dt { font-size: clamp(1.25rem, 1.8vw, 1.5rem); font-weight: 650; letter-spacing: -0.012em; line-height: 1.2; margin-bottom: 0.5rem; }
+  .limits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.25rem clamp(1.5rem, 4 * var(--vw), 4rem); }
+  dt { font-size: clamp(1.25rem, 1.8 * var(--vw), 1.5rem); font-weight: 650; letter-spacing: -0.012em; line-height: 1.2; margin-bottom: 0.5rem; }
 
-  .free { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 3rem clamp(2rem, 5vw, 5rem); padding-bottom: var(--band); }
-  .free h2 { font-size: clamp(2.1rem, 4vw, 3.75rem); }
-  .accentbg .lead { margin-block: 1rem 1.25rem; } .tools a { display: block; padding-block: 0.7rem; font: 640 clamp(1.6rem, 2.4vw, 2.25rem)/1.1 var(--display); font-stretch: 78%; }
+  .free { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 3rem clamp(2rem, 5 * var(--vw), 5rem); padding-bottom: var(--band); }
+  .free h2 { font-size: clamp(2.1rem, 4 * var(--vw), 3.75rem); }
+  .accentbg .lead { margin-block: 1rem 1.25rem; } .tools a { display: block; padding-block: 0.7rem; font: 640 clamp(1.6rem, 2.4 * var(--vw), 2.25rem)/1.1 var(--display); font-stretch: 78%; }
   .posts li { margin-top: 1.5rem; }
-  .posts li a { font-size: clamp(1.25rem, 1.9vw, 1.625rem); font-weight: 620; letter-spacing: -0.015em; line-height: 1.25; }
+  .posts li a { font-size: clamp(1.25rem, 1.9 * var(--vw), 1.625rem); font-weight: 620; letter-spacing: -0.015em; line-height: 1.25; }
   .posts li p { margin-top: 0.35rem; }
   .posts > .text-link { margin-top: 1rem; }
   @media (max-width: 900px) { .proof, .starts, .free { grid-template-columns: minmax(0, 1fr); } .founder { grid-template-columns: minmax(0, 1fr); } .founder > div { padding: 2.25rem 1.5rem 0; order: -1; } .founder img { max-width: 24rem; padding: 0; } }

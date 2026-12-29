@@ -113,7 +113,7 @@ const checks = ['I answered the question in my first two sentences', 'I gave one
 </script>
 <style>
   .page-head h1 { max-width: 16ch; }
-  .vp { padding-block: clamp(2.5rem, 5vw, 4.5rem) var(--band); scroll-margin-top: 5rem; } .vp h2 { font-size: clamp(2.1rem, 3.8vw, 3.75rem); }
+  .vp { padding-block: clamp(2.5rem, 5 * var(--vw), 4.5rem) var(--band); scroll-margin-top: 5rem; } .vp h2 { font-size: clamp(2.1rem, 3.8 * var(--vw), 3.75rem); }
   .vp [hidden] { display: none; }
   .vp-form { display: grid; gap: 1.5rem; margin-top: 1.5rem; justify-items: start; }
   fieldset { border: 0; margin: 0; padding: 0; min-width: 0; } legend { padding: 0; font-weight: 650; margin-bottom: 0.75rem; }
@@ -126,23 +126,23 @@ const checks = ['I answered the question in my first two sentences', 'I gave one
   .vp-error:focus { outline: none; } .vp-error { color: #9c2f13; font-weight: 600; } .vp-error:empty, .vp-waiting:empty { display: none; }
   .vp-waiting { margin-top: 1rem; padding: 0.8rem 1.1rem; border-radius: 0.75rem; background: var(--mark); font-weight: 600; }
 
-  .vp-stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.25rem, 3vw, 3rem); align-items: center; padding: clamp(1.25rem, 3vw, 3rem); border-radius: var(--round); min-height: min(38rem, calc(100vh - 9rem)); }
-  .vp-words h2 { margin-block: 0.6rem clamp(1.25rem, 3vw, 2.5rem); font-size: clamp(1.9rem, 3.4vw, 3.5rem); } .vp-words h2:focus, [data-review-title]:focus { outline: none; }
+  .vp-stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.25rem, 3 * var(--vw), 3rem); align-items: center; padding: clamp(1.25rem, 3 * var(--vw), 3rem); border-radius: var(--round); min-height: min(38rem, calc(100vh - 9rem)); }
+  .vp-words h2 { margin-block: 0.6rem clamp(1.25rem, 3 * var(--vw), 2.5rem); font-size: clamp(1.9rem, 3.4 * var(--vw), 3.5rem); } .vp-words h2:focus, [data-review-title]:focus { outline: none; }
   .vp-clock p { display: flex; justify-content: space-between; align-items: baseline; max-width: none; } .vp-clock strong { font-size: 1.1875rem; }
   .vp-stage[data-stage='answer'] .vp-clock strong::before { content: ''; display: inline-block; width: 0.8em; height: 0.8em; margin-right: 0.5em; border-radius: 50%; background: #ff6b57; }
-  .vp-time { font: 640 clamp(3rem, 6vw, 5rem)/1 var(--display); font-stretch: 78%; font-variant-numeric: tabular-nums; } .vp-clock.low .vp-time { color: var(--accent); }
+  .vp-time { font: 640 clamp(3rem, 6 * var(--vw), 5rem)/1 var(--display); font-stretch: 78%; font-variant-numeric: tabular-nums; } .vp-clock.low .vp-time { color: var(--accent); }
   .vp-track { height: 0.6rem; margin-top: 0.75rem; border-radius: 1rem; background: color-mix(in srgb, var(--on-brand) 22%, transparent); overflow: hidden; } .vp-track div { height: 100%; background: var(--accent); transform-origin: 0 50%; }
   .vp-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; margin-top: 1.75rem; }
   .vp-quiet { font: inherit; font-weight: 600; color: inherit; background: none; border: 0; padding: 0; min-height: 2.75rem; cursor: pointer; text-decoration: underline; text-underline-offset: 0.22em; }
   .vp-picture { display: grid; place-items: center; min-height: 12rem; aspect-ratio: 4 / 3; width: 100%; max-height: 60vh; border-radius: var(--round); background: #000; overflow: hidden; } .vp-picture p { padding: 1.5rem; text-align: center; }
   .vp-picture video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
 
-  .vp-review { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem clamp(1.5rem, 4vw, 4rem); margin-top: 1.5rem; } .vp-review [data-took] { margin-top: 0.75rem; }
+  .vp-review { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem clamp(1.5rem, 4 * var(--vw), 4rem); margin-top: 1.5rem; } .vp-review [data-took] { margin-top: 0.75rem; }
   .vp-review video { display: block; width: 100%; max-height: 65vh; background: #000; border-radius: var(--round); } .vp-review video.sound { height: 4rem; } .vp-review a { display: inline-block; padding-block: 0.6rem; font-weight: 600; }
   .vp-review .panel { margin-block: 1.25rem; padding: 1.3rem 1.5rem; } .vp-review h3 { margin-bottom: 0.4rem; }
   [data-check] label { display: flex; gap: 0.8rem; padding-block: 0.55rem; cursor: pointer; }
   .vp-facts { display: grid; gap: 0.9rem; max-width: 62ch; }
-  .two h2 { font-size: clamp(2.1rem, 3.8vw, 3.75rem); }
+  .two h2 { font-size: clamp(2.1rem, 3.8 * var(--vw), 3.75rem); }
   @media (max-width: 860px) {
     .vp-form fieldset, .vp-review { grid-template-columns: minmax(0, 1fr); } .vp-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .vp-stage { grid-template-columns: minmax(0, 1fr); min-height: 0; } .vp-picture { max-height: 38vh; } .vp-words h2 { margin-bottom: 1rem; } .vp-actions { margin-top: 1rem; }

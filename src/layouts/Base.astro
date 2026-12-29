@@ -96,9 +96,9 @@ const graph = { '@context': 'https://schema.org', '@graph': [organisation, ...(c
 </html>
 <style>
   header { position: sticky; top: 0; z-index: 20; }
-  .bar { display: flex; align-items: center; gap: clamp(1rem, 2.2vw, 2.25rem); min-height: 5rem; }
+  .bar { display: flex; align-items: center; gap: clamp(1rem, 2.2 * var(--vw), 2.25rem); min-height: 5rem; }
   .wordmark { margin-right: auto; font-family: var(--display); font-stretch: 78%; font-size: 2rem; font-weight: 720; letter-spacing: -0.015em; line-height: 1; text-decoration: none; padding-block: 0.5rem; }
-  .links { display: flex; gap: clamp(1rem, 2vw, 2rem); }
+  .links { display: flex; gap: clamp(1rem, 2 * var(--vw), 2rem); }
   .links a { padding-block: 0.75rem; text-decoration: none; font-weight: 520; }
   .links a:hover, .links a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.35em; }
   .small { min-height: 2.75rem; padding: 0.6rem 1.2rem; font-size: 1rem; white-space: nowrap; }
@@ -118,10 +118,10 @@ const graph = { '@context': 'https://schema.org', '@graph': [organisation, ...(c
   @media (max-width: 23.125em) { .bar { gap: 0 0.5rem; } .wordmark { font-size: 1.4rem; } .small { padding-inline: 0.7rem; font-size: 0.875rem; } }
   /* Zoomed in or on its side, a fixed header would cover too much. */
   @media (max-height: 26em) { header { position: relative; } }
-  .closing { padding-block: var(--band); display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 2rem clamp(2rem, 6vw, 7rem); align-items: end; }
-  .closing h2 { font-size: clamp(3rem, 8vw, 8rem); line-height: 0.98; }
+  .closing { padding-block: var(--band); display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 2rem clamp(2rem, 6 * var(--vw), 7rem); align-items: end; }
+  .closing h2 { font-size: clamp(3rem, 8 * var(--vw), 8rem); line-height: 0.98; }
   .closing .button { margin-top: 1.6rem; }
-  .foot { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 1.25rem clamp(2rem, 6vw, 7rem); padding-block: 2.5rem; }
+  .foot { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 1.25rem clamp(2rem, 6 * var(--vw), 7rem); padding-block: 2.5rem; }
   .foot p { max-width: 46ch; }
   .foot ul { display: flex; flex-wrap: wrap; gap: 0 1.6rem; align-content: start; }
   .foot li a { display: inline-block; padding-block: 0.6rem; }

@@ -29,10 +29,10 @@ const iso = (d: Date) => d.toISOString().slice(0, 10);
   </section>
 </Base>
 <style>
-  .list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(0.75rem, 1.4vw, 1.25rem); padding-top: clamp(2rem, 4vw, 4rem); }
+  .list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(0.75rem, 1.4 * var(--vw), 1.25rem); padding-top: clamp(2rem, 4 * var(--vw), 4rem); }
   article { position: relative; display: flex; flex-direction: column; min-height: 20rem; }
   .first { grid-column: 1 / -1; background: var(--accent); color: var(--on-accent); min-height: 24rem; }
-  h2 { font-size: clamp(1.9rem, 3.2vw, 3rem); margin-block: 0.75rem 1rem; } .first h2 { font-size: clamp(2.5rem, 6vw, 5.75rem); max-width: 14ch; }
+  h2 { font-size: clamp(1.9rem, 3.2 * var(--vw), 3rem); margin-block: 0.75rem 1rem; } .first h2 { font-size: clamp(2.5rem, 6 * var(--vw), 5.75rem); max-width: 14ch; }
   h2 a { text-decoration: none; } h2 a::after { content: ''; position: absolute; inset: 0; border-radius: var(--round); }
   article:hover h2 a { text-decoration: underline; text-decoration-thickness: 3px; }
   h2 a:focus-visible { outline: 0; } h2 a:focus-visible::after { outline: 3px solid var(--brand); outline-offset: 3px; }

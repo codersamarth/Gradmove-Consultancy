@@ -13,22 +13,26 @@
 }
 :root {
   color-scheme: light;
+  /* One step of screen width. Past 1000px it grows more slowly than the window, so laptops and monitors show more of the page. */
+  --vw: min(1vw, 6px + 0.4vw);
   --display: 'Anybody Variable', 'Arial Narrow', Arial, sans-serif;
   --sans: 'Instrument Sans Variable', 'Helvetica Neue', Arial, sans-serif;
   --serif: 'Literata Variable', Georgia, serif;
-  --gutter: clamp(1.125rem, 3.8vw, 4rem);
-  --band: clamp(4.5rem, 9vw, 9rem);
-  --round: clamp(1rem, 1.8vw, 1.75rem);
+  --gutter: clamp(1.125rem, 3.8 * var(--vw), 4rem);
+  --band: clamp(4.5rem, 9 * var(--vw), 9rem);
+  --round: clamp(1rem, 1.8 * var(--vw), 1.75rem);
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 7rem; -webkit-text-size-adjust: 100%; }
+/* Computers only: phones and tablets keep full-size text and touch targets. */
+@media (min-width: 1001px) and (pointer: fine) { html { font-size: 90%; } }
 body { margin: 0; background: var(--ground); color: var(--ink); font: 400 1.0625rem/1.55 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
 h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
 h1, h2 { font-family: var(--display); font-stretch: 78%; font-weight: 640; letter-spacing: -0.012em; line-height: 1.02; text-wrap: balance; }
-h1 { font-size: clamp(2.9rem, 8.2vw, 8.25rem); line-height: 0.98; }
-h2 { font-size: clamp(2.35rem, 5.2vw, 5rem); }
-h3 { font-size: clamp(1.25rem, 1.7vw, 1.5rem); font-weight: 650; line-height: 1.2; letter-spacing: -0.012em; }
+h1 { font-size: clamp(2.9rem, 8.2 * var(--vw), 8.25rem); line-height: 0.98; }
+h2 { font-size: clamp(2.35rem, 5.2 * var(--vw), 5rem); }
+h3 { font-size: clamp(1.25rem, 1.7 * var(--vw), 1.5rem); font-weight: 650; line-height: 1.2; letter-spacing: -0.012em; }
 /* The Astryx reset on /universities sets these on every tag, so restate that they inherit. */
 h1, h2, h3, p, li, dt, dd, small, strong, label { color: inherit; }
 p, li, dt, dd, small, strong, a, label { font-family: inherit; }
@@ -44,9 +48,9 @@ button, input, select { font: inherit; }
 .band { padding-block: var(--band); }
 .brand { background: var(--brand); color: var(--on-brand); }
 .tint { background: var(--tint); }
-.lead { font-size: clamp(1.1875rem, 1.6vw, 1.5rem); line-height: 1.42; }
+.lead { font-size: clamp(1.1875rem, 1.6 * var(--vw), 1.5rem); line-height: 1.42; }
 .stack > * + * { margin-top: 1rem; }
-.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 2rem clamp(2rem, 6vw, 7rem); }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 2rem clamp(2rem, 6 * var(--vw), 7rem); }
 @media (max-width: 900px) { .two { grid-template-columns: minmax(0, 1fr); } }
 
 .button {
@@ -59,10 +63,10 @@ button, input, select { font: inherit; }
 .brand .button, .button.accent { background: var(--accent); color: var(--on-accent); }
 .brand .button:hover, .button.accent:hover { background: var(--accent-deep); }
 .text-link { display: inline-block; padding-block: 0.65rem; font-weight: 620; }
-.panel { border-radius: var(--round); padding: clamp(1.5rem, 3vw, 3rem); }
+.panel { border-radius: var(--round); padding: clamp(1.5rem, 3 * var(--vw), 3rem); }
 
-.page-head { padding-block: clamp(3rem, 6vw, 6rem) clamp(3rem, 6vw, 6rem); }
-.page-head h1 { font-size: clamp(2.9rem, 7.2vw, 7rem); max-width: 19ch; }
+.page-head { padding-block: clamp(3rem, 6 * var(--vw), 6rem) clamp(3rem, 6 * var(--vw), 6rem); }
+.page-head h1 { font-size: clamp(2.9rem, 7.2 * var(--vw), 7rem); max-width: 19ch; }
 .page-head .lead { margin-top: 1.5rem; max-width: 46ch; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip { position: absolute; left: 1rem; top: -6rem; z-index: 30; }
