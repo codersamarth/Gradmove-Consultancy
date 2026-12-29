@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Offer from '../components/Offer.astro';
 import { site } from '../data/site';
 import { cvFacts, sectionCopy } from '../data/cv-maker';
 import { extraFields, sectionTitles, sections } from '../cv/model';
@@ -23,7 +24,7 @@ const contact = [
         <h1>Make your Master’s CV, free.</h1>
         <p class="lead">Fill in each slot, watch your CV take shape, and download it as a PDF. There’s no login and no watermark.</p>
         <p><span data-saved>Your draft saves in this browser as you type, so you can come back to it.</span> We never see it. On a shared computer, delete it when you’re done.</p>
-        <a class="button" href="#make">Start my CV</a>
+        <div class="cv-start"><a class="button" href="#make">Start my CV</a><a class="text-link" href="/services#cv-review">Get your CV professionally reviewed</a></div>
       </div>
       <dl class="cv-facts">
         {cvFacts.map((f) => (
@@ -85,6 +86,7 @@ const contact = [
             <button class="cv-quiet" type="button" data-clear>Clear everything</button>
             <div data-cleared></div>
           </div>
+          <Offer title="Get your CV professionally reviewed" href="/services#cv-review" action="See the CV review">Samarth Lakhanpal goes through it with you: detailed feedback, three follow-up calls and three months of questions answered.</Offer>
         </form>
 
         <aside class="cv-preview" id="cv-preview" aria-label="Preview">
@@ -93,6 +95,7 @@ const contact = [
             <button class="button" type="button" data-download>Download PDF</button>
           </div>
           <p class="cv-error" data-error></p>
+          <p class="cv-offer">Want an expert’s eye on it? <a href="/services#cv-review">Get your CV professionally reviewed</a></p>
           <button class="cv-quiet cv-zoom" type="button" data-zoom>Make it bigger</button>
           <div class="cv-sheet">
             <span class="cv-tag" data-example hidden>Invented example</span>
@@ -194,7 +197,9 @@ const contact = [
   .cv-bar p { line-height: 1.35; font-weight: 600; }
   .cv-bar .over { color: var(--cv-warning); }
   .cv-bar .button { flex: none; min-height: 2.75rem; padding: 0.6rem 1.1rem; font-size: 1rem; }
-  .cv-sheet { position: relative; max-width: calc((100vh - 11.5rem) * 0.7071); margin-inline: auto; }
+  .cv-start { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.75rem; }
+  .cv-preview .cv-offer { max-width: none; margin: 0 0 0.75rem; padding: 0.55rem 0.9rem; border-radius: 0.6rem; background: var(--accent); color: var(--on-accent); font-size: 1rem; } .cv-offer a { font-weight: 620; }
+  .cv-sheet { position: relative; max-width: calc((100vh - 15rem) * 0.7071); margin-inline: auto; }
   .cv-sheet svg { display: block; width: 100%; height: auto; background: #fff; color-scheme: light; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.14), 0 6px 24px rgb(0 0 0 / 0.1); }
   .cv-sheet svg + svg { margin-top: 1rem; }
   .cv-sheet text { font-family: 'GradMove CV'; fill: #121212; white-space: pre; }
@@ -212,7 +217,7 @@ const contact = [
   @media (max-width: 860px) {
     html { scroll-padding-bottom: 6rem; }
     .cv-head, .cv-columns, .cv-next .brand { grid-template-columns: minmax(0, 1fr); }
-    .cv-preview { position: static; }
+    .cv-preview { position: static; } .cv-preview .cv-offer { display: none; }
     .cv-sheet { max-width: none; }
     /* A whole page is too small to read on a phone, so it can be enlarged and moved around. */
     .cv-zoom { display: block; }

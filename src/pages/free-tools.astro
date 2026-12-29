@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { services } from '../data/services';
 import { tools } from '../data/site';
 ---
 <Base
@@ -21,6 +22,10 @@ import { tools } from '../data/site';
         </li>
       ))}
     </ul>
+    <section class="panel brand paid" aria-labelledby="paid">
+      <div><h2 id="paid">Then get it professionally reviewed.</h2><p class="lead">The tools give you a strong start. Samarth Lakhanpal tells you what an admissions reader would still question.</p></div>
+      <div class="paid-links">{services.filter((s) => ['cv-review', 'application-review', 'end-to-end'].includes(s.id)).map((s) => <p><a href={`/services#${s.id}`}>{s.name}</a><span>{s.summary}</span></p>)}</div>
+    </section>
     <p class="more">Looking for a school first? <a href="/universities">Compare programmes</a> by fee, deadline and entry requirements.</p>
   </section>
 </Base>
@@ -30,6 +35,9 @@ import { tools } from '../data/site';
   li { display: flex; flex-direction: column; align-items: start; gap: 1rem; min-height: 20rem; } li .button { margin-top: auto; }
   .lead-tool { grid-column: 1 / -1; background: var(--accent); color: var(--on-accent); }
   h2 { font-size: clamp(2.1rem, 4 * var(--vw), 4rem); } .lead-tool h2 { font-size: clamp(2.5rem, 6 * var(--vw), 5.75rem); }
+  .paid { margin-top: clamp(0.75rem, 1.4 * var(--vw), 1.25rem); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem clamp(2rem, 5 * var(--vw), 5rem); } .paid .lead { margin-top: 1rem; }
+  .paid-links { display: grid; gap: 1.25rem; align-content: center; } .paid-links a { display: block; font: 640 clamp(1.5rem, 2.2 * var(--vw), 2rem)/1.15 var(--display); font-stretch: 78%; } .paid-links span { display: block; margin-top: 0.3rem; }
   .more { margin-top: 2rem; }
+  @media (max-width: 860px) { .paid { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 700px) { ul { grid-template-columns: minmax(0, 1fr); } li { min-height: 0; } }
 </style>

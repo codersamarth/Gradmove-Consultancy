@@ -15,7 +15,6 @@ export const extraFields = [
   { key: 'languages', label: 'Languages', hint: 'Add your level to each one', example: 'English (fluent), Hindi (native), French (B1)' },
   { key: 'projects', label: 'Projects', hint: 'Something you made or ran yourself', example: 'Built a budgeting app used by 60 students in my halls' },
   { key: 'interests', label: 'Interests', hint: 'Be specific enough to start a conversation', example: 'Half-marathons (1h 52m), regional Indian cooking' },
-  { key: 'work', label: 'Work authorisation', hint: 'Only if a school or employer asks for it', example: 'Indian citizen; UK Graduate visa until July 2028' },
 ] as const;
 
 export type ExtraKey = (typeof extraFields)[number]['key'];
@@ -125,6 +124,6 @@ export const exampleCv: Cv = {
   extra: {
     tests: 'GMAT Focus 645; IELTS 8.0', skills: 'Excel (financial modelling), Stata, Power BI', certificates: '',
     languages: 'English (native), French (B2), Urdu (conversational)', projects: '',
-    interests: 'Fell running (three winter 10Ks), restoring second-hand radios', work: '',
+    interests: 'Fell running (three winter 10Ks), restoring second-hand radios',
   },
 };
