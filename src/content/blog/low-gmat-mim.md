@@ -7,7 +7,7 @@ topic: Choosing a programme
 minutes: 4
 ---
 
-It happens. Samarth, who founded GradMove, got into INSEAD’s Master in Management with a 615, below the programme’s average. That shows a lower score doesn’t end an application. It doesn’t show that scores don’t matter.
+It happens. Samarth, who founded GradMove, got into INSEAD’s Master in Management with a 615 on the current GMAT, below the programme’s average. That shows a lower score doesn’t end an application. It doesn’t show that scores don’t matter.
 
 ## Check which GMAT you’re reading about
 
