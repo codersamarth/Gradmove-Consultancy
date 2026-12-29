@@ -495,8 +495,19 @@ function bindClear() {
   });
 }
 
+function bindZoom() {
+  const zoom = find<HTMLButtonElement>('[data-zoom]');
+  zoom.addEventListener('click', () => {
+    const big = find('.cv-sheet').classList.toggle('zoomed');
+    zoom.textContent = big ? 'Fit it to the screen' : 'Make it bigger';
+    // Lets the keyboard move around an enlarged page.
+    find('[data-pages]').tabIndex = big ? 0 : -1;
+  });
+}
+
 adoptEarlyTyping();
 bindStaticFields();
+bindZoom();
 bindClear();
 renderForm();
 document.querySelectorAll('[data-download]').forEach((b) => b.addEventListener('click', download));

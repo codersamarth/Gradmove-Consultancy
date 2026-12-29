@@ -19,6 +19,8 @@ for (const file of readdirSync(new URL('./src/content/blog/', import.meta.url)))
 export default defineConfig({
   site: site.url,
   trailingSlash: 'never',
+  // Fetches a page when someone points at or touches its link, so it opens at once.
+  prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
   // One real HTML file per page, so every address works when opened directly.
   build: { format: 'file' },
   redirects: { '/pricing': '/services' },

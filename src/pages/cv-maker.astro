@@ -93,9 +93,10 @@ const contact = [
             <button class="button" type="button" data-download>Download PDF</button>
           </div>
           <p class="cv-error" data-error></p>
+          <button class="cv-quiet cv-zoom" type="button" data-zoom>Make it bigger</button>
           <div class="cv-sheet">
             <span class="cv-tag" data-example hidden>Invented example</span>
-            <div data-pages></div>
+            <div class="cv-pages" data-pages tabindex="-1"></div>
           </div>
         </aside>
       </div>
@@ -199,7 +200,7 @@ const contact = [
   .cv-sheet text { font-family: 'GradMove CV'; fill: #121212; white-space: pre; }
   .cv-sheet line { stroke: #121212; stroke-width: 0.6; }
   .cv-tag { position: absolute; bottom: 0; right: 0; padding: 0.3rem 0.7rem; background: var(--cv-highlight); color: var(--cv-text); font-size: 0.9375rem; font-weight: 600; }
-  .cv-mobile { display: none; }
+  .cv-mobile, .cv-zoom { display: none; }
 
   .cv-next { padding-block: clamp(2.5rem, 5vw, 4.5rem); }
   .cv-next .brand { display: grid; grid-template-columns: 1.1fr 1fr; gap: 1.5rem clamp(2rem, 5vw, 5rem); padding: clamp(1.75rem, 4vw, 3.75rem); border-radius: var(--round); }
@@ -213,6 +214,10 @@ const contact = [
     .cv-head, .cv-columns, .cv-next .brand { grid-template-columns: minmax(0, 1fr); }
     .cv-preview { position: static; }
     .cv-sheet { max-width: none; }
+    /* A whole page is too small to read on a phone, so it can be enlarged and moved around. */
+    .cv-zoom { display: block; }
+    .cv-sheet.zoomed .cv-pages { overflow-x: auto; }
+    .cv-sheet.zoomed svg { width: max(100%, 48rem); }
     .cv-mobile { display: block; position: sticky; bottom: 0; padding: 0.6rem var(--gutter); background: var(--cv-surface); border-top: 1px solid var(--cv-line); }
     .cv-mobile .button { width: 100%; }
     .cv-mobile[hidden] { display: none; }

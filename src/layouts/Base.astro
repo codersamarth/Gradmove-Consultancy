@@ -4,6 +4,7 @@ import '@fontsource-variable/instrument-sans/wght.css';
 import '@fontsource-variable/literata/wght.css';
 import '../styles/global.css';
 import displayFont from '@fontsource-variable/anybody/files/anybody-latin-wdth-normal.woff2?url';
+import textFont from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url';
 import { site, nav } from '../data/site';
 import { organisation, breadcrumbs, type Crumb } from '../data/schema';
 
@@ -25,6 +26,7 @@ const graph = { '@context': 'https://schema.org', '@graph': [organisation, ...(c
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={textFont} as="font" type="font/woff2" crossorigin />
     <meta property="og:type" content={article ? 'article' : 'website'} />
     {article && <meta property="article:published_time" content={article.published} />}
     <meta property="og:locale" content="en_GB" />
@@ -76,6 +78,7 @@ const graph = { '@context': 'https://schema.org', '@graph': [organisation, ...(c
           <li><a href={site.instagram}>Instagram</a></li>
           <li><a href="/methodology">How it works</a></li>
           <li><a href="/terms">Terms and conditions</a></li>
+          <li><a href="/privacy">Privacy</a></li>
         </ul>
         <p class="copyright">© {new Date().getFullYear()} GradMove Consultancy</p>
       </div>

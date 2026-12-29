@@ -62,6 +62,12 @@ A university fact set to `null` shows "Not confirmed. Check with the school". Le
 - If you change a school's GMAT policy, update `testPolicy` in `src/data/guides.ts` too. The build stops if a new programme with a test fact is missing from it.
 - `vercel.json` sends the old `gradmove-site.vercel.app` address to the real domain. This works only if the new site is deployed to that same Vercel project.
 
+## Security and privacy
+
+- `vercel.json` sets the security headers. The content policy lets pages load from and send to this site only, so an analytics script, embed or form service won't work until its address is added there.
+- `src/pages/privacy.astro` says the site sets no cookies, has no analytics and never receives what people type into the tools. Update it before adding anything that changes that.
+- Keep client documents, keys and passwords out of this repository, even when it's private.
+
 ## Deploy
 
 Import the repository in Vercel; it detects Astro. `vercel.json` handles clean addresses and sends the old `/pricing` page to `/services`.
