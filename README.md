@@ -35,7 +35,7 @@ A university fact set to `null` shows "Not confirmed. Check with the school". Le
 
 ## Design rules
 
-- Colours come from the scheme named by `data-scheme` on `<html>` in `src/layouts/Base.astro`: `blue`, `plum` or `gold`. If you change it, update `theme-color`, `public/favicon.svg` and `public/share.png` to match.
+- Colours come from the scheme named by `data-scheme` on `<html>` in `src/layouts/Base.astro`: `blue`, `plum` or `gold`. If you change it, update `theme-color`, `public/favicon.png` and `public/share.png` to match.
 - Anybody (narrow, heavy) is for headlines, Instrument Sans for everything GradMove says, and Literata only for applicants' own words.
 - The accent colour marks the main action on a page. The university filters use [Astryx](https://github.com/meta/astryx) and load only on that page.
 - No unexplained numbers, countdowns or guarantees.
@@ -71,3 +71,4 @@ A university fact set to `null` shows "Not confirmed. Check with the school". Le
 ## Deploy
 
 Import the repository in Vercel; it detects Astro. `vercel.json` handles clean addresses and sends the old `/pricing` page to `/services`.
+- The logo is Samarth's own artwork (`src/assets/gradmove-logo.png`, gold on transparent). Use it on black only, and don't redraw or recolour it. `public/favicon.png`, `apple-touch-icon.png`, `logo.png` and `share.png` are made from it.

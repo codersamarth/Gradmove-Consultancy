@@ -5,6 +5,8 @@ import '@fontsource-variable/literata/wght.css';
 import '../styles/global.css';
 import displayFont from '@fontsource-variable/anybody/files/anybody-latin-wdth-normal.woff2?url';
 import textFont from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url';
+import { Image } from 'astro:assets';
+import logo from '../assets/gradmove-logo.png';
 import { site, nav } from '../data/site';
 import { organisation, breadcrumbs, type Crumb } from '../data/schema';
 
@@ -23,7 +25,7 @@ const graph = { '@context': 'https://schema.org', '@graph': [organisation, ...(c
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <meta name="theme-color" content="#17130c" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={textFont} as="font" type="font/woff2" crossorigin />
@@ -45,7 +47,7 @@ const graph = { '@context': 'https://schema.org', '@graph': [organisation, ...(c
     <a class="skip button" href="#main">Skip to content</a>
     <header class="brand">
       <div class="wrap bar">
-        <a class="wordmark" href="/" translate="no" aria-label="GradMove home">GradMove</a>
+        <a class="wordmark" href="/" aria-label="GradMove Consultancy home"><Image src={logo} alt="" width={698} quality={90} loading="eager" /></a>
         <nav aria-label="Main" class="links">
           {nav.map((n) => <a href={n.href} aria-current={[n.href, ...(n.also ?? [])].some((h) => path.startsWith(h)) ? 'page' : undefined}>{n.label}</a>)}
         </nav>
@@ -71,6 +73,7 @@ const graph = { '@context': 'https://schema.org', '@graph': [organisation, ...(c
         </div>
       )}
       <div class="wrap foot">
+        <Image class="foot-logo" src={logo} alt="GradMove Consultancy" width={698} quality={90} />
         <p>GradMove is an independent admissions advisory. It has no university affiliation and does not guarantee outcomes.</p>
         <ul>
           <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
@@ -97,7 +100,8 @@ const graph = { '@context': 'https://schema.org', '@graph': [organisation, ...(c
 <style>
   header { position: sticky; top: 0; z-index: 20; }
   .bar { display: flex; align-items: center; gap: clamp(1rem, 2.2 * var(--vw), 2.25rem); min-height: 5rem; }
-  .wordmark { margin-right: auto; font-family: var(--display); font-stretch: 78%; font-size: 2rem; font-weight: 720; letter-spacing: -0.015em; line-height: 1; text-decoration: none; padding-block: 0.5rem; }
+  .wordmark { margin-right: auto; flex-shrink: 0; padding-block: 0.5rem; }
+  .wordmark img { width: auto; height: 3.75rem; }
   .links { display: flex; gap: clamp(1rem, 2 * var(--vw), 2rem); }
   .links a { padding-block: 0.75rem; text-decoration: none; font-weight: 520; }
   .links a:hover, .links a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.35em; }
@@ -105,7 +109,7 @@ const graph = { '@context': 'https://schema.org', '@graph': [organisation, ...(c
   .menu { display: none; } .menu .open, .menu[open] .shut { display: none; } .menu[open] .open { display: inline; }
   @media (max-width: 960px) {
     .bar { gap: 0.9rem; min-height: 4.25rem; position: relative; }
-    .wordmark { font-size: 1.75rem; }
+    .wordmark img { height: 2.75rem; }
     .small { padding-inline: 0.95rem; min-width: 0; flex-shrink: 1; white-space: normal; text-align: center; }
     .links { display: none; }
     .menu { display: block; }
@@ -115,13 +119,15 @@ const graph = { '@context': 'https://schema.org', '@graph': [organisation, ...(c
     .menu nav a { padding-block: 0.6rem; font-family: var(--display); font-stretch: 78%; font-size: 2.1rem; font-weight: 640; line-height: 1.1; text-decoration: none; }
     .menu nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 3px; }
   }
-  @media (max-width: 23.125em) { .bar { gap: 0 0.5rem; } .wordmark { font-size: 1.4rem; } .small { padding-inline: 0.7rem; font-size: 0.875rem; } }
+  @media (max-width: 27em) { .bar { gap: 0 0.65rem; } .wordmark img { height: 2.4rem; } .small { padding-inline: 0.8rem; font-size: 0.9375rem; } }
+  @media (max-width: 23.125em) { .bar { gap: 0 0.5rem; } .wordmark img { height: 2.1rem; } .small { padding-inline: 0.7rem; font-size: 0.875rem; } }
   /* Zoomed in or on its side, a fixed header would cover too much. */
   @media (max-height: 26em) { header { position: relative; } }
   .closing { padding-block: var(--band); display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 2rem clamp(2rem, 6 * var(--vw), 7rem); align-items: end; }
   .closing h2 { font-size: clamp(3rem, 8 * var(--vw), 8rem); line-height: 0.98; }
   .closing .button { margin-top: 1.6rem; }
   .foot { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 1.25rem clamp(2rem, 6 * var(--vw), 7rem); padding-block: 2.5rem; }
+  .foot-logo { grid-column: 1 / -1; width: auto; height: 5.5rem; }
   .foot p { max-width: 46ch; }
   .foot ul { display: flex; flex-wrap: wrap; gap: 0 1.6rem; align-content: start; }
   .foot li a { display: inline-block; padding-block: 0.6rem; }
