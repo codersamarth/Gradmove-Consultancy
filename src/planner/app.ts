@@ -226,7 +226,7 @@ find('[data-tasks]').addEventListener('change', (e) => {
   state.noTasks = !(e.target as HTMLInputElement).checked;
   save();
 });
-let lastFile = 0;
+let lastFile = -Infinity;
 find('[data-download]').addEventListener('click', () => {
   // A double press would save the file twice.
   if (performance.now() - lastFile < 1000) return;
