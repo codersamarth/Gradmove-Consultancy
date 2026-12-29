@@ -1,0 +1,148 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+import { questions, topics } from '../practice/questions';
+const checks = ['I answered the question in my first two sentences', 'I gave one real example, with a result', 'I sounded like myself, not like I was reading', 'I looked at the camera, not at my own picture', 'I finished before the time ran out'];
+---
+<Base
+  title="Free video interview practice for MiM and MSc | GradMove"
+  description="Practise recorded video interview questions for business school. A random question, a countdown and a recording only you can see. Free, with no login."
+>
+  <section class="brand"><div class="wrap page-head">
+    <h1>Practise the interview nobody’s watching.</h1>
+    <p class="lead">Some schools ask you to answer a question on camera, with a short time to think and one go at it. Try it here first. It’s free, and your recording never leaves your device.</p>
+  </div></section>
+
+  <section class="wrap vp" data-practice aria-label="Video interview practice">
+    <div data-step="setup">
+      <h2>Set up your practice</h2>
+      <noscript><p>The practice tool needs JavaScript, because the recording is made in your browser.</p></noscript>
+      <form class="vp-form" onsubmit="return false">
+        <fieldset>
+          <legend>How do you want to practise?</legend>
+          <label><input type="radio" name="mode" value="video" checked /><span><strong>Camera and sound</strong><span>Closest to the real thing.</span></span></label>
+          <label><input type="radio" name="mode" value="audio" /><span><strong>Sound only</strong><span>Listen back to your answer.</span></span></label>
+          <label><input type="radio" name="mode" value="none" /><span><strong>Don’t record me</strong><span>Just the question and the clock.</span></span></label>
+        </fieldset>
+        <div class="vp-fields">
+          <div><label for="vp-topic">Topic</label><select id="vp-topic" data-set="topic"><option value="any">Surprise me</option>{Object.entries(topics).map(([k, t]) => <option value={k}>{t}</option>)}</select></div>
+          <div><label for="vp-count">Questions</label><select id="vp-count" data-set="count"><option value="1">One</option><option value="3">Three in a row</option><option value="5">Five in a row</option></select></div>
+          <div><label for="vp-prepare">Time to think</label><select id="vp-prepare" data-set="prepare"><option value="15">15 seconds</option><option value="30">30 seconds</option><option value="45" selected>45 seconds</option><option value="60">1 minute</option></select></div>
+          <div><label for="vp-answer">Time to answer</label><select id="vp-answer" data-set="answer"><option value="60" selected>1 minute</option><option value="90">90 seconds</option><option value="120">2 minutes</option></select></div>
+        </div>
+        <p class="vp-error" data-error role="alert"></p>
+        <button class="button" type="button" data-start disabled>Give me a question</button>
+        <p>We never see or keep your recording. It’s deleted when you move on or leave the page, unless you save it.</p>
+      </form>
+    </div>
+
+    <div data-step="ask" hidden>
+      <div class="vp-stage brand" data-stage="think">
+        <div class="vp-words">
+          <p data-place></p>
+          <h2 data-question tabindex="-1"></h2>
+          <div class="vp-clock" data-clock>
+            <p><strong data-phase>Think</strong><span class="vp-time" data-time role="timer" aria-live="off">0:45</span></p>
+            <div class="vp-track"><div data-bar></div></div>
+          </div>
+          <div class="vp-actions">
+            <button class="button" type="button" data-move>Start my answer now</button>
+            <button class="vp-quiet" type="button" data-stop>Stop</button>
+          </div>
+        </div>
+        <div class="vp-picture">
+          <video data-live muted playsinline autoplay aria-label="Your camera"></video>
+          <p data-nocam hidden></p>
+        </div>
+      </div>
+    </div>
+
+    <div data-step="review" hidden>
+      <h2 data-review-title tabindex="-1">How did that go?</h2>
+      <div class="vp-review">
+        <div>
+          <div data-watch>
+            <video data-player controls playsinline preload="metadata" aria-label="Your recorded answer"></video>
+            <p><a data-save href="#">Save this recording</a></p>
+          </div>
+          <p class="vp-error" data-unsaved hidden>This browser didn’t save the recording. Try again, or practise with sound only.</p>
+          <p data-took class="lead"></p>
+        </div>
+        <div>
+          <p>You were asked</p>
+          <p class="lead"><strong data-asked></strong></p>
+          <div class="panel tint">
+            <h3>What helps here</h3>
+            <p data-tip></p>
+          </div>
+          <fieldset data-check>
+            <legend>Watch it once, then tick what’s true</legend>
+            {checks.map((c) => <label><input type="checkbox" /><span>{c}</span></label>)}
+          </fieldset>
+        </div>
+      </div>
+      <div class="vp-actions">
+        <button class="button" type="button" data-next hidden>Next question</button>
+        <button class="button" type="button" data-new>New question</button>
+        <button class="vp-quiet" type="button" data-again>Try this one again</button>
+        <button class="vp-quiet" type="button" data-stop>Change my settings</button>
+      </div>
+    </div>
+    <p class="vp-waiting" data-waiting role="status"></p>
+    <p class="sr" data-announce role="status"></p>
+  </section>
+
+  <section class="tint band"><div class="wrap two">
+    <h2>What the real one is like</h2>
+    <div class="stack">
+      <p>It varies by school, so follow the instructions in your own invitation.</p>
+      <ul class="vp-facts">
+        <li><strong>INSEAD’s MiM</strong> asks <a href="https://intheknow.insead.edu/blog/mim-video-interview-tips">four questions</a>. You can rehearse on its platform as often as you like, but the real answers get one take.</li>
+        <li><strong>EDHEC</strong> says to expect <a href="https://www.edhec.edu/en/news/master/kira-interview-preparation-edhec">two to five questions</a> depending on the school, with one or two minutes for each answer.</li>
+        <li><strong>GMAC</strong>, which runs the GMAT, gives <a href="https://www.gmac.com/resources/learners/how-to-apply/application-guidance/kira-talent-interview">45 seconds to think and 60 to speak</a> as an example. That’s where our clock starts.</li>
+      </ul>
+      <p>We checked these pages on 29 December 2026. The {questions.length} practice questions are our own, not any school’s, and GradMove isn’t affiliated with these schools or with the companies that run video interviews.</p>
+      <p>Want a person’s view? <a href={site.booking}>Book a free call</a> and tell us you’d like interview practice. Your written quote will say whether it’s included.</p>
+    </div>
+  </div></section>
+</Base>
+<script>
+  import '../practice/app';
+</script>
+<style>
+  .page-head h1 { max-width: 16ch; }
+  .vp { padding-block: clamp(2.5rem, 5vw, 4.5rem) var(--band); scroll-margin-top: 5rem; } .vp h2 { font-size: clamp(2.1rem, 3.8vw, 3.75rem); }
+  .vp [hidden] { display: none; }
+  .vp-form { display: grid; gap: 1.5rem; margin-top: 1.5rem; justify-items: start; }
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; } legend { padding: 0; font-weight: 650; margin-bottom: 0.75rem; }
+  .vp-form fieldset { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; width: 100%; } .vp-form legend { float: left; grid-column: 1 / -1; }
+  .vp-form fieldset label { display: flex; gap: 0.9rem; padding: 1.2rem 1.3rem; border-radius: var(--round); background: var(--tint); cursor: pointer; } .vp-form fieldset label:has(:checked) { background: var(--accent); color: var(--on-accent); }
+  fieldset label > span { display: grid; } input[type='radio'], input[type='checkbox'] { flex: none; width: 1.4rem; height: 1.4rem; margin: 0.1rem 0 0; accent-color: var(--brand); }
+  .vp-fields { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem 1rem; width: 100%; } .vp-fields label { display: block; font-weight: 600; margin-bottom: 0.35rem; }
+  select { width: 100%; min-height: 3rem; padding: 0.6rem 0.9rem; border: 1px solid color-mix(in srgb, var(--ink) 45%, transparent); border-radius: 0.75rem; background: var(--ground); color: var(--ink); font-size: 1rem; }
+  .button:disabled { opacity: 0.6; cursor: progress; }
+  .vp-error { color: #9c2f13; font-weight: 600; } .vp-error:empty, .vp-waiting:empty { display: none; }
+  .vp-waiting { margin-top: 1rem; padding: 0.8rem 1.1rem; border-radius: 0.75rem; background: var(--mark); font-weight: 600; }
+
+  .vp-stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.25rem, 3vw, 3rem); align-items: center; padding: clamp(1.25rem, 3vw, 3rem); border-radius: var(--round); min-height: min(38rem, calc(100vh - 9rem)); }
+  .vp-words h2 { margin-block: 0.6rem clamp(1.25rem, 3vw, 2.5rem); font-size: clamp(1.9rem, 3.4vw, 3.5rem); } .vp-words h2:focus, [data-review-title]:focus { outline: none; }
+  .vp-clock p { display: flex; justify-content: space-between; align-items: baseline; max-width: none; } .vp-clock strong { font-size: 1.1875rem; }
+  .vp-stage[data-stage='answer'] .vp-clock strong::before { content: ''; display: inline-block; width: 0.8em; height: 0.8em; margin-right: 0.5em; border-radius: 50%; background: #ff6b57; }
+  .vp-time { font: 640 clamp(3rem, 6vw, 5rem)/1 var(--display); font-stretch: 78%; font-variant-numeric: tabular-nums; } .vp-clock.low .vp-time { color: var(--accent); }
+  .vp-track { height: 0.6rem; margin-top: 0.75rem; border-radius: 1rem; background: color-mix(in srgb, var(--on-brand) 22%, transparent); overflow: hidden; } .vp-track div { height: 100%; background: var(--accent); transform-origin: 0 50%; }
+  .vp-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; margin-top: 1.75rem; }
+  .vp-quiet { font: inherit; font-weight: 600; color: inherit; background: none; border: 0; padding: 0; min-height: 2.75rem; cursor: pointer; text-decoration: underline; text-underline-offset: 0.22em; }
+  .vp-picture { display: grid; place-items: center; min-height: 12rem; aspect-ratio: 4 / 3; width: 100%; max-height: 60vh; border-radius: var(--round); background: #000; overflow: hidden; } .vp-picture p { padding: 1.5rem; text-align: center; }
+  .vp-picture video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+
+  .vp-review { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem clamp(1.5rem, 4vw, 4rem); margin-top: 1.5rem; } .vp-review [data-took] { margin-top: 0.75rem; }
+  .vp-review video { display: block; width: 100%; max-height: 65vh; background: #000; border-radius: var(--round); } .vp-review video.sound { height: 4rem; } .vp-review a { display: inline-block; padding-block: 0.6rem; font-weight: 600; }
+  .vp-review .panel { margin-block: 1.25rem; padding: 1.3rem 1.5rem; } .vp-review h3 { margin-bottom: 0.4rem; }
+  [data-check] label { display: flex; gap: 0.8rem; padding-block: 0.55rem; cursor: pointer; }
+  .vp-facts { display: grid; gap: 0.9rem; max-width: 62ch; }
+  .two h2 { font-size: clamp(2.1rem, 3.8vw, 3.75rem); }
+  @media (max-width: 860px) {
+    .vp-form fieldset, .vp-review { grid-template-columns: minmax(0, 1fr); } .vp-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .vp-stage { grid-template-columns: minmax(0, 1fr); min-height: 0; } .vp-picture { max-height: 38vh; } .vp-words h2 { margin-bottom: 1rem; } .vp-actions { margin-top: 1rem; }
+  }
+</style>

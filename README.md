@@ -24,6 +24,9 @@ npm run build    # writes dist/
 | Colours and type | `src/styles/global.css` |
 | The CV exercise on the homepage | `src/components/FixTheCv.astro` |
 | CV maker tips, examples and statistics | `src/data/cv-maker.ts` |
+| Free tools list (homepage and `/free-tools`) | `tools` in `src/data/site.ts` |
+| Video practice questions and tips | `src/practice/questions.ts` |
+| Deadline planner task list and timings | `src/planner/plan.ts`; the dates come from the university facts |
 | CV maker colours | the variables at the top of the styles in `src/pages/cv-maker.astro` |
 
 A service with `price: null` shows "Quoted in writing after your free call". Set it to a full, all-in price to show that instead.
@@ -44,6 +47,13 @@ A university fact set to `null` shows "Not confirmed. Check with the school". Le
 - `src/cv/layout.ts` positions every line. The preview and the PDF both draw its result, so they always match.
 - `src/cv/pdf.ts` holds the PDF library and loads only when someone downloads.
 - `src/cv/fonts` holds the CV font, with its licence. If you replace it, update the character list in `src/cv/text.ts`.
+
+## Deadline planner and video practice
+
+- Both run entirely in the visitor's browser. Plans are saved in local storage. Recordings are never uploaded or saved unless the visitor saves them.
+- Calendar events are all-day events with fixed ids, so time zones can't move a date and importing the file twice doesn't add duplicates.
+- A shared plan link carries the schools and dates in the address, using round names. If you rename a round, old links move to the next open round.
+- `src/data/search.ts` is the search used by both the university list and the planner.
 
 ## Search
 

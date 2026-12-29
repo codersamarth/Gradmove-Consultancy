@@ -113,7 +113,8 @@ function build(cv: Cv, size: number, { air, leading, side: margin }: Fit, measur
     return { ops, lines: rows };
   };
 
-  // Name and contact line, set from the left.
+  // Name and contact lines, centred.
+  const centred = (w: number) => margin + Math.max(0, (width - w) / 2);
   const nameSize = size * 2.05;
   const name = toPrintable(cv.name);
   const head: Op[] = [];
@@ -121,7 +122,7 @@ function build(cv: Cv, size: number, { air, leading, side: margin }: Fit, measur
   if (name) {
     for (const l of wrap([{ text: name, face: 'bold' }], nameSize, width, measure)) {
       y += nameSize * (y ? 1.1 : 0.8);
-      head.push(text(l[0].text, 'bold', margin, y, nameSize));
+      head.push(text(l[0].text, 'bold', centred(measure(l[0].text, 'bold', nameSize)), y, nameSize));
     }
     y += size * 0.55;
   }
@@ -136,20 +137,28 @@ function build(cv: Cv, size: number, { air, leading, side: margin }: Fit, measur
   if (contact.length) {
     const gap = '  |  ';
     const gapWidth = measure(gap, 'regular', size);
-    let x = margin;
-    y += size;
+    // Break into rows first, because a row can only be centred once its width is known.
+    const rows: { width: number; items: (typeof contact[number] & { width: number })[] }[] = [];
     for (const c of contact) {
-      const w = measure(c.t, 'regular', size);
-      if (x > margin && x + gapWidth + w > margin + width) {
-        x = margin;
-        y += line;
-      } else if (x > margin) {
-        head.push(text(gap, 'regular', x, y));
-        x += gapWidth;
-      }
-      head.push(text(c.t, 'regular', x, y, size, c.href));
-      x += w;
+      const item = { ...c, width: measure(c.t, 'regular', size) };
+      const row = rows.at(-1);
+      if (row && row.width + gapWidth + item.width <= width) {
+        row.items.push(item);
+        row.width += gapWidth + item.width;
+      } else rows.push({ width: item.width, items: [item] });
     }
+    rows.forEach((row, i) => {
+      y += i ? line : size;
+      let x = centred(row.width);
+      row.items.forEach((c, n) => {
+        if (n) {
+          head.push(text(gap, 'regular', x, y));
+          x += gapWidth;
+        }
+        head.push(text(c.t, 'regular', x, y, size, c.href));
+        x += c.width;
+      });
+    });
   }
   if (head.length) blocks.push({ before: 0, height: y + size * 0.25, ops: head });
 

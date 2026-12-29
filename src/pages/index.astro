@@ -5,7 +5,7 @@ import Base from '../layouts/Base.astro';
 import PaperFan from '../components/PaperFan.astro';
 import FixTheCv from '../components/FixTheCv.astro';
 import portrait from '../assets/samarth-cutout.png';
-import { site } from '../data/site';
+import { site, tools } from '../data/site';
 import { website } from '../data/schema';
 import { services, quoteMessage } from '../data/services';
 import { testimonials } from '../data/testimonials';
@@ -129,9 +129,9 @@ const schools = ['INSEAD', 'London Business School', 'HEC Paris', 'LSE', 'Imperi
 
   <section class="wrap free">
     <div class="panel accentbg">
-      <h2>Make your CV for free</h2>
-      <p class="lead">A CV maker built for business school applications.</p>
-      <a class="button" href="/cv-maker">Open the CV maker</a>
+      <h2>Free tools</h2>
+      <p class="lead">No login, and nothing you type or record leaves your device.</p>
+      <ul class="tools">{tools.map((t) => <li><a href={t.href}>{t.name}</a></li>)}</ul>
     </div>
     <div class="posts">
       <h2>From the blog</h2>
@@ -200,7 +200,7 @@ const schools = ['INSEAD', 'London Business School', 'HEC Paris', 'LSE', 'Imperi
 
   .free { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 3rem clamp(2rem, 5vw, 5rem); padding-bottom: var(--band); }
   .free h2 { font-size: clamp(2.1rem, 4vw, 3.75rem); }
-  .accentbg .lead { margin-block: 1rem 1.75rem; }
+  .accentbg .lead { margin-block: 1rem 1.25rem; } .tools a { display: block; padding-block: 0.7rem; font: 640 clamp(1.6rem, 2.4vw, 2.25rem)/1.1 var(--display); font-stretch: 78%; }
   .posts li { margin-top: 1.5rem; }
   .posts li a { font-size: clamp(1.25rem, 1.9vw, 1.625rem); font-weight: 620; letter-spacing: -0.015em; line-height: 1.25; }
   .posts li p { margin-top: 0.35rem; }

@@ -16,7 +16,10 @@ const checked = groups.flatMap((x) => x.programmes).flatMap((p) => g.columns.map
     <h1>{g.heading}</h1>
     <p class="lead">{g.lead}</p>
   </div></section>
-  <section class="wrap answer stack">{g.answer.map((a) => <p class="lead">{a}</p>)}</section>
+  <section class="wrap answer stack">
+    {g.answer.map((a) => <p class="lead">{a}</p>)}
+    {g.columns.includes('deadlines') && <p class="lead"><a href="/deadline-planner">Put your schools’ dates in your calendar</a> with our free deadline planner.</p>}
+  </section>
   <section class="wrap">
     {groups.map((group) => (
       <div class="group">

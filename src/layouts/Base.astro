@@ -45,13 +45,13 @@ const graph = { '@context': 'https://schema.org', '@graph': [organisation, ...(c
       <div class="wrap bar">
         <a class="wordmark" href="/" translate="no" aria-label="GradMove home">GradMove</a>
         <nav aria-label="Main" class="links">
-          {nav.map((n) => <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
+          {nav.map((n) => <a href={n.href} aria-current={[n.href, ...(n.also ?? [])].some((h) => path.startsWith(h)) ? 'page' : undefined}>{n.label}</a>)}
         </nav>
         <a class="button small" href={site.booking}>Book a free call</a>
         <details class="menu">
           <summary><span class="shut">Menu</span><span class="open">Close</span></summary>
           <nav aria-label="Mobile">
-            {nav.map((n) => <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
+            {nav.map((n) => <a href={n.href} aria-current={[n.href, ...(n.also ?? [])].some((h) => path.startsWith(h)) ? 'page' : undefined}>{n.label}</a>)}
           </nav>
         </details>
       </div>

@@ -41,6 +41,7 @@ const host = (u: string) => new URL(u).hostname.replace(/^www\./, '');
                   {f.note && <p>{f.note}</p>}
                   {key === 'entryRequirements' && ukGrade.test(f.value + (f.note ?? '')) && <p>A 2:1, or upper second-class, is a UK degree grade, usually 60 to 69%, and a first is usually 70% or more. Schools publish equivalents by country.</p>}
                   {key === 'english' && toeflScale(f) && <p>{toeflScale(f)}</p>}
+                  {key === 'deadlines' && <p><a href={`/deadline-planner?add=${p.id}`}>Add this to your deadline planner</a></p>}
                   <p class="src">{f.intake && <>For {f.intake} entry. </>}<a href={f.source}>{host(f.source)}</a>, checked {formatDate(f.checked)}</p>
                 </>
               ) : <p>Not confirmed. <a href={p.officialUrl}>Check with the school</a></p>}

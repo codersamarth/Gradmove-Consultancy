@@ -6,18 +6,13 @@ import { Selector } from '@astryxdesign/core/Selector';
 import '@astryxdesign/core/astryx.css';
 import '@astryxdesign/theme-neutral/theme.css';
 import './finder.css';
+import { found, words } from '../data/search';
 
 export interface Row {
   id: string; school: string; programme: string; type: string; city: string; country: string; place: string; keywords: string;
   months: number | null; tuition: string | null; amount: number | null; deadline: string | null; rounds: { name: string; date: string }[];
 }
 const ALL = 'all';
-/** Lower case, no accents, punctuation as spaces, so "st gallen" finds "St.Gallen". */
-const words = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[’']s\b/g, '').split(/[^a-z0-9]+/).filter(Boolean)
-  .map((w) => (w === 'masters' ? 'master' : w));
-const joining = new Set(['in', 'of', 'the', 'and', 'at', 'for']);
-/** Part of a word is enough, except "us", which would otherwise match words such as "used". */
-const matches = (typed: string, word: string) => (typed === 'us' ? word === 'us' : word.startsWith(typed));
 const day = (iso: string) => new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(iso));
 
 export default function Finder({ rows, builtOn }: { rows: Row[]; builtOn: string }) {
@@ -62,10 +57,9 @@ export default function Finder({ rows, builtOn }: { rows: Row[]; builtOn: string
 
   const index = useMemo(() => new Map(rows.map((r) => [r.id, words(r.keywords)])), [rows]);
   const shown = useMemo(() => {
-    const q = words(query).filter((w) => !joining.has(w));
     return rows
       .filter((r) => (country === ALL || r.country === country) && (type === ALL || r.type === type) &&
-        q.every((w) => index.get(r.id)!.some((k) => matches(w, k))))
+        found(query, index.get(r.id)!))
       .sort((a, b) => sort === 'deadline'
         ? order(a).localeCompare(order(b)) || a.school.localeCompare(b.school)
         : sort === 'length' ? (a.months ?? 999) - (b.months ?? 999) || a.school.localeCompare(b.school)

@@ -1,0 +1,126 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+import { programmes, keywords, place, formatDate } from '../data/universities';
+import type { School } from '../planner/plan';
+const list = programmes.map((p) => {
+  const d = p.facts.deadlines;
+  const data: School = {
+    id: p.id, school: p.school, programme: p.programme, rounds: d?.rounds ?? [], rolling: Boolean(d) && !d?.rounds?.length,
+    note: d?.note, source: d?.source ?? p.officialUrl, checked: d?.checked, url: `${site.url}/universities/${p.id}`,
+  };
+  return { p, data };
+}).sort((a, b) => a.p.school.localeCompare(b.p.school, 'en') || a.p.programme.localeCompare(b.p.programme, 'en'));
+const checked = programmes.flatMap((p) => p.facts.deadlines?.checked ?? []).sort();
+---
+<Base
+  title="Master’s application deadline planner for 2027 | GradMove"
+  description={`Pick from ${programmes.length} MiM and MSc programmes, see every 2027 round with a task list, and add the dates to your phone calendar. Free, with no login.`}
+>
+  <section class="brand"><div class="wrap page-head">
+    <h1>Never miss a round.</h1>
+    <p class="lead">Pick your schools. You’ll get the dates, a task list that works back from each one, and a file for your phone calendar. It’s free, with no login.</p>
+  </div></section>
+
+  <div class="wrap dp">
+    <section class="dp-pick" aria-labelledby="dp-pick">
+      <h2 id="dp-pick">Pick your schools</h2>
+      <noscript><p>The planner needs JavaScript. You can still see every date on our <a href="/guides/mim-deadlines">MiM deadlines page</a>.</p></noscript>
+      <label for="dp-search">Search</label>
+      <input id="dp-search" type="search" data-search placeholder="School, city or country…" autocomplete="off" />
+      <ul class="dp-options" tabindex="-1">
+        {list.map(({ p, data }) => (
+          <li data-school={JSON.stringify(data)} data-words={keywords(p)}>
+            <label><input type="checkbox" value={p.id} /><span><strong>{p.school}</strong><span>{p.programme}, {place(p)}</span></span></label>
+            <a href={`/universities/${p.id}`} class="sr" tabindex="-1" aria-hidden="true">{p.school}</a>
+          </li>
+        ))}
+      </ul>
+      <p data-none hidden>Nothing matches. We list {programmes.length} programmes, not every school, so check the spelling.</p>
+    </section>
+
+    <section class="dp-plan" id="plan" aria-labelledby="dp-plan">
+      <h2 id="dp-plan">Your plan</h2>
+      <p class="dp-notice" data-notice hidden></p>
+      <p class="panel tint" data-empty>Choose at least one programme and your dates appear here.</p>
+      <div data-plan hidden>
+        <ul class="dp-cards" data-chosen></ul>
+        <p data-undated>Set a date for at least one programme to see your task list.</p>
+        <div data-dated>
+          <div class="panel brand dp-out">
+            <h3>Put it in your calendar</h3>
+            <p>You’ll get a reminder a week before each deadline, and again the day before.</p>
+            <label class="dp-check"><input type="checkbox" data-tasks checked /><span>Include the task list</span></label>
+            <div class="dp-actions">
+              <button class="button" type="button" data-download>Download calendar file</button>
+              <button class="dp-quiet" type="button" data-share>Share my plan</button>
+              <button class="dp-quiet" type="button" data-print>Print it</button>
+            </div>
+            <p data-result role="status"></p>
+          </div>
+          <h2 class="dp-tasks">What to do, and when</h2>
+          <div class="dp-list" data-list></div>
+          <p class="dp-note">The task dates are our suggestion, not a school rule. Schools close at a set time in their own time zone, so don’t leave it to the last day.</p>
+        </div>
+        <p class="dp-note"><span data-saved>Your plan is saved in this browser. We never see it.</span> <button class="dp-quiet" type="button" data-clear>Clear my plan</button></p>
+      </div>
+    </section>
+    <div class="dp-jump" data-jump><a class="button" href="#plan">See my plan</a></div>
+  </div>
+  <section class="wrap dp-foot"><p>We checked these dates on the schools’ own pages between {formatDate(checked[0])} and {formatDate(checked.at(-1)!)}. Schools can change them, so confirm on their site. GradMove isn’t affiliated with any of these schools.</p></section>
+  <p class="sr" data-announce role="status"></p>
+</Base>
+<script>
+  import '../planner/app';
+</script>
+<style is:global>
+  .dp { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; padding-block: clamp(2.5rem, 5vw, 4.5rem); }
+  .dp h2 { font-size: clamp(2.1rem, 3.4vw, 3.25rem); margin-bottom: 1.25rem; }
+  .dp input[type='search'], .dp select, .dp input[type='date'] {
+    width: 100%; min-height: 3rem; padding: 0.6rem 0.9rem; border: 1px solid color-mix(in srgb, var(--ink) 45%, transparent); border-radius: 0.75rem;
+    background: var(--ground); color: var(--ink); font: inherit; font-size: 1rem;
+  }
+  .dp label { font-weight: 600; } .dp-pick > label, .dp-fields label { display: block; margin-bottom: 0.35rem; }
+  .dp input[type='checkbox'] { flex: none; width: 1.4rem; height: 1.4rem; margin: 0.1rem 0 0; accent-color: var(--brand); }
+  .dp-pick { position: sticky; top: 6.5rem; }
+  .dp-options { margin-top: 0.75rem; max-height: min(34rem, calc(100vh - 19rem)); overflow-y: auto; overscroll-behavior: contain; border-radius: var(--round); background: var(--tint); padding: 0.5rem; }
+  .dp-options li { position: relative; } .dp-options li[hidden] { display: none; }
+  .dp-options label { display: flex; gap: 0.9rem; padding: 0.8rem 0.9rem; border-radius: 0.75rem; cursor: pointer; }
+  .dp-options label:hover, .dp-options label:has(:checked) { background: var(--mark); }
+  .dp label > span { display: grid; font-weight: 400; } .dp label strong { font-weight: 650; line-height: 1.3; }
+  .dp-pick > [data-none] { margin-top: 1rem; }
+
+  .dp-plan { scroll-margin-top: 6rem; min-width: 0; }
+  .dp-notice { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; margin-bottom: 1rem; padding: 0.6rem 1.1rem; border-radius: 0.75rem; background: var(--mark); max-width: none; } .dp-notice[hidden] { display: none; }
+  .dp-cards { display: grid; gap: 0.75rem; }
+  .dp-card { padding: 1.3rem 1.5rem; border-radius: var(--round); background: var(--tint); }
+  .dp-top { display: flex; justify-content: space-between; align-items: start; gap: 1rem; }
+  .dp-top h3 span { display: block; font-size: 1rem; font-weight: 400; margin-top: 0.2rem; letter-spacing: 0; }
+  .dp-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 0.75rem 1rem; margin-top: 0.9rem; }
+  .dp-status { margin-top: 0.8rem; font-weight: 600; } .dp-status.warn { padding: 0.5rem 0.9rem; border-radius: 0.6rem; background: var(--mark); }
+  .dp-note { font-size: 1rem; margin-top: 0.5rem; }
+  .dp-quiet { font: inherit; font-weight: 600; color: inherit; background: none; border: 0; padding: 0; min-height: 2.75rem; cursor: pointer; text-decoration: underline; text-underline-offset: 0.22em; }
+  .dp-top .dp-quiet { min-height: 2.75rem; margin-top: -0.6rem; }
+  [data-undated] { margin-top: 1.5rem; }
+  .dp-out { margin-top: 0.75rem; } .dp-out h3 { font: 640 clamp(1.8rem, 2.6vw, 2.5rem)/1.05 var(--display); font-stretch: 78%; margin-bottom: 0.6rem; }
+  .dp-check { display: flex; align-items: start; gap: 0.75rem; padding-block: 0.6rem; margin-top: 0.6rem; cursor: pointer; } .dp-out input[type='checkbox'] { accent-color: var(--accent); }
+  .dp-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1.5rem; margin-top: 0.6rem; }
+  .dp-out [data-result]:not(:empty) { margin-top: 1rem; overflow-wrap: anywhere; }
+  .dp h2.dp-tasks { margin-top: clamp(2.5rem, 4vw, 4rem); }
+  .dp-list section + section { margin-top: 2rem; } .dp-list h3 { margin-bottom: 0.6rem; }
+  .dp-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.2rem 1.5rem; align-items: start; padding: 0.95rem 1.1rem; border-radius: 0.9rem; }
+  .dp-list li > p { font-variant-numeric: tabular-nums; }
+  .dp-list label { display: flex; gap: 0.9rem; cursor: pointer; } .dp-list label:has(:checked) { text-decoration: line-through; opacity: 0.72; }
+  .dp-list .dp-deadline { background: var(--accent); color: var(--on-accent); margin-block: 0.4rem; } .dp-deadline strong, .dp-deadline span:not(.sr) { display: block; } .dp-deadline a { justify-self: start; padding-block: 0.5rem; }
+  .dp-jump { display: none; } .dp-foot { padding-bottom: var(--band); }
+  @media (max-width: 860px) {
+    .dp { grid-template-columns: minmax(0, 1fr); } .dp-pick { position: static; } .dp-options { max-height: 24rem; }
+    .dp-jump.ready { display: block; position: sticky; bottom: 0; margin-inline: calc(var(--gutter) * -1); padding: 0.6rem var(--gutter); background: var(--ground); border-top: 1px solid color-mix(in srgb, var(--ink) 30%, transparent); }
+    .dp-jump .button { width: 100%; } .dp-jump[hidden] { display: none; }
+  }
+  @media (max-width: 560px) { .dp-list li { grid-template-columns: minmax(0, 1fr); } .dp-list li > p:not(:first-child) { padding-left: 2.3rem; } .dp-list .dp-deadline > p { padding-left: 0 !important; } }
+  @media print {
+    header, footer, .page-head, .dp-pick, .dp-out, .dp-jump, .dp-quiet, .dp-list a, .dp-fields { display: none !important; }
+    .dp { display: block; padding: 0; } .brand { background: none; color: #000; } .dp-card, .dp-list li { break-inside: avoid; padding: 0.4rem 0; background: none !important; }
+  }
+</style>

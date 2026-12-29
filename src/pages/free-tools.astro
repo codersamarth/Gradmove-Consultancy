@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import { tools } from '../data/site';
+---
+<Base
+  title="Free tools for MiM and MSc applicants | GradMove"
+  description="A CV maker, a deadline planner and video interview practice for Master’s applicants. Free, with no login, and your details stay on your device."
+  crumbs={[{ name: 'Free tools', path: '/free-tools' }]}
+>
+  <section class="brand"><div class="wrap page-head">
+    <h1>Do it yourself, with a head start.</h1>
+    <p class="lead">Three free tools for Master’s applicants. There’s no login, and what you type or record stays on your device.</p>
+  </div></section>
+  <section class="wrap band">
+    <ul>
+      {tools.map((t, i) => (
+        <li class:list={['panel', i ? 'tint' : 'lead-tool']}>
+          <h2>{t.name}</h2>
+          <p class="lead">{t.text}</p>
+          <a class="button" href={t.href}>{t.action}</a>
+        </li>
+      ))}
+    </ul>
+    <p class="more">Looking for a school first? <a href="/universities">Compare programmes</a> by fee, deadline and entry requirements.</p>
+  </section>
+</Base>
+<style>
+  .band { padding-top: clamp(2rem, 4vw, 4rem); }
+  ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(0.75rem, 1.4vw, 1.25rem); }
+  li { display: flex; flex-direction: column; align-items: start; gap: 1rem; min-height: 20rem; } li .button { margin-top: auto; }
+  .lead-tool { grid-column: 1 / -1; background: var(--accent); color: var(--on-accent); }
+  h2 { font-size: clamp(2.1rem, 4vw, 4rem); } .lead-tool h2 { font-size: clamp(2.5rem, 6vw, 5.75rem); }
+  .more { margin-top: 2rem; }
+  @media (max-width: 700px) { ul { grid-template-columns: minmax(0, 1fr); } li { min-height: 0; } }
+</style>
