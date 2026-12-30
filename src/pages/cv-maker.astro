@@ -21,7 +21,7 @@ const contact = [
   <div class="cv-maker">
     <section class="brand"><div class="wrap cv-head">
       <div class="stack">
-        <h1>Make your Master’s CV, free.</h1>
+        <h1>Free CV maker for Master’s applications</h1>
         <p class="lead">Fill in each slot, watch your CV take shape, and download it as a PDF. There’s no login and no watermark.</p>
         <p><span data-saved>Your draft saves in this browser as you type, so you can come back to it.</span> We never see it. On a shared computer, delete it when you’re done.</p>
         <div class="cv-start"><a class="button" href="#make">Start my CV</a><a class="text-link" href="/services#cv-review">Get your CV professionally reviewed</a></div>
@@ -109,16 +109,16 @@ const contact = [
     <p class="sr" data-announce role="status"></p>
     <section class="wrap cv-next" data-next hidden>
       <div class="cv-done">
-        <h2 tabindex="-1">Your CV has downloaded.</h2>
+        <h2 tabindex="-1">Your CV has downloaded</h2>
         <div data-kept>
           <p>A copy of your details is still saved in this browser.</p>
           <button class="cv-quiet" type="button" data-delete-copy>Delete it from this browser</button>
         </div>
       </div>
       <div class="brand">
-        <h2>It’s formatted. Is it positioned?</h2>
+        <h2>Get your CV professionally reviewed</h2>
         <div class="stack">
-          <p class="lead">Layout is the easy part. Get your CV reviewed by Samarth Lakhanpal, who advises Master’s applicants one to one.</p>
+          <p class="lead">The CV maker sorts out the layout. Samarth Lakhanpal can go through what it says, line by line, before a school reads it.</p>
           <a class="button" href="/services#cv-review">See the CV review</a>
           <p>Not sure which service fits? <a href={site.booking}>Ask us</a>.</p>
         </div>
@@ -141,7 +141,7 @@ const contact = [
     --cv-highlight: var(--mark);
     --cv-line: color-mix(in srgb, var(--cv-text) 45%, transparent);
     --cv-warning: #9c2f13;
-    --cv-radius: 0.75rem;
+    --cv-radius: var(--control);
   }
   .cv-head { display: grid; grid-template-columns: 1.35fr 1fr; gap: 2.5rem clamp(2rem, 6 * var(--vw), 6rem); align-items: end; padding-block: clamp(2.5rem, 5 * var(--vw), 4.5rem); }
   .cv-head h1 { font-size: clamp(2.9rem, 6.4 * var(--vw), 6rem); }
@@ -198,7 +198,7 @@ const contact = [
   .cv-bar .over { color: var(--cv-warning); }
   .cv-bar .button { flex: none; min-height: 2.75rem; padding: 0.6rem 1.1rem; font-size: 1rem; }
   .cv-start { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.75rem; }
-  .cv-preview .cv-offer { max-width: none; margin: 0 0 0.75rem; padding: 0.55rem 0.9rem; border-radius: 0.6rem; background: var(--accent); color: var(--on-accent); font-size: 1rem; } .cv-offer a { font-weight: 620; }
+  .cv-preview .cv-offer { max-width: none; margin: 0 0 0.75rem; padding: 0.55rem 0.9rem; border-radius: var(--control); background: var(--accent); color: var(--on-accent); font-size: 1rem; } .cv-offer a { font-weight: 620; }
   .cv-sheet { position: relative; max-width: calc((100vh - 15rem) * 0.7071); margin-inline: auto; }
   .cv-sheet svg { display: block; width: 100%; height: auto; background: #fff; color-scheme: light; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.14), 0 6px 24px rgb(0 0 0 / 0.1); }
   .cv-sheet svg + svg { margin-top: 1rem; }

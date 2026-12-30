@@ -1,6 +1,6 @@
 ---
 title: Sound intentional, not impressive
-summary: What helped my first four applicants wasn’t a template. It was knowing their own story well enough to tell it clearly.
+summary: What I learned from my first four applicants, who each had to know their own story well enough to tell it clearly.
 description: What Samarth Lakhanpal learned from GradMove’s first four Master’s applicants, and why a clear, intentional story beats sounding impressive.
 date: 2026-12-29
 topic: Essays

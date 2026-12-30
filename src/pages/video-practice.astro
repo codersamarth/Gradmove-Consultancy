@@ -10,7 +10,7 @@ const checks = ['I answered the question in my first two sentences', 'I gave one
   description="Practise recorded video interview questions for business school. A random question, a countdown and a recording only you can see. Free, with no login."
 >
   <section class="brand"><div class="wrap page-head">
-    <h1>Practise the interview nobody’s watching.</h1>
+    <h1>Video interview practice</h1>
     <p class="lead">Some schools ask you to answer a question on camera, with a short time to think and one go at it. Try it here first. It’s free, and your recording never leaves your device.</p>
   </div></section>
 
@@ -125,10 +125,10 @@ const checks = ['I answered the question in my first two sentences', 'I gave one
   .vp-form fieldset label { display: flex; gap: 0.9rem; padding: 1.2rem 1.3rem; border-radius: var(--round); background: var(--tint); cursor: pointer; } .vp-form fieldset label:has(:checked) { background: var(--accent); color: var(--on-accent); }
   fieldset label > span { display: grid; } input[type='radio'], input[type='checkbox'] { flex: none; width: 1.4rem; height: 1.4rem; margin: 0.1rem 0 0; accent-color: var(--brand); }
   .vp-fields { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem 1rem; width: 100%; } .vp-fields label { display: block; font-weight: 600; margin-bottom: 0.35rem; }
-  select { width: 100%; min-height: 3rem; padding: 0.6rem 0.9rem; border: 1px solid color-mix(in srgb, var(--ink) 45%, transparent); border-radius: 0.75rem; background: var(--ground); color: var(--ink); font-size: 1rem; }
+  select { width: 100%; min-height: 3rem; padding: 0.6rem 0.9rem; border: 1px solid color-mix(in srgb, var(--ink) 45%, transparent); border-radius: var(--control); background: var(--ground); color: var(--ink); font-size: 1rem; }
   .button:disabled { opacity: 0.6; cursor: progress; }
   .vp-error:focus { outline: none; } .vp-error { color: #9c2f13; font-weight: 600; } .vp-error:empty, .vp-waiting:empty { display: none; }
-  .vp-waiting { margin-top: 1rem; padding: 0.8rem 1.1rem; border-radius: 0.75rem; background: var(--mark); font-weight: 600; }
+  .vp-waiting { margin-top: 1rem; padding: 0.8rem 1.1rem; border-radius: var(--control); background: var(--mark); font-weight: 600; }
 
   .vp-stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.25rem, 3 * var(--vw), 3rem); align-items: center; padding: clamp(1.25rem, 3 * var(--vw), 3rem); border-radius: var(--round); min-height: min(38rem, calc(100vh - 9rem)); }
   .vp-words h2 { margin-block: 0.6rem clamp(1.25rem, 3 * var(--vw), 2.5rem); font-size: clamp(1.9rem, 3.4 * var(--vw), 3.5rem); } .vp-words h2:focus, [data-review-title]:focus { outline: none; }

@@ -1,18 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
 const steps = [
-  ['Strategy call', 'A free 15-minute conversation about why you want this degree and which programmes fit.', 'An honest read of your strengths and gaps'],
-  ['Discovery', 'Intake forms, then several interviews about the reasons behind your academic, work and personal choices.', 'The raw material for your story'],
-  ['CV', 'You rebuild your CV on our template, with up to three review sessions and changes for each school.', 'A CV that shows decisions and results'],
-  ['Essays and references', 'We work on structure and argument, and on briefing your referees. You do the writing. We also help you reach alumni and schools.', 'Essays only you could have written'],
-  ['Interview practice', 'Mock interviews in each school’s format, including competency questions.', 'Answers you can give under pressure'],
-  ['After the offer', 'Help comparing offers and scholarships, finding outside funding and preparing to join.', 'A decision you’re happy with'],
+  ['Strategy call', 'A free 15-minute conversation about why you want this degree and which programmes fit.', 'an honest read of your strengths and gaps'],
+  ['Discovery', 'Intake forms, then several interviews about the reasons behind your academic, work and personal choices.', 'the raw material for your story'],
+  ['CV', 'You rebuild your CV on our template, with up to three review sessions and changes for each school.', 'a CV that shows decisions and results'],
+  ['Essays and references', 'We work on structure and argument, and on briefing your referees. You do the writing. We also help you reach alumni and schools.', 'essays only you could have written'],
+  ['Interview practice', 'Mock interviews in each school’s format, including competency questions.', 'answers you can give under pressure'],
+  ['After the offer', 'Help comparing offers and scholarships, finding outside funding and preparing to join.', 'a decision you’re happy with'],
 ];
 ---
 <Base title="How our MiM and MSc admissions help works | GradMove" description="Six steps from a free strategy call to choosing between offers. See what happens at each stage of a GradMove MiM or MSc application.">
   <section class="brand"><div class="wrap page-head">
-    <h1>You do the thinking. We make sure it’s hard enough.</h1>
-    <p class="lead">The process takes time on purpose. You’ll be asked to think and explain, not handed answers, so the application holds up when someone questions it.</p>
+    <h1>How we work with you</h1>
+    <p class="lead">There are six steps, from a free call to choosing between offers. Expect a lot of questions along the way, because you’ll be asked the same ones at interview.</p>
   </div></section>
   <section>
     <ol class="wrap steps">
@@ -20,7 +20,7 @@ const steps = [
         <li>
           <h2>{name}</h2>
           <p>{what}</p>
-          <p class="result"><mark>{result}</mark></p>
+          <p class="result">You’ll have {result}</p>
         </li>
       ))}
     </ol>
@@ -29,8 +29,8 @@ const steps = [
     <div class="wrap fit">
       <h2>This suits you if</h2>
       <ul>
-        <li>You want to understand your own case, not just submit it.</li>
-        <li>You’d rather hear a hard truth in October than a rejection in March.</li>
+        <li>You want to understand your own case before you submit it.</li>
+        <li>You want to hear about the problems while there’s time to fix them.</li>
         <li>You’re ready to write several drafts yourself.</li>
       </ul>
       <p class="end">You don’t need every step. <a href="/services">See what each service includes</a>. If you want interview practice or help after an offer, say so on the free call, and your written quote will say whether it’s included.</p>
@@ -38,19 +38,18 @@ const steps = [
   </section>
 </Base>
 <style>
-  .page-head h1 { max-width: 14em; }
   .steps { counter-reset: step; padding-block: clamp(1.5rem, 3 * var(--vw), 3rem); }
-  .steps li { counter-increment: step; display: grid; grid-template-columns: 4.5rem minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 0.95fr); gap: 0.75rem clamp(1.5rem, 3.5 * var(--vw), 3.5rem); padding-block: clamp(1.75rem, 3.4 * var(--vw), 3rem); align-items: baseline; }
-  .steps li::before { content: counter(step); font: 680 clamp(3.25rem, 6 * var(--vw), 6rem)/0.9 var(--display); font-stretch: 78%; color: var(--brand); }
+  .steps li { counter-increment: step; display: grid; grid-template-columns: 2rem minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 0.95fr); gap: 0.75rem clamp(1.5rem, 3.5 * var(--vw), 3.5rem); padding-block: clamp(1.75rem, 3.4 * var(--vw), 3rem); align-items: baseline; }
+  .steps li::before { content: counter(step); font: 640 clamp(1.9rem, 3 * var(--vw), 2.75rem)/1.02 var(--display); font-stretch: 78%; }
   .steps h2 { font-size: clamp(1.9rem, 3 * var(--vw), 2.75rem); }
   .steps p { font-size: 1.125rem; }
-  mark { background: var(--mark); color: inherit; padding: 0.1em 0.3em; margin-left: -0.3em; -webkit-box-decoration-break: clone; box-decoration-break: clone; font-weight: 600; }
+  .steps li + li { border-top: var(--rule); }
   .fit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: 1.5rem clamp(2rem, 5 * var(--vw), 5rem); }
-  .fit li { font-size: clamp(1.25rem, 2.1 * var(--vw), 1.75rem); line-height: 1.35; letter-spacing: -0.015em; }
-  .fit li + li { margin-top: 1.1rem; }
+  .fit ul { list-style: disc; padding-left: 1.2rem; } .fit li { font-size: 1.25rem; line-height: 1.4; }
+  .fit li + li { margin-top: 0.6rem; }
   .end { grid-column: 2; margin-top: 1rem; font-size: 1.125rem; }
   @media (max-width: 860px) {
-    .steps li { grid-template-columns: 3rem minmax(0, 1fr); }
+    .steps li { grid-template-columns: 1.75rem minmax(0, 1fr); }
     .steps p { grid-column: 2; }
     .fit { grid-template-columns: 1fr; } .end { grid-column: 1; }
   }

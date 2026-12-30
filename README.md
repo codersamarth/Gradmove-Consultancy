@@ -38,6 +38,8 @@ A university fact set to `null` shows "Not confirmed. Check with the school". Le
 - Colours come from the scheme named by `data-scheme` on `<html>` in `src/layouts/Base.astro`: `blue`, `plum` or `gold`. If you change it, update `theme-color`, `public/favicon.png` and `public/share.png` to match.
 - Anybody (narrow, heavy) is for headlines, Instrument Sans for everything GradMove says, and Literata only for applicants' own words.
 - The accent colour marks the main action on a page. The university filters use [Astryx](https://github.com/meta/astryx) and load only on that page.
+- Pieces of paper are the idea: the fan of papers on the homepage is the one showpiece. Panels have square corners and buttons only a slight one (`--control`). Lists and facts are ruled rows or real tables, not cards.
+- Headlines say what the page is, with no slogan and no full stop.
 - No unexplained numbers, countdowns or guarantees.
 
 ## CV maker

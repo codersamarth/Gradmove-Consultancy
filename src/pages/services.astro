@@ -5,13 +5,13 @@ import { services, quoteMessage } from '../data/services';
 ---
 <Base title="MiM and MSc application help: services and fees | GradMove" description="CV review, essay and reference feedback, end-to-end support and mentorship for MiM and MSc applicants. See what each includes and how fees work.">
   <section class="brand"><div class="wrap page-head">
-    <h1>Pick the help you need, and no more.</h1>
-    <p class="lead">Everything starts with a free 15-minute call. If you’re not sure which service fits, that’s what the call is for.</p>
+    <h1>Services and fees</h1>
+    <p class="lead">Every service starts with a free 15-minute call, where we work out which one suits you. You’ll then get the scope and cost in writing.</p>
   </div></section>
   <section>
     <div class="wrap list">
       {services.map((s) => (
-        <article id={s.id} class="panel tint">
+        <article id={s.id} class="service">
           <div>
             <h2>{s.name}</h2>
             <p>{s.summary}</p>
@@ -30,7 +30,7 @@ import { services, quoteMessage } from '../data/services';
       ))}
     </div>
   </section>
-  <section class="tail">
+  <section class="tint tail">
     <div class="wrap qa">
       <h2>Before you pay</h2>
       <dl>
@@ -42,15 +42,15 @@ import { services, quoteMessage } from '../data/services';
         <div id="hardship"><dt>What if I can’t afford it?</dt><dd>A quarter of one-to-one places are reserved, at a reduced price, for applicants in financial hardship. We decide each request individually. Book a free call, then email your CV to <a href={`mailto:${site.email}`}>{site.email}</a>.</dd></div>
         <div><dt>Is interview practice included?</dt><dd>Tell us on the free call if you want interview practice, or help with scholarships or choosing between offers. The written quote will say whether it’s included.</dd></div>
         <div><dt>Will you write my essays?</dt><dd>No. You’ll get feedback on structure and content, and everything you submit must be your own work.</dd></div>
-        <div><dt>Do you guarantee an offer?</dt><dd>No. Decisions depend on things outside our control, and we’d be wary of anyone who says otherwise.</dd></div>
+        <div><dt>Do you guarantee an offer?</dt><dd>No. The school decides, and a lot of what it weighs is outside our control.</dd></div>
       </dl>
     </div>
   </section>
 </Base>
 <style>
-  article { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.2fr) minmax(0, 0.75fr); gap: 1.5rem clamp(2rem, 5 * var(--vw), 5rem); scroll-margin-top: 7rem; } article + article { margin-top: clamp(0.75rem, 1.4 * var(--vw), 1.25rem); }
-  .list { padding-block: clamp(2rem, 4 * var(--vw), 4rem) var(--band); } .tail { padding-bottom: var(--band); }
-  h2 { font-size: clamp(2.2rem, 3.8 * var(--vw), 3.6rem); }
+  article { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.2fr) minmax(0, 0.75fr); gap: 1.5rem clamp(2rem, 5 * var(--vw), 5rem); scroll-margin-top: 7rem; } article { padding-block: clamp(2rem, 4 * var(--vw), 3.75rem); } article + article { border-top: var(--rule); }
+  .list { padding-block: clamp(0.5rem, 1 * var(--vw), 1rem) clamp(2rem, 4 * var(--vw), 4rem); } .tail { padding-block: var(--band); }
+  h2 { font-size: clamp(2.1rem, 3.2 * var(--vw), 3rem); }
   article h2 + p { margin-top: 1rem; font-size: 1.125rem; max-width: 36ch; }
   h3 { font-size: 1.125rem; margin-bottom: 0.75rem; }
   article ul { list-style: disc; padding-left: 1.15rem; }

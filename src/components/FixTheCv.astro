@@ -1,8 +1,8 @@
 ---
 const lines = [
-  { before: 'Responsible for the society newsletter.', ask: 'What did you decide that someone else wouldn’t have?', after: 'Replaced event listings with interviews of recent graduates.', why: 'It now shows a decision, not a duty.' },
-  { before: 'Helped to increase engagement.', ask: 'From what, to what?', after: 'Grew weekly readers from 40 to 310.', why: 'A result needs a starting point.' },
-  { before: 'Worked well in a team.', ask: 'Which part was yours?', after: 'Trained two first-years to take it over.', why: 'That’s leadership, without using the word.' },
+  { before: 'Responsible for the society newsletter.', ask: 'What did you decide that someone else wouldn’t have?', after: 'Replaced event listings with interviews of recent graduates.', why: 'It now shows a decision you made.' },
+  { before: 'Helped to increase engagement.', ask: 'From what, to what?', after: 'Grew weekly readers from 40 to 310.', why: 'A reader can see the size of the change.' },
+  { before: 'Worked well in a team.', ask: 'Which part was yours?', after: 'Trained two first-years to take it over.', why: 'That shows leadership in a way “team player” doesn’t.' },
 ];
 ---
 <div class="fix" data-fix>
@@ -17,7 +17,7 @@ const lines = [
   <div class="note">
     <div aria-live="polite">
       <p class="ask" data-ask>Pick a line to see what we’d ask about it.</p>
-      <p data-why>Each one is true, and none of them says anything yet.</p>
+      <p data-why>All three are true, but a reader still can’t tell what happened.</p>
     </div>
     <p class="count"><span data-count>0</span> of 3 lines fixed</p>
     <button class="reset" type="button" data-reset hidden>Start again</button>
@@ -58,18 +58,18 @@ const lines = [
   });
 </script>
 <style>
-  .fix { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); border-radius: var(--round); overflow: hidden; background: #fff; color: var(--ink); }
+  .fix { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); border-radius: var(--round); background: #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.1); color: var(--ink); }
   .page, .note { padding: clamp(1.5rem, 3.6 * var(--vw), 3.75rem); }
   h3 { font-family: var(--serif); font-weight: 600; letter-spacing: 0; margin-bottom: 1rem; }
   li + li { margin-top: 0.5rem; }
-  .page button { display: block; width: 100%; padding: 0.6rem 0.8rem; margin-inline: -0.8rem; border: 0; border-radius: 0.375rem; background: var(--tint); color: inherit; text-align: start; font: 400 clamp(1.25rem, 2.25 * var(--vw), 2rem)/1.35 var(--serif); cursor: pointer; touch-action: manipulation; transition: background-color 0.2s; }
+  .page button { display: block; width: 100%; padding: 0.6rem 0.8rem; margin-inline: -0.8rem; border: 0; border-radius: 0; background: var(--tint); color: inherit; text-align: start; font: 400 clamp(1.25rem, 2.25 * var(--vw), 2rem)/1.35 var(--serif); cursor: pointer; touch-action: manipulation; transition: background-color 0.2s; }
   .page button:hover { background: color-mix(in srgb, var(--tint), var(--brand) 14%); }
   .page button[aria-pressed='true'] { background: var(--mark); }
-  .note { background: var(--accent); color: var(--on-accent); display: flex; flex-direction: column; min-height: 20rem; }
+  .note { background: var(--brand); color: var(--on-brand); display: flex; flex-direction: column; min-height: 20rem; }
   .ask { font: 640 clamp(1.75rem, 2.9 * var(--vw), 2.75rem)/1.05 var(--display); font-stretch: 78%; margin-bottom: 1rem; }
   .count { margin-top: auto; padding-top: 1.5rem; font-weight: 620; }
   .reset { align-self: start; padding: 0.6rem 0; border: 0; background: none; color: inherit; font-weight: 620; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
-  .note :focus-visible { outline-color: var(--ink); }
+  .note :focus-visible { outline-color: var(--accent); }
   .cap { margin-top: 1rem; }
   @media (max-width: 800px) { .fix { grid-template-columns: minmax(0, 1fr); } .note { min-height: 15rem; } }
 </style>

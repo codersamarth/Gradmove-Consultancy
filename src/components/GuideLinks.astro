@@ -3,7 +3,7 @@ import type { Guide } from '../data/guides';
 interface Props { guides: Guide[]; current?: string }
 const { guides, current } = Astro.props;
 ---
-<ul class="guide-links">{guides.filter((g) => g.id !== current).map((g) => <li><a class="button" href={`/guides/${g.id}`}>{g.label}</a></li>)}</ul>
+<ul class="guide-links">{guides.filter((g) => g.id !== current).map((g) => <li><a href={`/guides/${g.id}`}>{g.label}</a></li>)}</ul>
 <style>
-  .guide-links { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .guide-links { display: flex; flex-wrap: wrap; gap: 0 2rem; } a { display: inline-block; padding-block: 0.65rem; font-weight: 620; }
 </style>

@@ -8,7 +8,7 @@
   --ink: #2a0823; --accent: #ff9d86; --accent-deep: #ffb7a5; --on-accent: #2a0823; --mark: #ffd2c4;
 }
 [data-scheme='gold'] {
-  --tint: #f3eee2; --brand: #17130c; --brand-deep: #000000; --on-brand: #ffffff;
+  --tint: #f3f2ef; --brand: #17130c; --brand-deep: #000000; --on-brand: #ffffff;
   --ink: #17130c; --accent: #e3b34f; --accent-deep: #f0c873; --on-accent: #17130c; --mark: #f6dd9b;
 }
 :root {
@@ -20,7 +20,9 @@
   --serif: 'Literata Variable', Georgia, serif;
   --gutter: clamp(1.125rem, 3.8 * var(--vw), 4rem);
   --band: clamp(4.5rem, 9 * var(--vw), 9rem);
-  --round: clamp(1rem, 1.8 * var(--vw), 1.75rem);
+  /* Paper has square corners. Only things you press or type in are eased. */
+  --round: 0; --control: 0.25rem;
+  --rule: 1px solid color-mix(in srgb, currentColor 24%, transparent);
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 7rem; -webkit-text-size-adjust: 100%; }
@@ -55,7 +57,7 @@ button, input, select { font: inherit; }
 
 .button {
   display: inline-flex; align-items: center; justify-content: center; min-height: 3.5rem; padding: 0.8rem 1.6rem;
-  border: 0; border-radius: 999px; background: var(--brand); color: var(--on-brand); font-weight: 620; font-size: 1.0625rem; line-height: 1.2;
+  border: 0; border-radius: var(--control); background: var(--brand); color: var(--on-brand); font-weight: 620; font-size: 1.0625rem; line-height: 1.2;
   text-decoration: none; cursor: pointer; touch-action: manipulation; transition: background-color 0.18s, transform 0.18s;
 }
 .button:hover { background: var(--brand-deep); }
@@ -65,9 +67,9 @@ button, input, select { font: inherit; }
 .text-link { display: inline-block; padding-block: 0.65rem; font-weight: 620; }
 .panel { border-radius: var(--round); padding: clamp(1.5rem, 3 * var(--vw), 3rem); }
 
-.page-head { padding-block: clamp(3rem, 6 * var(--vw), 6rem) clamp(3rem, 6 * var(--vw), 6rem); }
-.page-head h1 { font-size: clamp(2.9rem, 7.2 * var(--vw), 7rem); max-width: 19ch; }
-.page-head .lead { margin-top: 1.5rem; max-width: 46ch; }
+.page-head { padding-block: clamp(2.5rem, 4.5 * var(--vw), 4.5rem); }
+.page-head h1 { font-size: clamp(2.6rem, 5.6 * var(--vw), 5.25rem); max-width: 22ch; }
+.page-head .lead { margin-top: 1.25rem; max-width: 52ch; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip { position: absolute; left: 1rem; top: -6rem; z-index: 30; }
 .skip:focus { top: 1rem; }

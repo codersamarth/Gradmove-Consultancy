@@ -8,19 +8,17 @@ const iso = (d: Date) => d.toISOString().slice(0, 10);
 ---
 <Base title="MiM and MSc application advice | GradMove blog" description="Practical advice on CVs, references, GMAT scores and choosing between a MiM, an MSc and an MBA." crumbs={[{ name: 'Blog', path: '/blog' }]}>
   <section class="brand"><div class="wrap page-head">
-    <h1>Advice you can use tonight.</h1>
-    <p class="lead">Short, practical posts on CVs, essays, references and choosing a programme.</p>
+    <h1>Advice on Master’s applications</h1>
+    <p class="lead">Short posts on CVs, essays, references, test scores and choosing a programme.</p>
   </div></section>
   <section class="wrap band list">
-    <article class="panel first">
-      <p>{lead.data.topic}</p>
+    <article class="first">
       <h2><a href={`/blog/${lead.id}`}>{lead.data.title}</a></h2>
       <p class="lead">{lead.data.summary}</p>
       <p class="meta"><time datetime={iso(lead.data.date)}>{formatDate(iso(lead.data.date))}</time>, {lead.data.minutes} minute read</p>
     </article>
     {rest.map((p) => (
-      <article class="panel tint">
-        <p>{p.data.topic}</p>
+      <article>
         <h2><a href={`/blog/${p.id}`}>{p.data.title}</a></h2>
         <p>{p.data.summary}</p>
         <p class="meta"><time datetime={iso(p.data.date)}>{formatDate(iso(p.data.date))}</time>, {p.data.minutes} minute read</p>
@@ -29,13 +27,11 @@ const iso = (d: Date) => d.toISOString().slice(0, 10);
   </section>
 </Base>
 <style>
-  .list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(0.75rem, 1.4 * var(--vw), 1.25rem); padding-top: clamp(2rem, 4 * var(--vw), 4rem); }
-  article { position: relative; display: flex; flex-direction: column; min-height: 20rem; }
-  .first { grid-column: 1 / -1; background: var(--accent); color: var(--on-accent); min-height: 24rem; }
-  h2 { font-size: clamp(1.9rem, 3.2 * var(--vw), 3rem); margin-block: 0.75rem 1rem; } .first h2 { font-size: clamp(2.5rem, 6 * var(--vw), 5.75rem); max-width: 14ch; }
-  h2 a { text-decoration: none; } h2 a::after { content: ''; position: absolute; inset: 0; border-radius: var(--round); }
-  article:hover h2 a { text-decoration: underline; text-decoration-thickness: 3px; }
-  h2 a:focus-visible { outline: 0; } h2 a:focus-visible::after { outline: 3px solid var(--brand); outline-offset: 3px; }
-  .meta { margin-top: auto; padding-top: 1.5rem; }
-  @media (max-width: 700px) { .list { grid-template-columns: minmax(0, 1fr); } article { min-height: 0; } }
+  .list { padding-top: clamp(1rem, 2 * var(--vw), 2rem); }
+  article { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.6rem clamp(2rem, 6 * var(--vw), 7rem); padding-block: clamp(1.75rem, 3 * var(--vw), 2.75rem); }
+  article + article { border-top: var(--rule); }
+  h2 { font-size: clamp(1.75rem, 2.6 * var(--vw), 2.4rem); line-height: 1.08; grid-row: 1 / 3; } .first h2 { font-size: clamp(2.35rem, 4.4 * var(--vw), 4.25rem); line-height: 1.02; }
+  h2 a { text-decoration: none; } h2 a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+  .meta { font-size: 1rem; }
+  @media (max-width: 700px) { article { grid-template-columns: minmax(0, 1fr); } h2 { grid-row: auto; } }
 </style>

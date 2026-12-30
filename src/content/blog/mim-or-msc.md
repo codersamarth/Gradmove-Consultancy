@@ -1,6 +1,6 @@
 ---
 title: MiM or MSc? Start with what you want to rule out
-summary: A Master in Management keeps doors open. A specialist MSc walks you through one of them.
+summary: A Master in Management is broad and a specialist MSc goes deep on one subject. Here’s how to tell which suits you.
 date: 2026-12-27
 topic: Choosing a programme
 minutes: 4

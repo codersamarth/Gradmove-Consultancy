@@ -80,22 +80,23 @@ export default function Finder({ rows, builtOn }: { rows: Row[]; builtOn: string
         </div>
         <p className="basis">Tuition is shown the way each school quotes it. Some give the whole programme, others a year or a semester.</p>
         {shown.length ? (
-          <ul className="results">
+          <table className="results">
+            <thead><tr><th scope="col">Programme</th><th scope="col">Where</th><th scope="col">Length</th><th scope="col">Tuition</th><th scope="col">Next deadline</th></tr></thead>
+            <tbody>
             {shown.map((r) => {
               const n = next(r);
               return (
-                <li key={r.id}>
-                  <a href={`/universities/${r.id}`}>
-                    <span className="name"><strong>{r.school}</strong><span>{r.programme}</span></span>
-                    <span><small>Where</small>{r.place}</span>
-                    <span><small>Length</small>{r.months ? `${r.months} months` : 'Not confirmed'}</span>
-                    <span><small>Tuition</small>{r.tuition ?? 'Not confirmed'}</span>
-                    <span><small>Next deadline</small>{n ? <>{day(n.date)}{/visa|scholarship|applicants|remain/i.test(n.name) && <em>{n.name}</em>}</> : r.rounds.length ? 'Closed for this intake' : r.deadline ? 'Rolling' : 'Not confirmed'}</span>
-                  </a>
-                </li>
+                <tr key={r.id}>
+                    <th scope="row"><a href={`/universities/${r.id}`}>{r.school}</a><span>{r.programme}</span></th>
+                    <td><small aria-hidden="true">Where</small>{r.place}</td>
+                    <td><small aria-hidden="true">Length</small>{r.months ? `${r.months} months` : 'Not confirmed'}</td>
+                    <td><small aria-hidden="true">Tuition</small>{r.tuition ?? 'Not confirmed'}</td>
+                    <td><small aria-hidden="true">Next deadline</small>{n ? <>{day(n.date)}{/visa|scholarship|applicants|remain/i.test(n.name) && <em>{n.name}</em>}</> : r.rounds.length ? 'Closed for this intake' : r.deadline ? 'Rolling' : 'Not confirmed'}</td>
+                </tr>
               );
             })}
-          </ul>
+            </tbody>
+          </table>
         ) : (
           <div className="none">
             <p>Nothing matches. We list {rows.length} programmes, not every school, so check the spelling or clear the filters.</p>

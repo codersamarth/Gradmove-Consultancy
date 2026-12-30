@@ -4,13 +4,13 @@ import Base from '../layouts/Base.astro';
 import { founder } from '../data/schema';
 import portrait from '../assets/samarth-cutout.png';
 ---
-<Base title="Samarth Lakhanpal, MiM admissions adviser | GradMove" description="Samarth Lakhanpal founded GradMove after getting into INSEAD’s MiM with a 615 GMAT. See how GradMove works with Master’s applicants." schema={[founder]}>
+<Base title="Samarth Lakhanpal, MiM admissions adviser | GradMove" description="Samarth Lakhanpal, founder of GradMove, studies the MiM at INSEAD and was a Students’ Union Vice President. See how GradMove works with Master’s applicants." schema={[founder]}>
   <section class="brand"><div class="wrap top">
     <div>
-      <h1>Hello, I’m Samarth.</h1>
+      <h1>Hello, I’m Samarth</h1>
       <div class="stack body">
-        <p class="lead">I founded GradMove in February 2026, and I’m the person you’ll work with. I study the MiM at INSEAD, which admitted me with a GMAT of 615, below the programme’s average.</p>
-        <p class="lead">I treat that as proof, not an exception. Committees read a full story, and most applicants haven’t yet worked out how to tell theirs.</p>
+        <p class="lead">I founded GradMove in February 2026, and I’m the person you’ll work with. I study the Master in Management (MiM) at INSEAD.</p>
+        <p class="lead">I’m also a former Vice President of Queen Mary Students’ Union, so I’ve seen from the inside how a university works and thinks. I use that when I read your application.</p>
       </div>
     </div>
     <Image src={portrait} alt="Samarth Lakhanpal" widths={[400, 720]} sizes="(max-width: 860px) 80vw, 30rem" loading="eager" />
@@ -20,16 +20,16 @@ import portrait from '../assets/samarth-cutout.png';
       <h2>Why GradMove exists</h2>
       <div class="stack">
         <p>While I read Law with Business at Queen Mary University of London, I kept seeing the same gap. International students were given generic advice that ignored the academic systems and criteria they were being judged against.</p>
-        <p>GradMove is my answer to that: careful positioning, a disciplined story and enough time to do both properly.</p>
+        <p>I started GradMove to give people advice about their own case. I take on a few clients at a time, so there’s time to do it properly.</p>
       </div>
       <h2>How I think about applications</h2>
       <div class="stack">
         <p>No two applicants are the same, and no two applications should read as if they were. Everything we use has to have actually happened, and be specific to you.</p>
-        <p>Knowing what to leave out matters as much as knowing what to put in. It’s often what makes a case land.</p>
+        <p>We’ll also decide what to leave out, because one page or 500 words won’t hold everything you’ve done.</p>
       </div>
       <h2>My background</h2>
       <ul class="facts">
-        <li><strong>INSEAD</strong> Master in Management, current student</li>
+        <li><strong>INSEAD</strong> Master in Management, current student. Admitted with a 615 GMAT</li>
         <li><strong>Queen Mary University of London</strong> Law with Business, 2022 to 2025</li>
         <li><strong>Queen Mary Students’ Union</strong> Vice President Humanities and Social Sciences, 2025 to 2026. Hosted the Chief Justice of India and gave a graduation address to more than 500 people</li>
         <li><strong>QM Consulting Society</strong> Former President</li>
@@ -45,12 +45,12 @@ import portrait from '../assets/samarth-cutout.png';
   .top { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.8fr); gap: 2rem clamp(2rem, 6 * var(--vw), 6rem); align-items: end; padding-top: clamp(2.5rem, 5 * var(--vw), 4.5rem); }
   .top > div { padding-bottom: var(--band); }
   .body { margin-top: 2rem; }
-  /* The accent arch keeps a dark suit visible on a dark brand colour. */
-  .top img { width: 100%; aspect-ratio: 1 / 1.12; object-fit: cover; object-position: top; padding-top: 2rem; background: var(--accent); border-radius: 50vw 50vw 0 0; }
+  /* The gold ground keeps a dark suit visible on black. */
+  .top img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: top; padding-top: 2rem; background: var(--accent); align-self: end; }
   .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: clamp(3rem, 6 * var(--vw), 5.5rem) clamp(2rem, 6 * var(--vw), 6rem); }
   .split h2 { font-size: clamp(2.1rem, 3.6 * var(--vw), 3.4rem); }
   .split p { font-size: 1.125rem; }
-  .facts li + li { margin-top: 1.1rem; }
+  .facts li { padding-block: 0.9rem; border-top: var(--rule); } .facts li:first-child { border: 0; padding-top: 0; }
   .facts strong { display: block; font-size: 1.25rem; letter-spacing: -0.015em; line-height: 1.3; }
   .note { padding-bottom: var(--band); }
   @media (max-width: 860px) {

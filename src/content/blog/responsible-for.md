@@ -8,7 +8,7 @@ minutes: 3
 
 Read your CV and count the lines that begin with “responsible for”, “helped” or “worked on”. Each one tells a reader what your job was. None of them says what happened because you were the one doing it.
 
-You don’t need bigger achievements to fix this. You need better questions.
+You can fix most of these lines with what you’ve already done, by asking three questions.
 
 ## What did you decide?
 

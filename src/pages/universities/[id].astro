@@ -13,6 +13,7 @@ const ukGrade = /\b2:[12]\b|first[- ]class|second[- ]class|\ba first\b/i;
 const host = (u: string) => new URL(u).hostname.replace(/^www\./, '');
 ---
 <Base
+  closing={false}
   title={title} description={description}
   crumbs={[{ name: 'Universities', path: '/universities' }, ...(country ? [{ name: country.label, path: `/guides/${country.id}` }] : []), { name, path: `/universities/${p.id}` }]}
 >
@@ -56,9 +57,9 @@ const host = (u: string) => new URL(u).hostname.replace(/^www\./, '');
     <ul>{related(p).map((q) => <li><a href={`/universities/${q.id}`}><strong>{q.school}</strong><span>{q.programme}, {q.city}</span></a></li>)}</ul>
     {guides.length > 0 && <GuideLinks guides={guides} />}
   </section>
-  <section class="wrap end"><div class="panel tint">
-    <h2>Not sure it’s right for you?</h2>
-    <p class="lead">Bring it to a free 15-minute call and we’ll go through the fit together.</p>
+  <section class="wrap end"><div class="ask">
+    <h2>Ask us about {p.school}</h2>
+    <p class="lead">On a free 15-minute call we’ll go through your grades and experience, and say whether we think it fits.</p>
     <a class="button" href={site.booking}>Book a free call</a>
   </div>
   <p>GradMove isn’t affiliated with {p.school}. This listing doesn’t mean we’ve placed a client there. Confirm every detail with the school before you apply.</p></section>
@@ -76,17 +77,17 @@ const host = (u: string) => new URL(u).hostname.replace(/^www\./, '');
   .page-head { padding-top: 2rem; } .page-head h1 { margin-top: clamp(1.5rem, 3 * var(--vw), 3rem); }
   .body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 3rem clamp(2rem, 6 * var(--vw), 7rem); align-items: start; padding-bottom: 3rem; }
   .side .button { margin-top: 1.5rem; }
-  dl > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: 0.25rem 2rem; padding: 1.4rem 1.6rem; border-radius: var(--round); }
-  dl > div:nth-child(odd) { background: var(--tint); }
+  dl > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: 0.25rem 2rem; padding-block: 1.4rem; }
+  dl > div + div { border-top: var(--rule); } dl > div:first-child { padding-top: 0; }
   dt { font-weight: 650; font-size: 1.125rem; }
   .value, .rounds { font-size: 1.1875rem; } dd { overflow-wrap: anywhere; } dd p + p { margin-top: 0.4rem; }
   .rounds li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 1rem; } .rounds time { text-align: end; } .rounds + p { margin-top: 0.5rem; }
   .rounds time { font-variant-numeric: tabular-nums; } .rounds .past { opacity: 0.72; }
   .crumbs { display: flex; flex-wrap: wrap; gap: 0 1.5rem; } .crumbs a { padding-block: 0.4rem; }
   .compare { padding-bottom: 3rem; } .compare h2 { font-size: clamp(1.9rem, 3 * var(--vw), 2.75rem); margin-bottom: 1.25rem; } .compare ul { margin-bottom: 1.5rem; }
-  .compare li a { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.1rem 1.5rem; padding: 1rem 1.6rem; border-radius: var(--round); text-decoration: none; }
-  .compare li:nth-child(odd) a { background: var(--tint); } .compare li a:hover { background: var(--accent); color: var(--on-accent); } .compare strong { font-size: 1.125rem; }
-  .end { padding-bottom: var(--band); } .end h2 { font-size: clamp(2.1rem, 4 * var(--vw), 3.75rem); } .end .lead { margin-block: 0.9rem 1.5rem; } .end > p { margin-top: 1.5rem; }
+  .compare li a { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.1rem 1.5rem; padding-block: 1rem; border-top: var(--rule); text-decoration: none; }
+  .compare li a:hover strong { text-decoration: underline; text-underline-offset: 0.2em; } .compare strong { font-size: 1.125rem; }
+  .end { padding-bottom: var(--band); } .ask { padding-block: clamp(2rem, 4 * var(--vw), 3.5rem); border-block: var(--rule); } .end h2 { font-size: clamp(2.1rem, 4 * var(--vw), 3.75rem); } .end .lead { margin-block: 0.9rem 1.5rem; } .end > p { margin-top: 1.5rem; }
   @media (max-width: 900px) { .body { grid-template-columns: minmax(0, 1fr); } }
-  @media (max-width: 560px) { dl > div { grid-template-columns: minmax(0, 1fr); padding: 1.2rem; } }
+  @media (max-width: 560px) { dl > div { grid-template-columns: minmax(0, 1fr); } }
 </style>
