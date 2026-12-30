@@ -2,10 +2,10 @@
 import Base from '../../layouts/Base.astro';
 import Finder from '../../components/Finder.tsx';
 import GuideLinks from '../../components/GuideLinks.astro';
-import { programmes, place, keywords } from '../../data/universities';
+import { programmes, place, keywords, lengthOf } from '../../data/universities';
 import { guides } from '../../data/guides';
 const rows = programmes.map((p) => ({
-  id: p.id, school: p.school, programme: p.programme, type: p.type, city: p.city, country: p.country, place: place(p), keywords: keywords(p), months: p.durationMonths,
+  id: p.id, school: p.school, programme: p.programme, type: p.type, city: p.city, country: p.country, place: place(p), keywords: keywords(p), months: p.durationMonths, length: lengthOf(p),
   tuition: p.facts.tuition?.value ?? null, amount: p.facts.tuition?.amount ?? null, deadline: p.facts.deadlines?.value ?? null, rounds: p.facts.deadlines?.rounds ?? [],
 }));
 ---

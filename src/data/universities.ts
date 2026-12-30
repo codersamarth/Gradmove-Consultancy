@@ -7,7 +7,14 @@ export interface Programme {
   durationMonths: number | null; officialUrl: string; summary: string; facts: Record<FactKey, Fact | null>;
 }
 
-export const programmes = data as unknown as Programme[];
+/** The data uses straight apostrophes; the pages use curly ones. Links are left alone. */
+export const programmes = JSON.parse(JSON.stringify(data), (_, v) => (typeof v === 'string' && !/^https?:/.test(v) ? v.replaceAll("'", '’') : v)) as Programme[];
+
+/** How long it takes. Some schools give a range, which only the summary carries. */
+export const lengthOf = (p: Programme) => {
+  const range = p.summary.match(/(\d+) to (\d+)-month/);
+  return range ? `${range[1]} to ${range[2]} months` : p.durationMonths ? `${p.durationMonths} months` : null;
+};
 
 export const factLabels: [FactKey, string][] = [
   ['tuition', 'Tuition'], ['deadlines', 'Deadlines'], ['startDate', 'Start date'], ['applicationFee', 'Application fee'], ['scholarships', 'Scholarships'],

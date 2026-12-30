@@ -11,7 +11,6 @@ const blog = defineCollection({
     description: z.string().optional(),
     date: z.coerce.date(),
     topic: z.enum(['CV', 'Essays', 'References', 'Choosing a programme', 'Interviews']),
-    minutes: z.number(),
     /** Written by Samarth, not GradMove as a whole, so it carries their name. */
     bySamarth: z.boolean().default(false),
   }),

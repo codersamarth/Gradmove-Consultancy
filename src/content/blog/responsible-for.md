@@ -3,7 +3,6 @@ title: Three questions that fix a weak CV line
 summary: Most CV lines describe a duty. These questions turn them into evidence.
 date: 2026-12-28
 topic: CV
-minutes: 3
 ---
 
 Read your CV and count the lines that begin with “responsible for”, “helped” or “worked on”. Each one tells a reader what your job was. None of them says what happened because you were the one doing it.

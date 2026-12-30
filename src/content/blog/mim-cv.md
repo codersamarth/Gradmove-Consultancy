@@ -4,7 +4,6 @@ summary: One page, evidence over duties, and room for the things a job applicati
 description: How to write a one-page CV for a Master in Management application, what LBS, HEC and INSEAD ask for, and what to put on it if you have little work experience.
 date: 2026-12-28
 topic: CV
-minutes: 4
 ---
 
 A job CV shows you can do one role. A MiM CV shows what you’ve done with the chances you’ve had so far, to someone who’ll read it beside your essays and grades.

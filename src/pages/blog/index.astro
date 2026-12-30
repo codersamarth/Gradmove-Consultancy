@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import { minutes } from '../../data/reading';
 import Base from '../../layouts/Base.astro';
 import { formatDate } from '../../data/universities';
 const posts = (await getCollection('blog')).sort((a, b) => +b.data.date - +a.data.date);
@@ -15,13 +16,13 @@ const iso = (d: Date) => d.toISOString().slice(0, 10);
     <article class="first">
       <h2><a href={`/blog/${lead.id}`}>{lead.data.title}</a></h2>
       <p class="lead">{lead.data.summary}</p>
-      <p class="meta"><time datetime={iso(lead.data.date)}>{formatDate(iso(lead.data.date))}</time>, {lead.data.minutes} minute read</p>
+      <p class="meta"><time datetime={iso(lead.data.date)}>{formatDate(iso(lead.data.date))}</time>, {minutes(lead.body)} minute read</p>
     </article>
     {rest.map((p) => (
       <article>
         <h2><a href={`/blog/${p.id}`}>{p.data.title}</a></h2>
         <p>{p.data.summary}</p>
-        <p class="meta"><time datetime={iso(p.data.date)}>{formatDate(iso(p.data.date))}</time>, {p.data.minutes} minute read</p>
+        <p class="meta"><time datetime={iso(p.data.date)}>{formatDate(iso(p.data.date))}</time>, {minutes(p.body)} minute read</p>
       </article>
     ))}
   </section>

@@ -3,7 +3,6 @@ title: MiM or MSc? Start with what you want to rule out
 summary: A Master in Management is broad and a specialist MSc goes deep on one subject. Here’s how to tell which suits you.
 date: 2026-12-27
 topic: Choosing a programme
-minutes: 4
 ---
 
 A Master in Management, or MiM, is a general business degree, usually for people early in their careers. A specialist MSc, such as finance or marketing, goes deep on one subject. Both can be excellent, and both can be wrong for you.

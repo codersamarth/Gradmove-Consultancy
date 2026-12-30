@@ -4,7 +4,6 @@ summary: Yes, but first find out whether your score is low for that school. Seve
 description: What INSEAD, LBS, HEC, RSM and other schools say about GMAT scores for the MiM, how to tell if yours is low, and what to do about it before you apply.
 date: 2026-12-28
 topic: Choosing a programme
-minutes: 4
 ---
 
 It happens. Samarth, who founded GradMove, got into INSEAD’s Master in Management with a 615 on the current GMAT, below the programme’s average. That shows a lower score doesn’t end an application. It doesn’t show that scores don’t matter.

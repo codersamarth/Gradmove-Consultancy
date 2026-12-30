@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import { site } from '../../data/site';
 import GuideLinks from '../../components/GuideLinks.astro';
 import { guidesFor, related, searchText } from '../../data/guides';
-import { programmes, factLabels, formatDate, place, toeflScale, type Programme } from '../../data/universities';
+import { programmes, lengthOf, factLabels, formatDate, place, toeflScale, type Programme } from '../../data/universities';
 export function getStaticPaths() { return programmes.map((p) => ({ params: { id: p.id }, props: { p } })); }
 const { p } = Astro.props as { p: Programme };
 const guides = guidesFor(p);
@@ -20,11 +20,12 @@ const host = (u: string) => new URL(u).hostname.replace(/^www\./, '');
   <section class="brand"><div class="wrap page-head">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/universities" data-back>All programmes</a>{country && <a href={`/guides/${country.id}`}>{country.label}</a>}</nav>
     <h1>{p.school}</h1>
-    <p class="lead">{p.programme} in {place(p)}{p.durationMonths ? `. ${p.durationMonths} months.` : '.'}</p>
+    <p class="lead">{p.programme} in {place(p)}{lengthOf(p) ? `. ${lengthOf(p)}.` : '.'}</p>
   </div></section>
   <section class="wrap band body">
     <div class="side stack">
       <p class="lead">{p.summary}</p>
+      {p.id === 'insead-mim' && <p>Samarth Lakhanpal, who founded GradMove, is a student on this programme. <a href="/about">Read about Samarth</a></p>}
       {p.facts.deadlines?.rounds?.length ? (
         <div class="next" data-next hidden><p>Next deadline</p><p class="when"></p><a href={`/deadline-planner?add=${p.id}`}>Add it to your planner</a></div>
       ) : null}

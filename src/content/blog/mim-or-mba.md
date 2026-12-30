@@ -4,7 +4,6 @@ summary: Work experience settles this for most people. Here’s where schools dr
 description: How much work experience is too much for a Master in Management? The limits LBS, HEC, Kellogg, Esade and others publish, and how to choose between a MiM and an MBA.
 date: 2026-12-28
 topic: Choosing a programme
-minutes: 3
 ---
 
 A Master in Management is built for people at the start of their careers. An MBA is built for people who already have several years to draw on. GMAC, which runs the GMAT, [puts the MiM at under two years](https://www.gmac.com/resources/learners/business-programs/explore-programs/mim-or-mba) of professional experience and the MBA at three or more.

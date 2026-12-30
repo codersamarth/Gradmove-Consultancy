@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import GuideLinks from '../../components/GuideLinks.astro';
 import { site } from '../../data/site';
 import { guides, type Column, type Guide } from '../../data/guides';
-import { formatDate } from '../../data/universities';
+import { lengthOf, formatDate } from '../../data/universities';
 export function getStaticPaths() { return guides.map((g) => ({ params: { id: g.id }, props: { g } })); }
 const { g } = Astro.props as { g: Guide };
 const labels: Record<Column, string> = { tuition: 'Tuition', deadlines: 'Deadlines', tests: 'GMAT or GRE' };
@@ -30,7 +30,7 @@ const checked = groups.flatMap((x) => x.programmes).flatMap((p) => g.columns.map
           <tbody>
             {group.programmes.map((p) => (
               <tr>
-                <th scope="row"><a href={`/universities/${p.id}`}>{p.school}</a><span>{p.programme}, {p.city}{p.durationMonths ? `, ${p.durationMonths} months` : ''}</span></th>
+                <th scope="row"><a href={`/universities/${p.id}`}>{p.school}</a><span>{p.programme}, {p.city}{lengthOf(p) ? `, ${lengthOf(p)}` : ''}</span></th>
                 {g.columns.map((c) => {
                   const f = p.facts[c];
                   return (

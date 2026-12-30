@@ -19,6 +19,6 @@ export const nav: { href: string; label: string; also?: string[] }[] = [
 /** The free tools, in the order they're shown on /free-tools and the homepage. */
 export const tools = [
   { href: '/cv-maker', name: 'CV maker', action: 'Make my CV', text: 'Fill in each slot and download a one-page PDF, set out the way business schools expect.' },
-  { href: '/deadline-planner', name: 'Deadline planner', action: 'Plan my deadlines', text: 'Pick your schools. Get every date and a task list, and put them in your phone calendar.' },
+  { href: '/deadline-planner', name: 'Deadline planner', action: 'Plan my deadlines', text: 'Pick your schools. Get the next deadline for each, with a task list, and put them in your phone calendar.' },
   { href: '/video-practice', name: 'Video interview practice', action: 'Practise an answer', text: 'Answer a surprise question against the clock, then watch yourself back.' },
 ];

@@ -170,6 +170,7 @@ function prepare(mine: number) {
   title.textContent = q.text;
   find('[data-phase]').textContent = 'Think';
   find('[data-stage]').dataset.stage = 'think';
+  find('[data-stage]').dataset.mode = mode;
   const live = find<HTMLVideoElement>('[data-live]');
   live.hidden = mode !== 'video';
   find('[data-nocam]').hidden = mode === 'video';
@@ -244,7 +245,7 @@ function review(mine: number, blob?: Blob) {
   go('review');
   find('[data-asked]').textContent = q.text;
   find('[data-tip]').textContent = q.tip;
-  const used = took >= allowed ? `You used the full ${spoken(allowed)}.` : `You spoke for ${spoken(took)} of ${spoken(allowed)}.`;
+  const used = took >= allowed ? `You used the full ${spoken(allowed)}.` : `You ${mode === 'none' ? 'used' : 'spoke for'} ${spoken(took)} of ${spoken(allowed)}.`;
   find('[data-took]').textContent = took < allowed / 2 ? `${used} There was room for an example.` : used;
   const player = find<HTMLVideoElement>('[data-player]');
   const saved = Boolean(blob?.size);
@@ -301,6 +302,7 @@ function stop() {
 }
 document.querySelectorAll('[data-stop]').forEach((b) => b.addEventListener('click', stop));
 // Someone who changes their mind while the browser is asking gets their buttons back, and a late “Allow” is ignored.
+try { localStorage.setItem('gm-check', '1'); localStorage.removeItem('gm-check'); } catch { find('[data-remembers]').textContent = 'This browser won’t remember which questions you’ve had, so one may come up again.'; }
 document.querySelectorAll('[name="mode"]').forEach((r) => r.addEventListener('change', () => { if (stopWaiting) { ++turn; stopWaiting(); } }));
 find('[data-skip]').addEventListener('click', () => {
   stopWaiting?.();

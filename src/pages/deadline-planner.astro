@@ -101,11 +101,11 @@ const checked = programmes.flatMap((p) => p.facts.deadlines?.checked ?? []).sort
   .dp-options { margin-top: 0.75rem; max-height: min(34rem, calc(100vh - 19rem)); overflow-y: auto; overscroll-behavior: contain; border-radius: var(--round); background: var(--tint); padding: 0.5rem; }
   .dp-options li { position: relative; } .dp-options li[hidden] { display: none; }
   .dp-options label { display: flex; gap: 0.9rem; padding: 0.8rem 0.9rem; border-radius: var(--control); cursor: pointer; }
-  .dp-options label:hover, .dp-options label:has(:checked) { background: var(--mark); }
+  .dp-options label:hover { background: color-mix(in srgb, var(--tint), var(--brand) 9%); } .dp-options label:has(:checked) { background: var(--mark); }
   .dp label > span { display: grid; font-weight: 400; } .dp label strong { font-weight: 650; line-height: 1.3; }
   .dp-pick > [data-none] { margin-top: 1rem; }
 
-  .dp-plan { scroll-margin-top: 6rem; min-width: 0; }
+  .dp-plan { min-width: 0; }
   .dp-notice { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; margin-bottom: 1rem; padding: 0.6rem 1.1rem; border-radius: var(--control); background: var(--mark); max-width: none; } .dp-notice[hidden] { display: none; }
   .dp-cards { display: grid; gap: 0.75rem; }
   .dp-card { padding: 1.3rem 1.5rem; border-radius: var(--round); background: var(--tint); }

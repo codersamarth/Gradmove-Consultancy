@@ -4,7 +4,6 @@ summary: What I learned from my first four applicants, who each had to know thei
 description: What Samarth Lakhanpal learned from GradMove’s first four Master’s applicants, and why a clear, intentional story beats sounding impressive.
 date: 2026-12-29
 topic: Essays
-minutes: 2
 bySamarth: true
 ---
 

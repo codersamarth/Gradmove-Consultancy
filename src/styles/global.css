@@ -27,7 +27,7 @@
   --rule: 1px solid color-mix(in srgb, currentColor 24%, transparent);
 }
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 7rem; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: 6rem; -webkit-text-size-adjust: 100%; }
 /* Computers only: phones and tablets keep full-size text and touch targets. */
 @media (min-width: 1001px) and (pointer: fine) { html { font-size: 90%; } }
 body { margin: 0; background: var(--ground); color: var(--ink); font: 400 1.0625rem/1.55 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }

@@ -10,7 +10,6 @@ These parts of the site use or adapt components from two libraries. Both are fre
 | "Where are you starting from?", homepage | Highlight, Animate UI |
 | CV review demo, homepage | Highlight Text, Animate UI |
 | Reading line on blog posts | Scroll Progress, Animate UI |
-| Programme count, /universities | Sliding Number, Animate UI |
 
 Each one is rewritten for this site in CSS and a few lines of script, so the pages load no animation library.
 

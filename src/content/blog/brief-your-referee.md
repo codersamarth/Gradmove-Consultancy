@@ -3,7 +3,6 @@ title: How to brief a referee without writing the letter
 summary: A good reference is specific. Your referee can only be specific if you help them remember.
 date: 2026-12-26
 topic: References
-minutes: 3
 ---
 
 Most weak references come from people who like you. They agree to help, sit down months after teaching you, and write that you were hard-working and punctual.

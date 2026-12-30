@@ -56,6 +56,10 @@ let counting = 0;
 function filterRows() {
   let shown = 0;
   clearTimeout(counting);
+  // A school whose own name is typed comes before one that only matches on its city.
+  const typed = search.value.trim().toLowerCase();
+  const named = (r: Element) => typed.length > 1 && r.querySelector('strong')!.textContent!.toLowerCase().startsWith(typed);
+  rows[0].parentElement!.append(...rows.filter(named), ...rows.filter((r) => !named(r)));
   for (const r of rows) {
     const ok = found(search.value, index.get(r.querySelector('input')!.value)!);
     r.hidden = !ok;
@@ -136,7 +140,7 @@ function statusOf(c: Choice, s: School) {
   const open = openRounds(s, today), date = dateOf(c, s), now = dayFor(c, s);
   const status = el('p', { className: 'dp-status' });
   if (!date) {
-    status.textContent = s.rolling ? `${s.terms}. Set a date of your own. Earlier is usually safer.`
+    status.textContent = c.round === 'own' && open.length ? 'Set the date you want to submit by.' : s.rolling ? `${s.terms}. Set a date of your own. Earlier is usually safer.`
       : s.rounds.length ? 'Every round we know of has closed. Check the school’s page for the next intake, or set your own date.'
       : 'We couldn’t confirm a deadline. Check the school’s page, then set the date here.';
   } else if (s.closes && date > s.closes) {

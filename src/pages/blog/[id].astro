@@ -1,5 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
+import { minutes } from '../../data/reading';
 import Base from '../../layouts/Base.astro';
 import { blogPosting } from '../../data/schema';
 import { formatDate } from '../../data/universities';
@@ -7,7 +8,10 @@ export async function getStaticPaths() { return (await getCollection('blog')).ma
 const { post } = Astro.props;
 const { Content } = await render(post);
 const iso = post.data.date.toISOString().slice(0, 10);
-const more = (await getCollection('blog')).filter((p) => p.id !== post.id).slice(0, 2);
+// The next two posts by date, starting again at the newest, so every post gets read next somewhere.
+const all = (await getCollection('blog')).sort((a, b) => +b.data.date - +a.data.date || a.id.localeCompare(b.id));
+const at = all.findIndex((p) => p.id === post.id);
+const more = [1, 2].map((n) => all[(at + n) % all.length]);
 ---
 <Base
   title={`${post.data.title} | GradMove`} description={post.data.description ?? post.data.summary} article={{ published: iso }}
@@ -20,7 +24,7 @@ const more = (await getCollection('blog')).filter((p) => p.id !== post.id).slice
       <p><a href="/blog">All posts</a></p>
       <h1>{post.data.title}</h1>
       <p class="lead">{post.data.summary}</p>
-      <p class="meta">{post.data.bySamarth ? 'Samarth Lakhanpal' : 'GradMove'}, <time datetime={iso}>{formatDate(iso)}</time>, {post.data.minutes} minute read</p>
+      <p class="meta">{post.data.bySamarth ? 'Samarth Lakhanpal' : 'GradMove'}, <time datetime={iso}>{formatDate(iso)}</time>, {minutes(post.body)} minute read</p>
     </div></header>
     <div class="wrap band prose"><Content /></div>
   </article>
@@ -41,7 +45,7 @@ const more = (await getCollection('blog')).filter((p) => p.id !== post.id).slice
   @keyframes along { from { transform: scaleX(0); } }
   .page-head { padding-top: 2rem; } .page-head h1 { margin-top: clamp(1.5rem, 3 * var(--vw), 3rem); font-size: clamp(2.7rem, 6.4 * var(--vw), 6.25rem); max-width: 16ch; } .meta { margin-top: 1.5rem; }
   .prose { font: 400 1.1875rem/1.65 var(--serif); }
-  .prose > :global(*) { max-width: 45rem; margin-inline: auto; }
+  .prose > :global(*) { max-width: 45rem; }
   .prose > :global(* + *) { margin-top: 1.15rem; }
   .prose > :global(h2) { font-size: clamp(1.9rem, 3 * var(--vw), 2.6rem); margin-top: 3rem; }
   .prose :global(ul) { list-style: disc; padding-left: 1.3rem; } .prose :global(li + li) { margin-top: 0.5rem; }
