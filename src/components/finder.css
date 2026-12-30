@@ -10,6 +10,8 @@
 .finder .controls :is(.astryx-text-input, .astryx-selector) { height: 3rem; padding-block: 0; }
 .finder .controls :is(input, .astryx-selector > button) { height: 100%; min-height: 2.75rem; font-size: 1rem; }
 .finder .tally { grid-column: 1 / -1; font-weight: 620; }
+.finder .roll { display: inline-flex; font-variant-numeric: tabular-nums; }
+.finder .roll > span { height: 1.2em; overflow: hidden; line-height: 1.2; vertical-align: bottom; } .finder .roll > span > span { display: block; transition: transform 0.5s var(--spring); } .finder .roll > span > span > span { display: block; }
 .finder .basis { margin-block: 1.25rem; }
 .finder table { width: 100%; border-collapse: collapse; table-layout: fixed; font-variant-numeric: tabular-nums; }
 .finder thead th { padding: 0 1.5rem 0.75rem 0; border-bottom: 2px solid; text-align: left; font-weight: 650; }
@@ -17,6 +19,7 @@
 .finder tbody tr { position: relative; border-bottom: var(--rule); }
 .finder tbody :is(th, td) { padding: 1.1rem 1.5rem 1.1rem 0; text-align: left; vertical-align: top; font-weight: 400; overflow-wrap: anywhere; }
 .finder tbody a { display: block; font-size: 1.25rem; font-weight: 650; line-height: 1.25; text-decoration: none; } .finder tbody a::after { content: ''; position: absolute; inset: 0; }
+.finder tbody tr { transition: background-color 0.15s; } .finder tbody tr:hover { background: color-mix(in srgb, var(--mark), transparent 55%); }
 .finder tbody tr:hover a { text-decoration: underline; text-underline-offset: 0.2em; }
 .finder .results em { display: block; font-style: normal; font-size: 0.9375rem; }
 .finder small { display: none; font-size: 0.9375rem; font-weight: 620; }

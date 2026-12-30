@@ -40,6 +40,7 @@ A university fact set to `null` shows "Not confirmed. Check with the school". Le
 - The accent colour marks the main action on a page. The university filters use [Astryx](https://github.com/meta/astryx) and load only on that page.
 - Pieces of paper are the idea: the fan of papers on the homepage is the one showpiece. Panels have square corners and buttons only a slight one (`--control`). Lists and facts are ruled rows or real tables, not cards.
 - Headlines say what the page is, with no slogan and no full stop.
+- Motion answers something the visitor does, or shows how far they've read. Nothing fades in on scroll. Sources and licences are in `THIRD-PARTY.md`.
 - No unexplained numbers, countdowns or guarantees.
 
 ## CV maker

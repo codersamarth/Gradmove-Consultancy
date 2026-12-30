@@ -15,6 +15,7 @@ const more = (await getCollection('blog')).filter((p) => p.id !== post.id).slice
   schema={[blogPosting({ title: post.data.title, summary: post.data.summary, date: iso, path: `/blog/${post.id}`, bySamarth: post.data.bySamarth })]}
 >
   <article>
+    <div class="read" aria-hidden="true"></div>
     <header class="brand"><div class="wrap page-head">
       <p><a href="/blog">All posts</a></p>
       <h1>{post.data.title}</h1>
@@ -29,6 +30,15 @@ const more = (await getCollection('blog')).filter((p) => p.id !== post.id).slice
   </div></section>
 </Base>
 <style>
+  /* After Scroll Progress (Animate UI), drawn by the browser itself. */
+  .read { display: none; }
+  @supports (animation-timeline: scroll()) {
+    article { view-timeline: --post; }
+    .read { display: block; position: fixed; z-index: 21; inset: 0 0 auto; height: 3px; background: var(--accent); transform-origin: 0 0; --timeline: --post; animation: along linear both; animation-timeline: var(--timeline); animation-range: contain; }
+    @media (prefers-reduced-motion: reduce) { .read { display: none; } }
+  }
+  /* The build folds a plain timeline into the shorthand, which browsers reject, so it goes through a variable. */
+  @keyframes along { from { transform: scaleX(0); } }
   .page-head { padding-top: 2rem; } .page-head h1 { margin-top: clamp(1.5rem, 3 * var(--vw), 3rem); font-size: clamp(2.7rem, 6.4 * var(--vw), 6.25rem); max-width: 16ch; } .meta { margin-top: 1.5rem; }
   .prose { font: 400 1.1875rem/1.65 var(--serif); }
   .prose > :global(*) { max-width: 45rem; margin-inline: auto; }

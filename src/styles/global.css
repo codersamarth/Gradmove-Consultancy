@@ -22,6 +22,8 @@
   --band: clamp(4.5rem, 9 * var(--vw), 9rem);
   /* Paper has square corners. Only things you press or type in are eased. */
   --round: 0; --control: 0.25rem;
+  /* The springs Animate UI and Bounce Cards use, written for CSS. */
+  --spring: linear(0, 0.16 8%, 0.62 22%, 0.94 34%, 1.055 45%, 1.05 55%, 1.01 70%, 0.997 82%, 1);
   --rule: 1px solid color-mix(in srgb, currentColor 24%, transparent);
 }
 *, *::before, *::after { box-sizing: border-box; }
@@ -73,6 +75,11 @@ button, input, select { font: inherit; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip { position: absolute; left: 1rem; top: -6rem; z-index: 30; }
 .skip:focus { top: 1rem; }
+/* A short cross-fade between pages, where the browser supports it. The header stays still. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.16s; }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }

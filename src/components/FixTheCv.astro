@@ -32,6 +32,8 @@ const lines = [
     const count = root.querySelector<HTMLElement>('[data-count]')!;
     const reset = root.querySelector<HTMLButtonElement>('[data-reset]')!;
     const start = [ask.textContent, why.textContent];
+    const said = ask.parentElement!;
+    said.addEventListener('animationend', () => delete said.dataset.new);
     const update = () => {
       const n = buttons.filter((b) => b.getAttribute('aria-pressed') === 'true').length;
       count.textContent = String(n);
@@ -44,6 +46,7 @@ const lines = [
         b.textContent = (fixed ? b.dataset.after : b.dataset.before)!;
         ask.textContent = b.dataset.ask!;
         why.textContent = fixed ? b.dataset.why! : 'Back to the first draft.';
+        said.dataset.new = '';
         update();
         // On a phone the answer sits below the line, so bring it into view.
         if (matchMedia('(max-width: 800px)').matches) root.querySelector('.note')!.scrollIntoView({ block: 'nearest' });
@@ -63,8 +66,12 @@ const lines = [
   h3 { font-family: var(--serif); font-weight: 600; letter-spacing: 0; margin-bottom: 1rem; }
   li + li { margin-top: 0.5rem; }
   .page button { display: block; width: 100%; padding: 0.6rem 0.8rem; margin-inline: -0.8rem; border: 0; border-radius: 0; background: var(--tint); color: inherit; text-align: start; font: 400 clamp(1.25rem, 2.25 * var(--vw), 2rem)/1.35 var(--serif); cursor: pointer; touch-action: manipulation; transition: background-color 0.2s; }
-  .page button:hover { background: color-mix(in srgb, var(--tint), var(--brand) 14%); }
-  .page button[aria-pressed='true'] { background: var(--mark); }
+  .page button:hover { background-color: color-mix(in srgb, var(--tint), var(--brand) 14%); }
+  /* After Highlight Text (Animate UI): a marker is drawn across the better line. */
+  .page button { background-image: linear-gradient(var(--mark), var(--mark)); background-repeat: no-repeat; background-size: 0% 100%; }
+  .page button[aria-pressed='true'] { background-size: 100% 100%; transition: background-size 0.65s cubic-bezier(0.4, 0, 0.2, 1); }
+  .note > div[data-new] { animation: said 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  @keyframes said { from { opacity: 0; transform: translateY(0.5rem); } }
   .note { background: var(--brand); color: var(--on-brand); display: flex; flex-direction: column; min-height: 20rem; }
   .ask { font: 640 clamp(1.75rem, 2.9 * var(--vw), 2.75rem)/1.05 var(--display); font-stretch: 78%; margin-bottom: 1rem; }
   .count { margin-top: auto; padding-top: 1.5rem; font-weight: 620; }

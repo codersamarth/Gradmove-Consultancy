@@ -15,6 +15,11 @@ export interface Row {
 const ALL = 'all';
 const day = (iso: string) => new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(iso));
 
+/** After Sliding Number (Animate UI): each digit rolls to its new value. Hidden from screen readers, which hear the plain text beside it. */
+const Roll = ({ n }: { n: number }) => (
+  <span className="roll">{[...String(n)].map((d, i, all) => <span key={all.length - i}><span style={{ transform: `translateY(${-10 * Number(d)}%)` }}>{'0123456789'.split('').map((x) => <span key={x}>{x}</span>)}</span></span>)}</span>
+);
+
 export default function Finder({ rows, builtOn }: { rows: Row[]; builtOn: string }) {
   const [query, setQuery] = useState('');
   const [country, setCountry] = useState(ALL);
@@ -76,7 +81,7 @@ export default function Finder({ rows, builtOn }: { rows: Row[]; builtOn: string
           <Selector label="Degree" size="lg" options={options('type', 'All degrees')} value={type} onChange={(v: string) => setType(v)} />
           <Selector label="Sort by" size="lg" value={sort} onChange={(v: string) => setSort(v)}
             options={[{ value: 'school', label: 'School name' }, { value: 'deadline', label: 'Next deadline' }, { value: 'length', label: 'Shortest first' }]} />
-          <p className="tally" aria-live="polite">{shown.length === 1 ? '1 programme' : `${shown.length} programmes`}</p>
+          <p className="tally" aria-live="polite"><span className="sr">{shown.length === 1 ? '1 programme' : `${shown.length} programmes`}</span><span aria-hidden="true"><Roll n={shown.length} /> {shown.length === 1 ? 'programme' : 'programmes'}</span></p>
         </div>
         <p className="basis">Tuition is shown the way each school quotes it. Some give the whole programme, others a year or a semester.</p>
         {shown.length ? (

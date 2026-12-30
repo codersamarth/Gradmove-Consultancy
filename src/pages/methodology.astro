@@ -21,6 +21,7 @@ const steps = [
           <h2>{name}</h2>
           <p>{what}</p>
           <p class="result">You’ll have {result}</p>
+          <span class="fill" aria-hidden="true"></span>
         </li>
       ))}
     </ol>
@@ -39,17 +40,26 @@ const steps = [
 </Base>
 <style>
   .steps { counter-reset: step; padding-block: clamp(1.5rem, 3 * var(--vw), 3rem); }
-  .steps li { counter-increment: step; display: grid; grid-template-columns: 2rem minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 0.95fr); gap: 0.75rem clamp(1.5rem, 3.5 * var(--vw), 3.5rem); padding-block: clamp(1.75rem, 3.4 * var(--vw), 3rem); align-items: baseline; }
-  .steps li::before { content: counter(step); font: 640 clamp(1.9rem, 3 * var(--vw), 2.75rem)/1.02 var(--display); font-stretch: 78%; }
+  .steps li { counter-increment: step; display: grid; --pad: clamp(1.5rem, 2.8 * var(--vw), 2.5rem); grid-template-columns: var(--box) minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 0.95fr); gap: 0.75rem clamp(1.5rem, 3.5 * var(--vw), 3.5rem); padding-block: var(--pad); align-items: start; }
+  .steps li::before { content: counter(step); position: relative; z-index: 2; display: grid; place-items: center; width: var(--box); height: var(--box); background: var(--brand); color: var(--on-brand); font: 640 1.5rem/1 var(--display); font-stretch: 78%; }
   .steps h2 { font-size: clamp(1.9rem, 3 * var(--vw), 2.75rem); }
   .steps p { font-size: 1.125rem; }
-  .steps li + li { border-top: var(--rule); }
+  /* After Stepper (React Bits): numbered markers on one line, which fills as you read down. */
+  .steps { --box: 2.75rem; }
+  .steps li { position: relative; }
+  .steps li:not(:last-child)::after, .steps li:not(:last-child) .fill { content: ''; position: absolute; left: calc(var(--box) / 2 - 1px); top: calc(var(--pad) + var(--box) / 2); height: 100%; width: 2px; background: color-mix(in srgb, var(--ink), transparent 82%); }
+  .steps li:not(:last-child) .fill { z-index: 1; background: var(--accent); transform-origin: 0 0; transform: scaleY(0); }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) { .steps li .fill { --timeline: view(); animation: down linear both; animation-timeline: var(--timeline); animation-range: cover 38% cover 62%; } }
+  }
+  /* The build folds a plain timeline into the shorthand, which browsers reject, so it goes through a variable. */
+  @keyframes down { to { transform: scaleY(1); } }
   .fit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: 1.5rem clamp(2rem, 5 * var(--vw), 5rem); }
   .fit ul { list-style: disc; padding-left: 1.2rem; } .fit li { font-size: 1.25rem; line-height: 1.4; }
   .fit li + li { margin-top: 0.6rem; }
   .end { grid-column: 2; margin-top: 1rem; font-size: 1.125rem; }
   @media (max-width: 860px) {
-    .steps li { grid-template-columns: 1.75rem minmax(0, 1fr); }
+    .steps li { grid-template-columns: var(--box) minmax(0, 1fr); }
     .steps p { grid-column: 2; }
     .fit { grid-template-columns: 1fr; } .end { grid-column: 1; }
   }

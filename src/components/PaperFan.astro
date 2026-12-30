@@ -45,6 +45,13 @@
   .offer { --x: 0%; --y: 5%; --r: 1deg; z-index: 2; background: var(--accent); color: var(--on-accent); }
   .ref { --x: 90%; --y: 9%; --r: 5deg; z-index: 1; } .notes { --x: 178%; --y: 18%; --r: 10deg; }
   .big { font: 640 2em/1.03 var(--display); font-stretch: 78%; }
+  /* After Bounce Cards (React Bits): the paper you point at straightens and rises, and the others make room. */
+  @media (hover: hover) and (pointer: fine) and (min-width: 701px) {
+    .sheet:has(~ .sheet:hover) { translate: -7% 0; } .sheet:hover ~ .sheet { translate: 7% 0; }
+    .sheet { transition: transform 0.6s var(--spring), translate 0.6s var(--spring), box-shadow 0.3s ease; }
+    .sheet:hover { --y: 1%; --r: 0deg; z-index: 3; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.06), 0 2rem 3.5rem -1rem rgb(0 0 0 / 0.6); }
+    .cv:hover { --x: -200%; } .essay:hover { --x: -100%; } .ref:hover { --x: 102%; } .notes:hover { --x: 202%; }
+  }
   mark { background: var(--mark); color: inherit; }
   @media (max-width: 700px) {
     .fan { height: 17.5rem; }

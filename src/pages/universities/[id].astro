@@ -25,6 +25,9 @@ const host = (u: string) => new URL(u).hostname.replace(/^www\./, '');
   <section class="wrap band body">
     <div class="side stack">
       <p class="lead">{p.summary}</p>
+      {p.facts.deadlines?.rounds?.length ? (
+        <div class="next" data-next hidden><p>Next deadline</p><p class="when"></p><a href={`/deadline-planner?add=${p.id}`}>Add it to your planner</a></div>
+      ) : null}
       <a class="button" href={p.officialUrl}>Visit the school’s page</a>
     </div>
     <dl>
@@ -70,6 +73,13 @@ const host = (u: string) => new URL(u).hostname.replace(/^www\./, '');
   document.querySelectorAll<HTMLElement>('[data-date]').forEach((el) => {
     if (el.dataset.date! < today) { el.classList.add('past'); el.querySelector('span')!.append(' (closed)'); }
   });
+  const open = document.querySelector<HTMLElement>('.rounds li:not(.past)');
+  const nextBox = document.querySelector<HTMLElement>('[data-next]');
+  if (open && nextBox) {
+    nextBox.querySelector('.when')!.textContent = open.querySelector('time')!.textContent;
+    nextBox.querySelector('p')!.textContent = `Next deadline, ${open.querySelector('span')!.textContent}`;
+    nextBox.hidden = false;
+  }
   // Returns to the list with the search and filters the visitor had set.
   try { document.querySelector<HTMLAnchorElement>('[data-back]')!.search = sessionStorage.getItem('programme-list') ?? ''; } catch { /* storage blocked */ }
 </script>
@@ -77,6 +87,8 @@ const host = (u: string) => new URL(u).hostname.replace(/^www\./, '');
   .page-head { padding-top: 2rem; } .page-head h1 { margin-top: clamp(1.5rem, 3 * var(--vw), 3rem); }
   .body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 3rem clamp(2rem, 6 * var(--vw), 7rem); align-items: start; padding-bottom: 3rem; }
   .side .button { margin-top: 1.5rem; }
+  .next { padding: 1.1rem 1.25rem; border-left: 4px solid var(--accent); background: var(--tint); } .next[hidden] { display: none; } .when { font: 640 clamp(1.75rem, 2.4 * var(--vw), 2.25rem)/1.1 var(--display); font-stretch: 78%; margin-block: 0.2rem 0.4rem; }
+  @media (min-width: 901px) { .side { position: sticky; top: 7rem; } }
   dl > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: 0.25rem 2rem; padding-block: 1.4rem; }
   dl > div + div { border-top: var(--rule); } dl > div:first-child { padding-top: 0; }
   dt { font-weight: 650; font-size: 1.125rem; }

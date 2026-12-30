@@ -54,7 +54,8 @@ const schools = ['INSEAD', 'London Business School', 'HEC Paris', 'LSE', 'Imperi
       <h2>Where are you starting from?</h2>
       <fieldset class="starts">
         <legend class="sr">Your situation</legend>
-        <div class="choices">
+        <div class="choices" data-choices>
+          <div class="marker" aria-hidden="true"></div>
           {services.map((s, i) => (
             <label><input type="radio" name="start" value={s.id} checked={i === 0} /><span>{s.situation}</span></label>
           ))}
@@ -136,6 +137,21 @@ const schools = ['INSEAD', 'London Business School', 'HEC Paris', 'LSE', 'Imperi
     </div>
   </section>
 </Base>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-choices]').forEach((root) => {
+    const marker = root.querySelector<HTMLElement>('.marker')!;
+    const place = () => {
+      const row = root.querySelector('input:checked')?.closest('label');
+      if (!row) return;
+      marker.style.setProperty('--y', `${row.offsetTop}px`);
+      marker.style.setProperty('--h', `${row.offsetHeight}px`);
+    };
+    place();
+    root.dataset.ready = '';
+    root.addEventListener('change', place);
+    new ResizeObserver(place).observe(root);
+  });
+</script>
 <style>
   .hero { overflow: clip; }
   .opening { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 1.5rem clamp(2rem, 6 * var(--vw), 7rem); align-items: end; padding-block: clamp(2rem, 4.5 * var(--vw), 4.5rem) clamp(2.5rem, 4.5 * var(--vw), 4.5rem); }
@@ -151,17 +167,19 @@ const schools = ['INSEAD', 'London Business School', 'HEC Paris', 'LSE', 'Imperi
   .intro { align-items: end; margin-bottom: clamp(2rem, 4 * var(--vw), 3.5rem); }
 
   .starts { border: 0; padding: 0; margin: clamp(1.75rem, 3 * var(--vw), 2.75rem) 0 0; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 2rem clamp(1.5rem, 5 * var(--vw), 5rem); }
-  .choices { align-self: start; border-top: var(--rule); }
-  .choices label { display: flex; align-items: center; gap: 1rem; min-height: 4.5rem; padding-block: 0.9rem; border-bottom: var(--rule); cursor: pointer; font-size: clamp(1.1875rem, 1.7 * var(--vw), 1.5rem); line-height: 1.25; }
+  .choices { position: relative; align-self: start; border-top: var(--rule); }
+  /* After Highlight (Animate UI): one marker slides to the line you choose. */
+  .marker { position: absolute; inset: 0 0 auto; height: var(--h, 0); transform: translateY(var(--y, 0)); background: var(--mark); transition: transform 0.45s var(--spring), height 0.45s var(--spring); }
+  .choices label { position: relative; padding-inline: 1rem; display: flex; align-items: center; gap: 1rem; min-height: 4.5rem; padding-block: 0.9rem; border-bottom: var(--rule); cursor: pointer; font-size: clamp(1.1875rem, 1.7 * var(--vw), 1.5rem); line-height: 1.25; }
   .choices input { flex: none; width: 1.35rem; height: 1.35rem; margin: 0; accent-color: var(--brand); }
   .choices label:hover span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
-  .choices label:has(:checked) { font-weight: 650; } .choices label:has(:checked) span { background: var(--mark); box-shadow: 0 0 0 0.15em var(--mark); }
+  .choices label:has(:checked) { font-weight: 650; } .choices:not([data-ready]) label:has(:checked) { background: var(--mark); }
   .answers { display: grid; }
-  .answer { grid-area: 1 / 1; visibility: hidden; }
+  .answer { grid-area: 1 / 1; visibility: hidden; opacity: 0; transform: translateY(0.5rem); transition: opacity 0.25s, transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
   .starts:has([value='cv-review']:checked) [data-for='cv-review'],
   .starts:has([value='application-review']:checked) [data-for='application-review'],
   .starts:has([value='end-to-end']:checked) [data-for='end-to-end'],
-  .starts:has([value='mentorship']:checked) [data-for='mentorship'] { visibility: visible; }
+  .starts:has([value='mentorship']:checked) [data-for='mentorship'] { visibility: visible; opacity: 1; transform: none; }
   .answer h3 { font: 640 clamp(1.9rem, 2.8 * var(--vw), 2.6rem)/1.05 var(--display); font-stretch: 78%; margin-bottom: 1rem; }
   .answer ul { list-style: disc; padding-left: 1.15rem; margin-bottom: 1.25rem; font-size: 1.125rem; }
   .answer li + li { margin-top: 0.35rem; }
