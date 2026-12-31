@@ -20,6 +20,9 @@ let speaking = 0;
 /** Set while the browser is asking to use the camera. Calling it puts the buttons back. */
 let stopWaiting: (() => void) | undefined;
 
+// Pressing Enter in a box shouldn't reload the page.
+find('.vp-form').addEventListener('submit', (e) => e.preventDefault());
+
 const value = (name: string) => find<HTMLSelectElement>(`[data-set="${name}"]`).value;
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 const spoken = (s: number) => (s % 60 === 0 ? (s === 60 ? '1 minute' : `${s / 60} minutes`) : s > 60 ? `${Math.floor(s / 60)} minute ${s % 60} seconds` : s === 1 ? '1 second' : `${s} seconds`);

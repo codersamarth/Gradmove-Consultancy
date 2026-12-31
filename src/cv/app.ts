@@ -17,6 +17,9 @@ const cssFont: Record<Face, string> = { regular: '400', bold: '700', italic: 'it
 
 const find = <T extends Element = HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
 
+// Pressing Enter in a box shouldn't reload the page.
+find('.cv-form').addEventListener('submit', (e) => e.preventDefault());
+
 let cv = load();
 let fontData: Promise<Record<Face, ArrayBuffer>> | undefined;
 let measure: Measure;

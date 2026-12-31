@@ -23,6 +23,9 @@ export default defineConfig({
   prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
   // One real HTML file per page, so every address works when opened directly.
   build: { format: 'file' },
+  // Lets only this site's own scripts run. Astro lists each inline script by its fingerprint, in a <meta> tag on every page.
+  // vercel.json holds the rest of the policy. An onclick="..." style attribute won't run, so add listeners in a script.
+  security: { csp: { scriptDirective: { resources: ["'self'"] }, styleDirective: { resources: ["'self'", "'unsafe-inline'"] } } },
   redirects: { '/pricing': '/services' },
   integrations: [react(), sitemap({ serialize: (item) => ({ ...item, lastmod: lastmod.get(new URL(item.url).pathname) }) })],
 });
