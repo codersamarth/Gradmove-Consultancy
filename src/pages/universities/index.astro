@@ -1,4 +1,5 @@
 ---
+import { createHash } from 'node:crypto';
 import Base from '../../layouts/Base.astro';
 import Finder from '../../components/Finder.tsx';
 import GuideLinks from '../../components/GuideLinks.astro';
@@ -8,6 +9,9 @@ const rows = programmes.map((p) => ({
   id: p.id, school: p.school, programme: p.programme, type: p.type, city: p.city, country: p.country, place: place(p), keywords: keywords(p), months: p.durationMonths, length: lengthOf(p),
   tuition: p.facts.tuition?.value ?? null, amount: p.facts.tuition?.amount ?? null, deadline: p.facts.deadlines?.value ?? null, rounds: p.facts.deadlines?.rounds ?? [],
 }));
+// Keeps anything typed before the filters finish loading. The security policy only runs inline scripts it has a fingerprint for.
+const keepTyped = `(() => { const el = document.getElementById('finder'); el.addEventListener('input', (e) => { if (e.target.type === 'search') el.dataset.typed = e.target.value; }); })();`;
+Astro.csp?.insertScriptHash(`sha256-${createHash('sha256').update(keepTyped).digest('base64')}`);
 ---
 <Base crumbs={[{ name: 'Universities', path: '/universities' }]} title="Compare MiM and MSc Finance programmes | GradMove" description="Compare tuition, deadlines and entry requirements for top Master in Management and MSc programmes. Every fact links to the school’s own page.">
   <section class="brand"><div class="wrap page-head">
@@ -15,10 +19,7 @@ const rows = programmes.map((p) => ({
     <p class="lead">Tuition, deadlines and entry requirements. Every fact links to the school’s own page and shows when we checked it.</p>
   </div></section>
   <section class="wrap band" id="finder">
-    <script is:inline>
-      // Keeps anything typed before the filters finish loading.
-      (() => { const el = document.getElementById('finder'); el.addEventListener('input', (e) => { if (e.target.type === 'search') el.dataset.typed = e.target.value; }); })();
-    </script>
+    <script is:inline set:html={keepTyped} />
     <Finder client:load rows={rows} builtOn={new Date().toISOString().slice(0, 10)} />
   </section>
   <section class="wrap guides"><h2>Side-by-side guides</h2><GuideLinks guides={guides} /></section>
