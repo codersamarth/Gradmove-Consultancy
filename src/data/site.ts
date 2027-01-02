@@ -2,6 +2,8 @@ export const site = {
   name: 'GradMove',
   /** The one address used for canonical tags, the sitemap, robots.txt and structured data. */
   url: 'https://www.gradmoveconsultancy.com',
+  /** Visitor counts. Turn on only after Web Analytics is enabled in the Vercel dashboard. /privacy changes with it. */
+  countVisits: false,
   booking: 'https://calendly.com/gradmoveconsultancy-info/30min',
   email: 'info@gradmoveconsultancy.com',
   linkedin: 'https://www.linkedin.com/company/gradmoveconsultancy/',

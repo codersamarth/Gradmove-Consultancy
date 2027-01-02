@@ -6,6 +6,7 @@ import '../styles/global.css';
 import displayFont from '@fontsource-variable/anybody/files/anybody-latin-wdth-normal.woff2?url';
 import textFont from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url';
 import { Image } from 'astro:assets';
+import Visits from '../components/Visits.astro';
 import logo from '../assets/gradmove-logo.png';
 import { site, nav } from '../data/site';
 import { organisation, breadcrumbs, type Crumb } from '../data/schema';
@@ -25,8 +26,10 @@ const graph = { '@context': 'https://schema.org', '@graph': [organisation, ...(c
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <meta name="theme-color" content="#17130c" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={textFont} as="font" type="font/woff2" crossorigin />
     <meta property="og:type" content={article ? 'article' : 'website'} />
@@ -86,6 +89,7 @@ const graph = { '@context': 'https://schema.org', '@graph': [organisation, ...(c
         <p class="copyright">© {new Date().getFullYear()} GradMove Consultancy, run by Samarth Lakhanpal</p>
       </div>
     </footer>
+    {site.countVisits && <Visits />}
     <script>
       const menu = document.querySelector<HTMLDetailsElement>('.menu')!;
       document.addEventListener('click', (e) => { if (menu.open && !menu.contains(e.target as Node)) menu.open = false; });

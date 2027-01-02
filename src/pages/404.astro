@@ -1,9 +1,27 @@
 ---
 import Base from '../layouts/Base.astro';
+import { site, tools } from '../data/site';
+const places = [
+  { href: '/services', name: 'Services', text: 'What GradMove helps with, and how it works.' },
+  { href: '/universities', name: 'Universities', text: 'Tuition, deadlines and entry requirements for MiM and MSc programmes.' },
+  ...tools,
+  { href: '/blog', name: 'Blog', text: 'Short posts on CVs, references and choosing a programme.' },
+];
 ---
-<Base title="Page not found | GradMove" description="This page doesn’t exist." closing={false} noindex>
+<Base title="Page not found | GradMove" description="This page doesn’t exist. Find services, universities, free tools and the blog here." closing={false} noindex>
   <section class="brand"><div class="wrap page-head">
-    <h1>That page isn’t here.</h1>
-    <p class="lead">The address may have changed. Try <a href="/">the homepage</a> or <a href="/services">services and fees</a>.</p>
+    <h1>That page isn’t here</h1>
+    <p class="lead">The address may have changed or been mistyped. Start from <a href="/">the homepage</a> or one of the pages below.</p>
   </div></section>
+  <section class="wrap band">
+    <ul>{places.map((p) => <li><a href={p.href}>{p.name}</a><p>{p.text}</p></li>)}</ul>
+    <p class="help">Followed a broken link on this site? Email <a href={`mailto:${site.email}`}>{site.email}</a> and we’ll fix it.</p>
+  </section>
 </Base>
+<style>
+  li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 0.25rem 3rem; padding-block: 1.1rem; border-top: var(--rule); }
+  li:last-child { border-bottom: var(--rule); }
+  li a { justify-self: start; font-weight: 650; font-size: 1.25rem; line-height: 1.3; }
+  .help { margin-top: 2rem; }
+  @media (max-width: 720px) { li { grid-template-columns: 1fr; } }
+</style>

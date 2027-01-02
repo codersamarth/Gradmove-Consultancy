@@ -3,14 +3,17 @@ import Base from '../layouts/Base.astro';
 import { site } from '../data/site';
 ---
 <Base title="Privacy | GradMove" description="What GradMove does with your information, what stays on your own device, and how to have it deleted." closing={false}>
-  <section class="brand"><div class="wrap page-head"><h1>Privacy</h1><p class="lead">Last updated 29 December 2026</p></div></section>
+  <section class="brand"><div class="wrap page-head"><h1>Privacy</h1><p class="lead">Last updated {site.countVisits ? '2 January 2027' : '29 December 2026'}</p></div></section>
   <section class="band">
     <dl class="wrap">
       <div><dt>Who we are</dt><dd>
         <p>GradMove Consultancy is run by Samarth Lakhanpal, who decides how your information is used. For anything on this page, email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
       </dd></div>
       <div><dt>Looking around this site</dt><dd>
-        <p>This site sets no cookies and has no analytics, adverts or tracking. The company that hosts it, Vercel, handles technical details such as your IP address so that it can send you the pages and keep the site secure.</p>
+        {site.countVisits
+          ? <p>This site sets no cookies and has no adverts. We count visits with Vercel Web Analytics, to see which pages people use. It records the page, the site you came from, your country and city, and your type of device and browser. It doesn’t record your name or IP address, and it can’t follow you to other websites or from one day to the next. What you type in the free tools is never included.</p>
+          : <p>This site sets no cookies and has no analytics, adverts or tracking.</p>}
+        <p>The company that hosts it, Vercel, handles technical details such as your IP address so that it can send you the pages and keep the site secure.</p>
       </dd></div>
       <div><dt>The free tools</dt><dd>
         <p>What you type or record in the CV maker, deadline planner and video practice isn’t sent to us. It stays in your browser:</p>
